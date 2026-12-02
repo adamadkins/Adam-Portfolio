@@ -172,26 +172,26 @@
           <div><p class="eyebrow section-kicker">02 / WHAT I DO</p><h2 id="services-title">Good looks.<br /><span class="text-secondary">Great thinking.</span></h2></div>
           <p>Everything a good website needs, from first impression to final detail.</p>
         </div>
-        <div class="hs" id="services-scroll">
-          <div class="hs-stage">
-            <div class="hs-track">
-          <article class="hs-panel hs-light">
-            <div class="hs-copy"><span class="hs-top"><span class="service-index">01</span><span class="service-tag">THE LOOK &amp; FEEL</span></span><h3>Web design</h3><p>Distinctive, intuitive interfaces that feel effortless to use and unmistakably yours.</p></div>
+        <!-- 2026-12-02: all four at once, in two rows that swap widths (it was a pinned sideways slide, over 4,000px of
+             scrolling on a computer). The illustrations play while each card is on screen (services-scroll.js). -->
+        <div class="svc-grid" id="services-scroll">
+          <article class="hs-panel svc svc--wide svc--design">
+            <div class="hs-copy"><h3>Web design</h3><p>A look that&rsquo;s unmistakably yours, with pages your customers find easy to use.</p></div>
             <div class="art art-design" aria-hidden="true">
               <div class="ad-page"><span class="ad-bar"></span><span class="ad-hero"></span><span class="ad-cards"><i></i><i></i><i></i></span></div>
               <div class="ad-swatches"><i style="background:#14202e"></i><i style="background:#8a9faf"></i><i style="background:#e5cf92"></i><i style="background:#b7bd9a"></i><b>Aa</b></div>
             </div>
           </article>
-          <article class="hs-panel hs-dark">
-            <div class="hs-copy"><span class="hs-top"><span class="service-index">02</span><span class="service-tag">THE BUILD</span></span><h3>Development</h3><p>Responsive, dependable websites with clean implementation and careful attention to detail.</p></div>
+          <article class="hs-panel svc hs-dark svc--build">
+            <div class="hs-copy"><h3>Development</h3><p>Built to work well on every phone and computer, load quickly, and keep running smoothly.</p></div>
             <div class="art art-code" aria-hidden="true">
               <div class="ac-bar"><i></i><i></i><i></i><span>index.html</span></div>
               <pre class="ac-body"><span class="l1"><b>&lt;main</b> <em>class</em>=<u>"home"</u><b>&gt;</b></span><span class="l2">  <b>&lt;h1&gt;</b>Your name here<b>&lt;/h1&gt;</b></span><span class="l3">  <b>&lt;form</b> <em>action</em>=<u>"/api/contact"</u><b>&gt;</b></span><span class="l4">    <b>&lt;button&gt;</b>Say hello<b>&lt;/button&gt;</b></span><span class="l5">  <b>&lt;/form&gt;</b></span><span class="l6"><b>&lt;/main&gt;</b><i class="ac-caret"></i></span></pre>
               <span class="ac-ok">200 OK</span>
             </div>
           </article>
-          <article class="hs-panel hs-tint">
-            <div class="hs-copy"><span class="hs-top"><span class="service-index">03</span><span class="service-tag">THE NEXT CHAPTER</span></span><h3>Redesign &amp; refinement</h3><p>A considered refresh for websites that have outgrown their original look or functionality.</p></div>
+          <article class="hs-panel svc svc--wide hs-tint svc--redo">
+            <div class="hs-copy"><h3>Redesign &amp; refinement</h3><p>Is your website showing its age? I&rsquo;ll give it a fresh look and make it work the way you need it to now.</p></div>
             <div class="art art-redo" aria-hidden="true">
               <div class="ar-old">
                 <p class="ro-nav"><u>Home</u> | <u>About Us</u> | <u>Services</u> | <u>Contact</u></p>
@@ -211,17 +211,14 @@
               <span class="ar-tag ar-tag-old">BEFORE</span><span class="ar-tag ar-tag-new">AFTER</span>
             </div>
           </article>
-          <article class="hs-panel hs-light">
-            <div class="hs-copy"><span class="hs-top"><span class="service-index">04</span><span class="service-tag">SUPPORT THAT LASTS</span></span><h3>Lifetime website care</h3><p>Optional long-term troubleshooting, minor content changes, and compatibility upkeep for the original website, included with the Lifetime Support package.</p></div>
+          <article class="hs-panel svc svc--care">
+            <div class="hs-copy"><h3>Lifetime website care</h3><p>Long-term help with fixes, small changes, and keeping your site working as phones and browsers change.</p></div>
             <div class="art art-care" aria-hidden="true">
               <p class="aw-head">Included with Lifetime Support</p>
               <ul><li><i></i>Troubleshooting</li><li><i></i>Minor content changes</li><li><i></i>Compatibility upkeep</li></ul>
               <img class="aw-wrench" src="/images/wrench.webp" width="48" height="34" alt="">
             </div>
           </article>
-            </div>
-            <div class="hs-progress" aria-hidden="true"><span class="hs-fill"></span><span class="hs-hint">Keep scrolling</span></div>
-          </div>
         </div>
         <p class="services-cta reveal">Not sure which one you need? <a class="inline-link" href="/contact.html">Tell me about your project <span aria-hidden="true">↗</span></a></p>
       </div>
