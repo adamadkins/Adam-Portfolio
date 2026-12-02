@@ -28,8 +28,8 @@ html[data-season="newyear"]{--season:#d9a826;--season-dark:#12131f;--specs-bg:#e
 [data-season="newyear"] .idea-bulb::before{background:radial-gradient(circle,rgba(255,215,94,.15) 0%,rgba(255,215,94,.05) 38%,rgba(255,215,94,0) 68%)}
 @keyframes twinkle{0%,100%{opacity:1}50%{opacity:.3}}
 
-/* Halloween: a spider spinning down from the header. */
-.season-spider{position:absolute;top:100%;right:clamp(28px,6%,130px);width:48px;height:0;z-index:3;pointer-events:none;transform-origin:24px 0;animation:spider-sway 7s ease-in-out infinite alternate;--drop:124px}
+/* Halloween: a spider spinning down from the top of the page (it scrolls away with it). */
+.season-spider{position:absolute;top:0;right:clamp(28px,6%,130px);width:48px;height:0;z-index:3;pointer-events:none;transform-origin:24px 0;animation:spider-sway 7s ease-in-out infinite alternate;--drop:207px}
 .season-spider .thread{position:absolute;left:23.2px;top:0;width:1.6px;height:var(--drop);background:#4a5461;transform-origin:top;animation:thread-grow 2.6s var(--ease) var(--delay,1s) both,thread-bob 5s ease-in-out calc(var(--delay,1s) + 2.6s) infinite alternate}
 .season-spider .spider{position:absolute;left:0;top:-4px;width:48px;height:auto;display:block;pointer-events:auto;cursor:pointer;transform:translateY(var(--drop));animation:spider-drop 2.6s var(--ease) var(--delay,1s) both,spider-bob 5s ease-in-out calc(var(--delay,1s) + 2.6s) infinite alternate}
 @keyframes thread-grow{from{transform:scaleY(.04)}}
@@ -46,8 +46,9 @@ html[data-season="newyear"]{--season:#d9a826;--season-dark:#12131f;--specs-bg:#e
 .season-web.flip{left:auto;right:0;transform:scaleX(-1)}
 .site-footer{position:relative}
 
-/* Hanging strips: Christmas lights, Fourth of July bunting, Easter eggs. */
-.season-strip{position:absolute;left:0;top:100%;z-index:2;max-width:100%;pointer-events:none;overflow:visible}
+/* Hanging strips: Christmas lights, Fourth of July bunting, Easter eggs. Strung along the page's top edge, under the
+   floating logo and menu (the header is 1000), and scrolling away with the page. */
+.season-strip{position:absolute;left:0;top:0;z-index:999;max-width:100%;pointer-events:none;overflow:visible}
 .season-lights .wire{stroke:#2f5a45;stroke-width:2}
 .season-eggs .wire{stroke:#a893c9;stroke-width:1.6}
 .season-bunting .wire{stroke:#8996a8;stroke-width:1.6}
@@ -118,7 +119,7 @@ html[data-season="newyear"]{--season:#d9a826;--season-dark:#12131f;--specs-bg:#e
 @keyframes candle{0%{opacity:1}12%{opacity:.82}20%{opacity:1}34%{opacity:.9}41%{opacity:.7}47%{opacity:1}63%{opacity:.88}74%{opacity:1}86%{opacity:.78}93%{opacity:1}}
 [data-season="halloween"] .nav-link:hover,[data-season="halloween"] .inline-link:hover{color:#e8741e}
 [data-season="halloween"] ::selection{background:#ffd5a8}
-@media(max-width:700px){.season-spider{right:8%;--drop:44px}.season-bats{top:72px}}
+@media(max-width:700px){.season-spider{right:8%;--drop:116px}.season-bats{top:72px}}
 .site-header .season-web{opacity:.75}
 .site-header .season-web path{stroke:#9aa5ae}
 @media(max-width:700px){.site-header .season-web{display:none}}

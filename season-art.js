@@ -15,11 +15,11 @@
     return node;
   };
 
-  // ---------- a string of things hanging from the header: lights, bunting or eggs ----------
+  // ---------- a string of things along the top of the page: lights, bunting or eggs ----------
   // `piece` draws one hanging item at x, y; `colors` are grouped so each group can twinkle as ONE animation.
+  // Strung along the page's top edge, behind the floating logo and menu, so they scroll away with the page. (They hung
+  // from the bottom of the header while it was a solid bar; since it floats, they'd follow you down the page, 2026-12-02.)
   const strip = (className, step, sag, piece, groups = 1) => {
-    const header = $(".site-header");
-    if (!header) return;
     const build = () => {
       const w = innerWidth, s = w < 600 ? step * 0.78 : step;
       let wire = "M0 2";
@@ -32,7 +32,7 @@
       }
       return `<svg class="season-strip ${className}" width="${w}" height="${sag + 34}" viewBox="0 0 ${w} ${sag + 34}" aria-hidden="true" focusable="false"><path class="wire" d="${wire}" fill="none"/>${buckets.map((b, k) => `<g class="g${k}">${b}</g>`).join("")}</svg>`;
     };
-    let node = put(header, build());
+    let node = put(document.body, build());
     const rebuild = () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { const next = make(build()); node.replaceWith(next); made[made.indexOf(node)] = next; node = next; }, 200); };
     let width = innerWidth;
     onResize = () => { if (innerWidth !== width) { width = innerWidth; rebuild(); } };
@@ -149,7 +149,7 @@
       if (!touch) firework("fw-b", ["#ffffff", "#ffd75e", "#ffe9a8"]);
     },
     halloween() {
-      const spiderBox = put($(".site-header"), spider());
+      const spiderBox = put(document.body, spider());
       // The spider lowers itself at the top of the page and climbs back up out of sight as soon as you scroll; scroll back
       // to the top and it comes down again. Touch it and it scurries away for a few seconds too.
       if (spiderBox) {

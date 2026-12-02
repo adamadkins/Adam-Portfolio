@@ -1435,8 +1435,6 @@ button:disabled{cursor:not-allowed}
 @keyframes star-turn{to{transform:rotate(360deg)}}
 .philosophy-layout h2 em.whisper{display:inline-block;font-size:.4em;letter-spacing:0;opacity:.85;cursor:pointer;transform-origin:0 100%;margin-left:.12em;outline-offset:6px;transition:transform .6s cubic-bezier(.34,1.56,.64,1),color .3s,opacity .3s}
 .philosophy-layout h2 em.whisper.is-loud{transform:scale(2.3);font-style:normal;font-weight:900;text-transform:uppercase;letter-spacing:-.05em;color:var(--ink);opacity:1;position:relative;z-index:2}
-.whisper-hint{display:block;margin-top:1.6em;font-size:.15em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8ca3b2;transition:opacity .4s}
-.philosophy-layout.has-shouted .whisper-hint{opacity:0}
 .philosophy-layout>div{transition:opacity .35s}
 .philosophy-layout.is-loud>div{opacity:.12}
 .philosophy-layout p .w{color:#a9b5bd;transition:color .35s}
@@ -1455,7 +1453,6 @@ button:disabled{cursor:not-allowed}
   .philosophy-layout h2{text-wrap:balance}
   .philosophy-layout h2 em.whisper{font-size:.52em;margin-left:.1em}
   .philosophy-layout h2 em.whisper.is-loud{transform:scale(1.9)}
-  .whisper-hint{font-size:11px;margin-top:1.4em;letter-spacing:.08em}
   .philosophy-signoff{align-items:center}
   .section-heading h2{text-wrap:balance}
   .specs{padding:12px 0}

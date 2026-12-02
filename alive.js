@@ -26,7 +26,6 @@
       clearTimeout(timer);
       word.classList.toggle("is-loud", on);
       layout.classList.toggle("is-loud", on);
-      if (on) layout.classList.add("has-shouted");
     };
     word.addEventListener("pointerenter", event => { if (event.pointerType === "mouse") loud(true); });
     word.addEventListener("pointerleave", event => { if (event.pointerType === "mouse") loud(false); });
