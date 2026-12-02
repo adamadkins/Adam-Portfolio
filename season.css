@@ -46,8 +46,8 @@ html[data-season="newyear"]{--season:#d9a826;--season-dark:#12131f;--specs-bg:#e
 .season-web.flip{left:auto;right:0;transform:scaleX(-1)}
 .site-footer{position:relative}
 
-/* Hanging strips: Christmas lights, Fourth of July bunting, Easter eggs. Along the bottom of the floating menu pill (or
-   a phone's round menu button), drawn in the header's own space, behind the pill. */
+/* Hanging strips: Christmas lights, Fourth of July bunting, Easter eggs. The wire wraps the floating menu pill (or a
+   phone's round menu button) and they hang from its bottom, drawn in the header's own space, behind the pill. */
 .season-strip{position:absolute;left:0;top:0;z-index:-1;max-width:100%;pointer-events:none;overflow:visible}
 .season-lights .wire{stroke:#2f5a45;stroke-width:1.5}
 .season-eggs .wire{stroke:#a893c9;stroke-width:1.6}

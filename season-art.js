@@ -16,11 +16,12 @@
   };
 
   // ---------- a string of things under the menu: lights, bunting or eggs ----------
-  // The header floats (2026-11): the mark on its own and the links in a pill, or on a phone a round menu button. So the
-  // strand runs along the bottom of that pill or button, everything hanging straight down from it, and travels with
-  // it without ever hanging over the page (Adam, 2026-12-02: strung from the old bar's edge, then the page's top edge,
-  // they crossed the page or hid behind the menu; wrapped all the way around was too much, "just the lights on the
-  // bottom"). `piece` draws one item hanging down from 0, 0; `groups` twinkle together as ONE animation each.
+  // The header floats (2026-11): the mark on its own and the links in a pill, or on a phone a round menu button. The
+  // wire wraps all the way around that pill or button, with everything hanging straight down from its bottom, and it
+  // travels with the menu without ever hanging over the page (Adam, 2026-12-02: strung from the old bar's edge, then
+  // the page's top edge, they crossed the page or hid behind the menu; bulbs all the way around were too much, and a
+  // wire only along the bottom ended too harshly). `piece` draws one item hanging down from 0, 0; `groups` twinkle
+  // together as ONE animation each.
   const strip = (className, step, sag, piece, groups = 1, { scale = 0.6 } = {}) => {
     const header = $(".site-header");
     if (!header) return;
@@ -44,15 +45,11 @@
         const a2 = Math.PI / 2 - s / r; return [X + W - r + r * Math.cos(a2), Y + r + r * Math.sin(a2), a2];
       };
       const f = n => n.toFixed(1);
-      // The wire follows the bottom a little past the last bulb at each end, then tucks up behind the menu, as if it ran
-      // around the back, so it never just stops in the air (Adam: "such a harsh line to end").
-      const end = (L ? Math.PI / 4 : Math.PI / 12) * r, inward = ([x, y, out], d) => [x - Math.cos(out) * d, y - Math.sin(out) * d];
-      const pts = [];
-      for (let s = end; s <= P - end + 0.01; s += 3) pts.push(at(Math.min(s, P - end)));
-      const tuckA = inward(at(end), 14), tuckB = inward(at(P - end), 14), first = pts[0], last = pts[pts.length - 1];
-      const wire = `M${f(tuckA[0])} ${f(tuckA[1])}Q${f(first[0] - Math.sin(first[2]) * 0)} ${f(first[1])} ${f(pts[2][0])} ${f(pts[2][1])}`
-        + pts.slice(3, -3).map(([x, y]) => `L${f(x)} ${f(y)}`).join("")
-        + `Q${f(last[0])} ${f(last[1])} ${f(tuckB[0])} ${f(tuckB[1])}`;
+      // The wire goes all the way around the menu; the bulbs hang only from the bottom (Adam, 2026-12-02: "make the
+      // black bar wrap all the way around ... but the lights only hang on the bottom of it").
+      const wire = L
+        ? `M${f(X + r)} ${f(Y)}H${f(X + W - r)}A${f(r)} ${f(r)} 0 0 1 ${f(X + W - r)} ${f(Y + H)}H${f(X + r)}A${f(r)} ${f(r)} 0 0 1 ${f(X + r)} ${f(Y)}Z`
+        : `M${f(X + r)} ${f(Y)}A${f(r)} ${f(r)} 0 1 1 ${f(X + r)} ${f(Y + H)}A${f(r)} ${f(r)} 0 1 1 ${f(X + r)} ${f(Y)}Z`;
       const n = Math.max(3, Math.round(P / step)), gap = P / n;
       const buckets = Array.from({ length: groups }, () => "");
       for (let i = 0, k = 0; i < n; i++) {

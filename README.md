@@ -45,9 +45,9 @@ is fetched. Themes: `valentines`, `easter`, `july4`, `halloween`, `thanksgiving`
 
 Add `?season=halloween` (or any theme name, or `off`) to any page to preview a theme without changing what visitors see.
 
-Hanging strips (Christmas lights, bunting, eggs, hearts, stars) run along the bottom of the floating menu pill, or a phone's round
-menu button, everything hanging straight down (`strip()` in `season-art.js`, 2026-12-02; all the way around was too much). They
-travel with the header and never hang over the page.
+Hanging strips (Christmas lights, bunting, eggs, hearts, stars): the wire wraps all the way around the floating menu pill, or a
+phone's round menu button, and everything hangs straight down from its bottom (`strip()` in `season-art.js`, Adam's pick on
+2026-12-02). They travel with the header and never hang over the page.
 
 To add a theme: draw its pieces in `season-art.js` (a function in `themes`, plus an entry in `icons` for the lightbulb's replacement),
 style them in `season.css`, add its name to `NAMES` in `season.js`, and add it to `THEMES` in the portal's `src/site-theme.js` with its dates.
