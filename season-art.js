@@ -15,13 +15,13 @@
     return node;
   };
 
-  // ---------- a string of things wrapped around the menu: lights, bunting or eggs ----------
+  // ---------- a string of things under the menu: lights, bunting or eggs ----------
   // The header floats (2026-11): the mark on its own and the links in a pill, or on a phone a round menu button. So the
-  // strand is wrapped around that pill or button, like lights around a window frame, and travels with it without ever
-  // hanging over the page (Adam, 2026-12-02: strung from the old bar's edge, then the page's top edge, they crossed the
-  // page or hid behind the menu). `piece` draws one item hanging down from 0, 0; lights go all the way around, facing
-  // out, and everything else hangs straight down from the lower half. `groups` twinkle together as ONE animation each.
-  const strip = (className, step, sag, piece, groups = 1, { around = false, scale = 0.6 } = {}) => {
+  // strand runs along the bottom of that pill or button, everything hanging straight down from it, and travels with
+  // it without ever hanging over the page (Adam, 2026-12-02: strung from the old bar's edge, then the page's top edge,
+  // they crossed the page or hid behind the menu; wrapped all the way around was too much, "just the lights on the
+  // bottom"). `piece` draws one item hanging down from 0, 0; `groups` twinkle together as ONE animation each.
+  const strip = (className, step, sag, piece, groups = 1, { scale = 0.6 } = {}) => {
     const header = $(".site-header");
     if (!header) return;
     const anchor = () => {
@@ -34,28 +34,23 @@
       if (!r0 || !r0.width) return `<svg class="season-strip ${className}" width="0" height="0" aria-hidden="true" focusable="false"></svg>`;
       const o = 3;                                                     // the wire sits just outside the edge
       const X = r0.left - h.left - o, Y = r0.top - h.top - o, W = r0.width + 2 * o, H = r0.height + 2 * o;
-      const r = Math.min(W, H) / 2, L = Math.max(0, W - 2 * r), P = 2 * L + 2 * Math.PI * r;
-      // A point on the outline, and which way is out from there.
+      const r = Math.min(W, H) / 2, L = Math.max(0, W - 2 * r), P = L + Math.PI * r;
+      // A point along the lower half of the outline (left side, bottom, right side), and which way is out from there.
       const at = s => {
-        if (s < L) return [X + r + s, Y, -Math.PI / 2];
+        if (s < Math.PI * r / 2) { const a2 = Math.PI - s / r; return [X + r + r * Math.cos(a2), Y + r + r * Math.sin(a2), a2]; }
+        s -= Math.PI * r / 2;
+        if (s < L) return [X + r + s, Y + H, Math.PI / 2];
         s -= L;
-        if (s < Math.PI * r) { const a2 = -Math.PI / 2 + s / r; return [X + W - r + r * Math.cos(a2), Y + r + r * Math.sin(a2), a2]; }
-        s -= Math.PI * r;
-        if (s < L) return [X + W - r - s, Y + H, Math.PI / 2];
-        s -= L;
-        const a2 = Math.PI / 2 + s / r; return [X + r + r * Math.cos(a2), Y + r + r * Math.sin(a2), a2];
+        const a2 = Math.PI / 2 - s / r; return [X + W - r + r * Math.cos(a2), Y + r + r * Math.sin(a2), a2];
       };
       const f = n => n.toFixed(1);
-      const wire = L
-        ? `M${f(X + r)} ${f(Y)}H${f(X + W - r)}A${f(r)} ${f(r)} 0 0 1 ${f(X + W - r)} ${f(Y + H)}H${f(X + r)}A${f(r)} ${f(r)} 0 0 1 ${f(X + r)} ${f(Y)}Z`
-        : `M${f(X + r)} ${f(Y)}A${f(r)} ${f(r)} 0 1 1 ${f(X + r)} ${f(Y + H)}A${f(r)} ${f(r)} 0 1 1 ${f(X + r)} ${f(Y)}Z`;
-      const n = Math.max(around ? 7 : 4, Math.round(P / step)), gap = P / n;
+      const wire = `M${f(X)} ${f(Y + r)}A${f(r)} ${f(r)} 0 0 0 ${f(X + r)} ${f(Y + H)}H${f(X + W - r)}A${f(r)} ${f(r)} 0 0 0 ${f(X + W)} ${f(Y + r)}`;
+      const n = Math.max(3, Math.round(P / step)), gap = P / n;
       const buckets = Array.from({ length: groups }, () => "");
       for (let i = 0, k = 0; i < n; i++) {
         const [x, y, out] = at((i + 0.5) * gap);
-        if (!around && Math.sin(out) < 0.55) continue;               // only from the lower half, hanging down
-        const turn = around ? out * 180 / Math.PI - 90 : 0;
-        buckets[k % groups] += `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(turn)}) scale(${scale})">${piece(0, 0, k)}</g>`;
+        if (Math.sin(out) < (L ? 0.8 : 0.35)) continue;               // not where the edge turns up the side
+        buckets[k % groups] += `<g transform="translate(${f(x)} ${f(y)}) scale(${scale})">${piece(0, 0, k)}</g>`;
         k++;
       }
       return `<svg class="season-strip ${className}" width="${f(h.width)}" height="${f(h.height)}" aria-hidden="true" focusable="false"><path class="wire" d="${wire}" fill="none"/>${buckets.map((b, g) => `<g class="g${g}">${b}</g>`).join("")}</svg>`;
@@ -208,10 +203,10 @@
       put(document.body, `<div class="season-leaves-wrap" aria-hidden="true"><div class="season-leaves season-leaves-far"></div><div class="season-leaves season-leaves-near"></div></div>`);
     },
     christmas() {
-      strip("season-lights", 46, 9, (x, y, i) => {
+      strip("season-lights", 30, 9, (x, y, i) => {
         const color = ["#ff4d57", "#ffc83d", "#4ddc8a", "#5aa7ff"][i % 4];
         return `<path d="M${x} ${y - 2}v4" stroke="#2d4a3a" stroke-width="2"/><circle cx="${x}" cy="${y + 9}" r="12" fill="${color}" opacity=".18"/><circle cx="${x}" cy="${y + 9}" r="5.2" fill="${color}"/>`;
-      }, 4, { around: true, scale: 0.58 });
+      }, 4, { scale: 0.58 });
       layer("season-snow season-snow-far");
       layer("season-snow season-snow-near");
       costume("christmas");
