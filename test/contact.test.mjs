@@ -206,3 +206,14 @@ test("an accepted inquiry leaves a notification for the portal to push; no datab
  assert.deepEqual(pingFor({project_type:"Joining the team",subject:"Join the team: Pat (Design)",message:"Would like to work with the studio: Design.\n\nPhone: 555"},true,"").title,"Join the team: Pat (Design)");
  assert.equal(pingFor({project_type:"Demo website",subject:"Demo reply: Pour House",message:"x"},false,"Love it!").url,"/#demos-page");
 });
+test("every plan on the contact form, and every package link, is a project type the server accepts",async()=>{
+ const {readFileSync}=await import("node:fs");
+ const plans=[...readFileSync(new URL("../contact.html",import.meta.url),"utf8").matchAll(/name="plan" value="([^"]+)"/g)].map(m=>m[1].replaceAll("&amp;","&"));
+ const links=Object.values(JSON.parse(readFileSync(new URL("../inquiry.js",import.meta.url),"utf8").match(/const choices = (\{[^}]+\})/)[1].replace(/([{,])([a-z-]+|"[a-z-]+"):/g,(_,a,k)=>a+JSON.stringify(k.replaceAll('"',""))+":")));
+ assert.ok(plans.includes("Online booking ($10/mo)"));
+ for(const type of new Set([...plans,...links])){
+  const {env}=setup();
+  const r=await onRequestPost({request:request({...fields,project_type:type}),env});
+  assert.equal(r.status,200,type);
+ }
+});

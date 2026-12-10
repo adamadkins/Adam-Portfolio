@@ -5,6 +5,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { header, footer } from "./shell.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const data = JSON.parse(readFileSync(join(root, "work/projects.json"), "utf8"));
@@ -20,14 +21,9 @@ const webpSize = (file) => {
   throw new Error(`Not a webp: ${file}`);
 };
 
-// The site's own header and footer come from about.html, so the work pages never drift from the rest of the site.
-const about = readFileSync(join(root, "about.html"), "utf8");
-const top = about.slice(about.indexOf('  <a class="skip-link"'), about.indexOf("  <main"))
-  .replace('<a class="nav-link" href="/work">Showcase</a>', '<a class="nav-link" href="/work" aria-current="page">Showcase</a>')
-  .replace(' aria-current="page">About', ">About");
-const foot = about.slice(about.indexOf("  <footer"), about.indexOf("</footer>") + 9)
-  .replace('href="/#work"', 'href="/work"')
-  .replace('<a href="/about.html" aria-current="page">About</a>', '<a href="/about.html">About</a>');
+// The site's own header and footer (scripts/shell.mjs), the same on every page.
+const top = `  <!-- shell:header -->\n  ${header("work")}\n  <!-- /shell:header -->\n`;
+const foot = `  <!-- shell:footer -->\n  ${footer()}\n  <!-- /shell:footer -->`;
 
 const page = ({ title, description, path, body, ogTitle }) => `<!doctype html>
 <html lang="en">
@@ -53,6 +49,7 @@ const page = ({ title, description, path, body, ogTitle }) => `<!doctype html>
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4" />
   <link rel="stylesheet" href="/styles.css" />
   <link rel="stylesheet" href="/work.css" />
+  <link rel="stylesheet" href="/site.css?v=20261210" />
   <script src="/script.js" defer></script>
   <script src="/work.js" defer></script>
 </head>
@@ -63,6 +60,7 @@ ${body}
 
 ${foot}
 
+<script src="/site.js?v=20261210" defer></script>
 <script src="/season.js" defer></script>
 </body>
 </html>
@@ -92,10 +90,10 @@ const card = (p, i) => {
             <div class="wk-card-phone"><img src="/images/work/page/${ph.file}" width="${ph.size[0]}" height="${ph.size[1]}" loading="lazy" decoding="async" alt="${alt}"></div>
           </div>
           <div class="wk-card-copy">
-            <p class="project-meta">${pad(i + 1)} / ${p.meta}</p>
+            <p class="project-meta">${p.meta}</p>
             <h2>${p.name}</h2>
             <p>${p.summary}</p>
-            <span class="wk-card-go">View project <span aria-hidden="true">→</span></span>
+            <span class="wk-card-go">View project</span>
           </div>
         </a>`;
 };
@@ -108,7 +106,6 @@ const filters = cats.length > 1 ? `
 const sorted = [...projects].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
 const word = projects.length === 1 ? "project" : "projects";
 const indexBody = `    <section class="wk-hero container" aria-labelledby="wk-title">
-      <p class="eyebrow section-kicker">SHOWCASE / ${pad(projects.length)} ${word.toUpperCase()}</p>
       <h1 id="wk-title">Real sites,<br /><span class="text-secondary">for real businesses.</span></h1>
       <p class="wk-intro">Everything here is live and in use. Open any project to scroll through the site, see it on a phone, and read how I approached it.</p>${filters}
     </section>
@@ -117,10 +114,9 @@ const indexBody = `    <section class="wk-hero container" aria-labelledby="wk-ti
       </div>
     </section>
     <section class="wk-end container reveal" aria-labelledby="wk-end-title">
-      <p class="eyebrow section-kicker">YOUR TURN</p>
       <h2 id="wk-end-title">Want one of these<br /><span class="text-secondary">for your business?</span></h2>
       <p>Tell me a little about what you do and I will tell you what I would build.</p>
-      <a class="wk-visit" href="/contact.html">Tell me about it <span aria-hidden="true">↗</span></a>
+      <a class="wk-visit" href="/contact.html">Tell me about it</a>
     </section>`;
 
 // ---------- one page per project ----------
@@ -128,7 +124,7 @@ const detail = (p, i) => {
   const prev = projects[(i + projects.length - 1) % projects.length], next = projects[(i + 1) % projects.length];
   const facts = p.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
   const tags = p.tags.map((t) => `<li>${t}</li>`).join("");
-  const notes = p.notes.map(([h, t], j) => `<li class="reveal"><span class="wk-note-n">${pad(j + 1)}</span><h3>${h}</h3><p>${t}</p></li>`).join("");
+  const notes = p.notes.map(([h, t], j) => `<li class="reveal"><h3>${h}</h3><p>${t}</p></li>`).join("");
   const phones = p.phoneFiles.map((f, j) => `<figure class="wk-phone reveal"><div class="wk-phone-frame"><img src="/images/work/page/${f.file}" width="${f.size[0]}" height="${f.size[1]}" loading="lazy" decoding="async" alt="${p.phones[j][0]}"></div><figcaption>${p.phones[j][1]}</figcaption></figure>`).join("");
   const more = projects.length > 1 ? `
     <nav class="wk-more container" aria-label="More work">
@@ -144,7 +140,6 @@ const detail = (p, i) => {
       <div class="container"><a class="wk-back" href="/work"><span aria-hidden="true">←</span> Full showcase</a></div>
       <div class="container wk-grid">
         <div class="wk-copy reveal">
-          <p class="wk-num" aria-hidden="true">${pad(i + 1)}</p>
           <p class="project-meta">${p.meta}</p>
           <h1 id="${p.slug}-title">${p.name}</h1>
           <p class="wk-lead">${p.lead}</p>
@@ -154,7 +149,7 @@ const detail = (p, i) => {
         </div>
         <div class="wk-stage reveal">
           <div class="wk-browser">${bar}<div class="wk-view">${tall(p, false)}</div></div>
-          <p class="wk-hint" aria-hidden="true">Scroll down the page to see the whole site <span>↓</span></p>
+          <p class="wk-hint" aria-hidden="true">Scroll inside the page to see the whole site</p>
         </div>
       </div>
       <div class="container">

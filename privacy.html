@@ -24,39 +24,65 @@
   <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/site.css?v=20261210" />
   <title>Privacy Policy | The Little Things Studios</title>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header" id="site-header">
-    <div class="header-inner container">
-      <a class="brand" href="/" aria-label="The Little Things Studios, home">
-        <img class="brand-symbol" src="/favicon.svg?v=3" alt="" aria-hidden="true" width="43" height="43" />
-        <span class="brand-copy">
-          <span class="brand-name">the little things<span class="brand-name-dot">.</span></span>
-          <span class="brand-descriptor">WEBSITE DESIGN</span>
-        </span>
+  <!-- shell:header -->
+  <a class="skip-link tlt-skip" href="#main">Skip to content</a>
+  <header class="tlt-header" id="tlt-header">
+    <div class="tlt-bar">
+      <a class="tlt-brand" href="/" aria-label="The Little Things Studios, home">
+        <img class="tlt-brand-mark" src="/favicon.svg?v=3" alt="" width="36" height="36" />
+        <span class="tlt-wordmark">the little things<span>.</span></span>
       </a>
-
-      <nav class="nav" id="primary-navigation" aria-label="Main navigation">
-        <a class="nav-link" href="/work">Showcase</a>
-        <a class="nav-link" href="/#services">Services</a>
-        <a class="nav-link" href="/#packages">Pricing</a>
-        <a class="nav-link" href="/about.html">About</a>
-        <a class="nav-link" href="/#games">Games</a>
-        <a class="nav-link nav-contact" href="/contact.html">Get in touch</a>
-        <a class="nav-link nav-portal" href="https://portal.tlt-studios.com/">Client login <span aria-hidden="true">↗</span></a>
+      <nav class="tlt-nav" aria-label="Main">
+        <div class="tlt-menu-wrap">
+          <button class="tlt-nav-link tlt-services-button" type="button" aria-expanded="false" aria-controls="tlt-services">Services <svg class="tlt-chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="tlt-services" id="tlt-services" hidden>
+            <div class="tlt-services-grid">
+              <a class="tlt-service" href="/#websites"><strong>Websites</strong><span>Designed and built for your business, and made to work on every phone.</span><em>From $500</em></a>
+              <a class="tlt-service" href="/booking"><strong>Online booking <b class="tlt-new">New</b></strong><span>Customers book appointments on your website, any time of day.</span><em>$10 a month</em></a>
+              <a class="tlt-service" href="/pricing#events"><strong>Event websites</strong><span>The date, the schedule, and the RSVPs, together in one place.</span><em>$150, then $15 a month</em></a>
+              <a class="tlt-service" href="/pricing#care"><strong>Website care</strong><span>Fixes and small changes after launch, or support for good.</span><em>Changes from $50</em></a>
+            </div>
+            <p class="tlt-services-foot"><a href="/pricing">See all pricing</a><a href="/contact.html">Not sure what you need? Ask me</a></p>
+          </div>
+        </div>
+        <a class="tlt-nav-link" href="/work">Our work</a>
+        <a class="tlt-nav-link" href="/pricing">Pricing</a>
+        <a class="tlt-nav-link" href="/about.html">About</a>
+        <a class="tlt-nav-link" href="https://games.tlt-studios.com/">Games</a>
       </nav>
-
-      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-navigation">
-        <span></span><span></span>
-      </button>
+      <div class="tlt-actions">
+        <a class="tlt-login" href="https://portal.tlt-studios.com/">Client login</a>
+        <a class="tlt-cta" href="/contact.html">Start a project</a>
+        <button class="tlt-menu-button" type="button" aria-expanded="false" aria-controls="tlt-sheet" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="tlt-sheet" id="tlt-sheet" hidden>
+      <p class="tlt-sheet-head">Services</p>
+      <ul class="tlt-sheet-services">
+        <li><a href="/#websites"><strong>Websites</strong><span>From $500</span></a></li>
+        <li><a href="/booking"><strong>Online booking <b class="tlt-new">New</b></strong><span>$10 a month</span></a></li>
+        <li><a href="/pricing#events"><strong>Event websites</strong><span>$150, then $15 a month</span></a></li>
+        <li><a href="/pricing#care"><strong>Website care</strong><span>Changes from $50</span></a></li>
+      </ul>
+      <ul class="tlt-sheet-links">
+        <li><a href="/work">Our work</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="https://games.tlt-studios.com/">Games</a></li>
+      </ul>
+      <div class="tlt-sheet-actions">
+        <a class="tlt-btn tlt-btn-primary" href="/contact.html">Start a project</a>
+        <a class="tlt-btn tlt-btn-secondary" href="https://portal.tlt-studios.com/">Client login</a>
+      </div>
     </div>
   </header>
-  <div class="menu-scrim" id="menu-scrim" aria-hidden="true"></div>
+  <!-- /shell:header -->
   <main id="main" class="legal-main">
     <div class="container legal-content">
-      <p class="eyebrow">THE LITTLE THINGS STUDIOS · WEBSITE DESIGN</p>
       <h1>Privacy Policy</h1>
       <p class="legal-updated">Last updated: October 22, 2026</p>
       <section>
@@ -133,14 +159,44 @@
       </section>
     </div>
   </main>
-  <footer class="site-footer">
-  <div class="container footer-bottom">
-    <span>© <span id="year">2026</span> THE LITTLE THINGS STUDIOS. THE DIFFERENCE IS IN THE DETAILS.</span>
-    <nav class="footer-legal" aria-label="Legal information"><a href="/client-portal">Client Portal</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a></nav>
-    <a href="/">RETURN HOME ↑</a>
-  </div>
-</footer>
+  <!-- shell:footer -->
+  <footer class="tlt-footer">
+    <div class="tlt-footer-main">
+      <div class="tlt-footer-about">
+        <a class="tlt-footer-brand" href="/" aria-label="The Little Things Studios, home"><img class="tlt-footer-mark" src="/favicon.svg?v=3" alt="" width="32" height="32" /><span class="tlt-wordmark">the little things<span>.</span></span></a>
+        <p>Websites for local businesses, made in Ashland, Kentucky.</p>
+        <p><a href="mailto:hello@tlt-studios.com">hello@tlt-studios.com</a></p>
+      </div>
+      <nav class="tlt-footer-cols" aria-label="Footer">
+        <div><p class="tlt-footer-head">Services</p><ul>
+          <li><a href="/#websites">Websites</a></li>
+          <li><a href="/booking">Online booking</a></li>
+          <li><a href="/pricing#events">Event websites</a></li>
+          <li><a href="/pricing#care">Website care</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+        </ul></div>
+        <div><p class="tlt-footer-head">Studio</p><ul>
+          <li><a href="/work">Our work</a></li>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/careers.html">Join the team</a></li>
+          <li><a href="https://games.tlt-studios.com/">Games</a></li>
+        </ul></div>
+        <div><p class="tlt-footer-head">Clients</p><ul>
+          <li><a href="https://portal.tlt-studios.com/">Client login</a></li>
+          <li><a href="/payments.html">Pay an invoice</a></li>
+          <li><a href="/client-portal">About the client portal</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul></div>
+      </nav>
+    </div>
+    <div class="tlt-footer-legal">
+      <p>© <span data-year>2026</span> The Little Things Studios. The difference is in the details.</p>
+      <p><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a><a href="https://github.com/adamadkins" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+    </div>
+  </footer>
+  <!-- /shell:footer -->
   <script src="/script.js" defer></script>
+<script src="/site.js?v=20261210" defer></script>
 <script src="/season.js" defer></script>
 </body>
 </html>

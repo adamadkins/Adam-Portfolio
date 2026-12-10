@@ -15,59 +15,38 @@
     return node;
   };
 
-  // ---------- a string of things under the menu: lights, bunting or eggs ----------
-  // The header floats (2026-11): the mark on its own and the links in a pill, or on a phone a round menu button. The
-  // wire wraps all the way around that pill or button, with everything hanging straight down from its bottom, and it
-  // travels with the menu without ever hanging over the page (Adam, 2026-12-02: strung from the old bar's edge, then
-  // the page's top edge, they crossed the page or hid behind the menu; bulbs all the way around were too much, and a
-  // wire only along the bottom ended too harshly). `piece` draws one item hanging down from 0, 0; `groups` twinkle
+  // ---------- a string of things along the header's bottom line: lights, bunting or eggs ----------
+  // The header is a solid bar again since the 2026-12-10 redesign, with a thin line along its bottom, so the strip is strung
+  // along that line the whole width of the page, swagging between hooks like real lights, and stays with the header as the
+  // page scrolls (Adam, 2026-12-10: "the lights can go on that little line below the header now that it's back").
+  // (While the header floated, 2026-12-02 to 12-10, the wire wrapped the menu pill instead: strung from the page's top edge
+  // they crossed the page or hid behind the menu.) `piece` draws one item hanging down from 0, 0; `groups` twinkle
   // together as ONE animation each.
-  const strip = (className, step, sag, piece, groups = 1, { scale = 0.6 } = {}) => {
-    const header = $(".site-header");
+  const strip = (className, step, sag, piece, groups = 1) => {
+    const header = $(".tlt-header");
     if (!header) return;
-    const anchor = () => {
-      const nav = header.querySelector(".nav"), button = header.querySelector(".menu-toggle");
-      return matchMedia("(min-width: 701px)").matches ? nav : button;
-    };
     const build = () => {
-      const a = anchor(), h = header.getBoundingClientRect();
-      const r0 = a?.getBoundingClientRect();
-      if (!r0 || !r0.width) return `<svg class="season-strip ${className}" width="0" height="0" aria-hidden="true" focusable="false"></svg>`;
-      const o = 3;                                                     // the wire sits just outside the edge
-      const X = r0.left - h.left - o, Y = r0.top - h.top - o, W = r0.width + 2 * o, H = r0.height + 2 * o;
-      const r = Math.min(W, H) / 2, L = Math.max(0, W - 2 * r), P = L + Math.PI * r;
-      // A point along the lower half of the outline (left side, bottom, right side), and which way is out from there.
-      const at = s => {
-        if (s < Math.PI * r / 2) { const a2 = Math.PI - s / r; return [X + r + r * Math.cos(a2), Y + r + r * Math.sin(a2), a2]; }
-        s -= Math.PI * r / 2;
-        if (s < L) return [X + r + s, Y + H, Math.PI / 2];
-        s -= L;
-        const a2 = Math.PI / 2 - s / r; return [X + W - r + r * Math.cos(a2), Y + r + r * Math.sin(a2), a2];
-      };
-      const f = n => n.toFixed(1);
-      // The wire goes all the way around the menu; the bulbs hang only from the bottom (Adam, 2026-12-02: "make the
-      // black bar wrap all the way around ... but the lights only hang on the bottom of it").
-      const wire = L
-        ? `M${f(X + r)} ${f(Y)}H${f(X + W - r)}A${f(r)} ${f(r)} 0 0 1 ${f(X + W - r)} ${f(Y + H)}H${f(X + r)}A${f(r)} ${f(r)} 0 0 1 ${f(X + r)} ${f(Y)}Z`
-        : `M${f(X + r)} ${f(Y)}A${f(r)} ${f(r)} 0 1 1 ${f(X + r)} ${f(Y + H)}A${f(r)} ${f(r)} 0 1 1 ${f(X + r)} ${f(Y)}Z`;
-      const n = Math.max(3, Math.round(P / step)), gap = P / n;
+      const w = header.clientWidth, phone = w < 600, s = phone ? step * 0.78 : step, scale = phone ? 0.85 : 1;
+      const f = n => +n.toFixed(1), y0 = 0.5;                        // y0 is the middle of the header's 1px line
+      const n = Math.max(1, Math.round(w / s)), gap = w / n;           // a whole number of swags, so both ends meet the edge
+      let wire = `M0 ${y0}`;
       const buckets = Array.from({ length: groups }, () => "");
-      for (let i = 0, k = 0; i < n; i++) {
-        const [x, y, out] = at((i + 0.5) * gap);
-        if (Math.sin(out) < (L ? 0.8 : 0.35)) continue;               // not where the edge turns up the side
-        buckets[k % groups] += `<g transform="translate(${f(x)} ${f(y)}) scale(${scale})">${piece(0, 0, k)}</g>`;
-        k++;
+      for (let i = 0; i < n; i++) {
+        const a = i * gap, b = a + gap, mid = (a + b) / 2;
+        wire += `Q${f(mid)} ${f(y0 + sag * 2)} ${f(b)} ${y0}`;          // dips to y0 + sag halfway between hooks
+        buckets[i % groups] += `<g transform="translate(${f(mid)} ${f(y0 + sag)}) scale(${scale})">${piece(0, 0, i)}</g>`;
       }
-      return `<svg class="season-strip ${className}" width="${f(h.width)}" height="${f(h.height)}" aria-hidden="true" focusable="false"><path class="wire" d="${wire}" fill="none"/>${buckets.map((b, g) => `<g class="g${g}">${b}</g>`).join("")}</svg>`;
+      return `<svg class="season-strip ${className}" width="${w}" height="${sag + 40}" viewBox="0 0 ${w} ${sag + 40}" aria-hidden="true" focusable="false"><path class="wire" d="${wire}" fill="none"/>${buckets.map((b, g) => `<g class="g${g}">${b}</g>`).join("")}</svg>`;
     };
     let node = put(header, build());
     const rebuild = () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { const next = make(build()); node.replaceWith(next); made[made.indexOf(node)] = next; node = next; }, 120); };
-    onResize = rebuild;
+    let width = header.clientWidth;
+    const changed = () => { if (header.clientWidth !== width) { width = header.clientWidth; rebuild(); } };
+    onResize = changed;
     addEventListener("resize", onResize);
-    // The pill settles once its font has loaded, and changes size between a phone and a computer.
-    if (window.ResizeObserver) {
-      const watch = new ResizeObserver(rebuild);
-      header.querySelectorAll(".nav, .menu-toggle").forEach(el => watch.observe(el));
+    if (window.ResizeObserver) {                                       // a scrollbar coming or going changes the width too
+      const watch = new ResizeObserver(changed);
+      watch.observe(header);
       stopWatching = () => watch.disconnect();
     }
   };
@@ -95,8 +74,8 @@
   const marked = [];
   const costume = name => {
     const art = LOGOS[name];
-    document.querySelectorAll(".brand, .footer-brand").forEach(brand => {
-      if (!brand.querySelector(".brand-symbol, .footer-brand-icon")) return;
+    document.querySelectorAll(".tlt-brand, .tlt-footer-brand").forEach(brand => {
+      if (!brand.querySelector(".tlt-brand-mark, .tlt-footer-mark")) return;
       put(brand, `<img class="season-logo" src="/images/season/logo-${name}.webp" alt="" width="300" height="300" aria-hidden="true" style="--k:${art.k};--x:${art.x};--y:${art.y}">`);
       brand.classList.add("has-season-logo");
       marked.push(brand);
@@ -168,7 +147,7 @@
       });
       layer("season-hearts season-hearts-far");
       layer("season-hearts season-hearts-near");
-      put($(".brand"), heartBadge());
+      put($(".tlt-brand"), heartBadge());
     },
     newyear() {
       strip("season-stars", 54, 9, (x, y, i) => {
@@ -197,9 +176,9 @@
         sync();
         setTimeout(() => spiderBox.style.setProperty("--delay", ".25s"), 4200);   // after the first long descent, coming back is quick
       }
-      put($(".site-header"), web(96));
-      put($(".contact-teaser"), web(260));
-      put($(".site-footer"), web(160, true));
+      put($(".tlt-header"), web(96));
+      put($(".tlt-cta-band"), web(260));
+      put($(".tlt-footer"), web(160, true));
       costume("halloween");
       put(document.body, bats());
     },
@@ -211,7 +190,7 @@
       strip("season-lights", 30, 9, (x, y, i) => {
         const color = ["#ff4d57", "#ffc83d", "#4ddc8a", "#5aa7ff"][i % 4];
         return `<path d="M${x} ${y - 2}v4" stroke="#2d4a3a" stroke-width="2"/><circle cx="${x}" cy="${y + 9}" r="12" fill="${color}" opacity=".18"/><circle cx="${x}" cy="${y + 9}" r="5.2" fill="${color}"/>`;
-      }, 4, { scale: 0.58 });
+      }, 4);
       layer("season-snow season-snow-far");
       layer("season-snow season-snow-near");
       costume("christmas");

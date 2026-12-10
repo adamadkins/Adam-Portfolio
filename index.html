@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#fafafa" />
+  <meta name="theme-color" content="#ffffff" />
   <meta name="description" content="The Little Things Studios is an independent web designer and developer creating thoughtful digital experiences for businesses, brands, and ideas." />
   <link rel="canonical" href="https://tlt-studios.com/" />
   <meta property="og:type" content="website" />
@@ -23,388 +23,281 @@
   <meta name="twitter:image" content="https://tlt-studios.com/social-preview.png?v=5" />
   <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4" />
-  <link rel="stylesheet" href="/styles.css?v=20261123-games" />
+  <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/site.css?v=20261210" />
   <title>The Little Things Studios | Design & Development</title>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header" id="site-header">
-    <div class="header-inner container">
-      <a class="brand" href="#top" aria-label="The Little Things Studios, back to top">
-        <img class="brand-symbol" src="/favicon.svg?v=3" alt="" aria-hidden="true" width="43" height="43" />
-        <span class="brand-copy">
-          <span class="brand-name">the little things<span class="brand-name-dot">.</span></span>
-          <span class="brand-descriptor">WEBSITE DESIGN</span>
-        </span>
+<body class="t">
+  <!-- shell:header -->
+  <a class="skip-link tlt-skip" href="#main">Skip to content</a>
+  <header class="tlt-header" id="tlt-header">
+    <div class="tlt-bar">
+      <a class="tlt-brand" href="/" aria-label="The Little Things Studios, home">
+        <img class="tlt-brand-mark" src="/favicon.svg?v=3" alt="" width="36" height="36" />
+        <span class="tlt-wordmark">the little things<span>.</span></span>
       </a>
-
-      <nav class="nav" id="primary-navigation" aria-label="Main navigation">
-        <a class="nav-link" href="/work">Showcase</a>
-        <a class="nav-link" href="#services">Services</a>
-        <a class="nav-link" href="#packages">Pricing</a>
-        <a class="nav-link" href="/about.html">About</a>
-        <a class="nav-link" href="#games">Games</a>
-        <a class="nav-link nav-contact" href="/contact.html">Get in touch</a>
-        <a class="nav-link nav-portal" href="https://portal.tlt-studios.com/">Client login <span aria-hidden="true">↗</span></a>
+      <nav class="tlt-nav" aria-label="Main">
+        <div class="tlt-menu-wrap">
+          <button class="tlt-nav-link tlt-services-button" type="button" aria-expanded="false" aria-controls="tlt-services">Services <svg class="tlt-chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="tlt-services" id="tlt-services" hidden>
+            <div class="tlt-services-grid">
+              <a class="tlt-service" href="/#websites"><strong>Websites</strong><span>Designed and built for your business, and made to work on every phone.</span><em>From $500</em></a>
+              <a class="tlt-service" href="/booking"><strong>Online booking <b class="tlt-new">New</b></strong><span>Customers book appointments on your website, any time of day.</span><em>$10 a month</em></a>
+              <a class="tlt-service" href="/pricing#events"><strong>Event websites</strong><span>The date, the schedule, and the RSVPs, together in one place.</span><em>$150, then $15 a month</em></a>
+              <a class="tlt-service" href="/pricing#care"><strong>Website care</strong><span>Fixes and small changes after launch, or support for good.</span><em>Changes from $50</em></a>
+            </div>
+            <p class="tlt-services-foot"><a href="/pricing">See all pricing</a><a href="/contact.html">Not sure what you need? Ask me</a></p>
+          </div>
+        </div>
+        <a class="tlt-nav-link" href="/work">Our work</a>
+        <a class="tlt-nav-link" href="/pricing">Pricing</a>
+        <a class="tlt-nav-link" href="/about.html">About</a>
+        <a class="tlt-nav-link" href="https://games.tlt-studios.com/">Games</a>
       </nav>
-
-      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-navigation">
-        <span></span><span></span>
-      </button>
+      <div class="tlt-actions">
+        <a class="tlt-login" href="https://portal.tlt-studios.com/">Client login</a>
+        <a class="tlt-cta" href="/contact.html">Start a project</a>
+        <button class="tlt-menu-button" type="button" aria-expanded="false" aria-controls="tlt-sheet" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="tlt-sheet" id="tlt-sheet" hidden>
+      <p class="tlt-sheet-head">Services</p>
+      <ul class="tlt-sheet-services">
+        <li><a href="/#websites"><strong>Websites</strong><span>From $500</span></a></li>
+        <li><a href="/booking"><strong>Online booking <b class="tlt-new">New</b></strong><span>$10 a month</span></a></li>
+        <li><a href="/pricing#events"><strong>Event websites</strong><span>$150, then $15 a month</span></a></li>
+        <li><a href="/pricing#care"><strong>Website care</strong><span>Changes from $50</span></a></li>
+      </ul>
+      <ul class="tlt-sheet-links">
+        <li><a href="/work">Our work</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="https://games.tlt-studios.com/">Games</a></li>
+      </ul>
+      <div class="tlt-sheet-actions">
+        <a class="tlt-btn tlt-btn-primary" href="/contact.html">Start a project</a>
+        <a class="tlt-btn tlt-btn-secondary" href="https://portal.tlt-studios.com/">Client login</a>
+      </div>
     </div>
   </header>
-  <div class="menu-scrim" id="menu-scrim" aria-hidden="true"></div>
+  <!-- /shell:header -->
 
   <main id="main">
-    <section class="hero section" id="top" aria-labelledby="hero-title">
-      <div class="container">
-        <div class="hero-content">
-          <h1 id="hero-title" class="hero-title-stacked"><span class="hero-lead-in">the difference between good and great is</span><span class="hero-main-line"><span class="hero-main-first">THE <span class="hero-word-little">LITTLE</span></span><span class="hero-main-second">THINGS<span class="hero-period">.</span></span></span></h1>
-          <p class="hero-description">The Little Things Studios creates thoughtful, carefully crafted websites for businesses and brands. The difference is in the details.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#work">Explore my work <span aria-hidden="true">↗</span></a>
-            <a class="button button-text" href="#packages">View packages <span aria-hidden="true">↗</span></a>
-          </div>
+    <section class="h-hero" aria-labelledby="hero-title">
+      <div class="t-wrap h-hero-copy">
+        <h1 class="t-h1" id="hero-title">Websites for local businesses that care about the little things.</h1>
+        <p class="t-lead">The Little Things Studios designs, builds, and looks after thoughtful websites for businesses and brands, from Ashland, Kentucky. Online booking and event websites too.</p>
+        <div class="t-actions">
+          <a class="tlt-btn tlt-btn-primary" href="/contact.html">Start a project</a>
+          <a class="tlt-btn tlt-btn-secondary" href="/work">See our work</a>
         </div>
-
-        <div class="hero-showcase reveal" aria-label="A visual preview of creative website design">
-          <div class="showcase-grid" aria-hidden="true"></div>
-          <div class="showcase-note showcase-note-top"><span class="mini-star" aria-hidden="true">✳</span> BEAUTIFUL BY DESIGN</div>
-          <div class="showcase-window">
-            <div class="window-topbar">
-              <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span>designed to feel different</span>
-              <span class="window-topbar-right" aria-hidden="true">↗</span>
-            </div>
-            <div class="window-content">
-              <div class="window-content-top">
-                <span class="window-logotype">FORM<span>.</span></span>
-                <span class="window-navitem">What we do &nbsp; &nbsp; Our work &nbsp; &nbsp; About</span>
-                <span class="window-mini-button">Explore ↗</span>
-              </div>
-              <div class="window-feature">
-                <span class="window-index">01 / AN IDEA, BEAUTIFULLY EXECUTED</span>
-                <h2>Less noise.<br /><em>More meaning.</em></h2>
-                <p>A little simplicity goes a long way.</p>
-                <div class="window-art" aria-hidden="true">
-                  <span class="art-sun"></span>
-                  <span class="art-arch art-arch-a"></span>
-                  <span class="art-arch art-arch-b"></span>
-                  <span class="art-orbit"></span>
-                </div>
-              </div>
-              <div class="window-bottom">
-                <span>CREATIVE THINKING / CONSIDERED BUILDING</span>
-                <span>SCROLL TO EXPLORE &nbsp; ↓</span>
-              </div>
-            </div>
-          </div>
-          <div class="showcase-mobile" aria-hidden="true">
-            <span class="mobile-speaker"></span>
-            <span class="mobile-logo">FORM<span>.</span></span>
-            <span class="mobile-art"><span class="mobile-sun"></span><span class="mobile-hill"></span></span>
-            <span class="mobile-headline">Made to<br />matter.</span>
-            <span class="mobile-rule"></span>
-            <span class="mobile-bottom">EXPLORE WHAT'S POSSIBLE <span>↗</span></span>
-          </div>
-          
-        </div>
-        <div class="hero-footnote"><span>DESIGN MEETS TECHNOLOGY.</span><a href="#work">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a></div>
+        <p class="t-note">No payment required to inquire.</p>
       </div>
-    </section>
-
-
-    <div class="specs" aria-label="What every site comes with: looks great on a phone, easy to find, selling online, bookings, always up to date, quick to load, lasting care, your own address, and messages that reach you.">
-      <span class="specs-dots" aria-hidden="true"></span>
-      <div class="specs-viewport"><div class="specs-slide"><div class="specs-track"><ul class="specs-group"><li class="spec"><span class="spec-art"><svg class="v v-phone" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="14" height="25" rx="3.5"/><path class="v-bar" d="M13 10h6M13 14h6M13 18h3"/></svg></span><span class="spec-text"><strong>Looks great on a phone</strong><small>Every screen, every size</small></span></li><li class="spec"><span class="spec-art"><svg class="v v-find" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="v-pin" d="M16 28s8-7.2 8-13a8 8 0 1 0-16 0c0 5.8 8 13 8 13z"/><circle class="v-pin-dot" cx="16" cy="15" r="2.6"/></svg></span><span class="spec-text"><strong>Easy to find</strong><small>Hours, address and map up front</small></span></li><li class="spec"><span class="spec-art"><svg class="v v-bag" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h20l-1.8 16H7.8z"/><path d="M11 10V8a5 5 0 0 1 10 0v2"/><circle class="v-badge" cx="25" cy="7" r="4" fill="currentColor" stroke="none"/></svg></span><span class="spec-text"><strong>Sell online</strong><small>Shop or pickup orders</small></span></li><li class="spec"><span class="spec-art"><svg class="v v-cal" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="24" height="22" rx="4"/><path d="M4 13h24M10 3v6M22 3v6"/><path class="v-check" d="M11 20l3.4 3.4L21.5 16.5"/></svg></span><span class="spec-text"><strong>Take bookings</strong><small>Appointments without phone tag</small></span></li><li class="spec"><span class="spec-art"><svg class="v v-switch" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="26" height="14" rx="7" class="v-track"/><circle class="v-knob" cx="10" cy="16" r="4" fill="currentColor" stroke="none"/></svg></span><span class="spec-text"><strong>Always up to date</strong><small>Hours and specials, changed in minutes</small></span></li><li class="spec"><span class="spec-art"><svg class="v v-speed" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20a12 12 0 0 1 24 0"/><path class="v-needle" d="M16 20l6-7"/><circle cx="16" cy="20" r="1.8" fill="currentColor" stroke="none"/></svg></span><span class="spec-text"><strong>Quick to load</strong><small>No waiting around</small></span></li><li class="spec"><span class="spec-art"><svg class="v v-care" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="v-heart" d="M16 27S4 19.5 4 11.5A6.5 6.5 0 0 1 16 8a6.5 6.5 0 0 1 12 3.5C28 19.5 16 27 16 27z"/></svg></span><span class="spec-text"><strong>Care that lasts</strong><small>Fixes and small changes, for good</small></span></li><li class="spec"><span class="spec-art"><svg class="v v-globe" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4c-4 4-4 20 0 24M16 4c4 4 4 20 0 24"/></svg></span><span class="spec-text"><strong>Your own address</strong><small>yourbusiness.com, in your account</small></span></li><li class="spec"><span class="spec-art"><svg class="v v-mail" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="4"/><path d="M5 10l11 8 11-8"/><circle class="v-ping" cx="27" cy="7" r="3.5" fill="currentColor" stroke="none"/></svg></span><span class="spec-text"><strong>Messages that reach you</strong><small>A contact form that works</small></span></li></ul></div></div></div>
-    </div>
-
-    <section class="work-section section section-muted" id="work" aria-labelledby="work-title">
-      <div class="container">
-        <div class="section-heading reveal">
-          <div><p class="eyebrow section-kicker">01 / SHOWCASE</p><h2 id="work-title">A few things<br />I've <span class="text-secondary">been building.</span></h2></div>
-          <p>Live websites for real businesses, not mock-ups. Take a look around each one.</p>
-        </div>
-        <!-- To add a project: copy one of the <article class="spread"> blocks, give it a new id, set --panel on it,
-             and swap in two screenshots (a wide one and a phone one) in /images/work/. -->
-        <div class="spreads">
-          <article class="spread spread--chasing reveal" id="work-chasing606" style="--panel:#b7bd9a">
-            <div class="spread-stage">
-              <div class="spread-browser"><span class="spread-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="/images/work/chasing-desktop-960.webp" srcset="/images/work/chasing-desktop-640.webp 640w, /images/work/chasing-desktop-960.webp 960w, /images/work/chasing-desktop.webp 1280w" sizes="(max-width:800px) 78vw, 62vw" width="1280" height="712" loading="lazy" decoding="async" alt="The Chasing606 homepage: a bowhunter kneeling beside a mature buck, with the headline “From the heart of 606.”"></div>
-              <div class="spread-phone"><img src="/images/work/chasing-phone-400.webp" srcset="/images/work/chasing-phone-240.webp 240w, /images/work/chasing-phone-400.webp 400w, /images/work/chasing-phone.webp 780w" sizes="(max-width:800px) 24vw, 190px" width="780" height="1572" loading="lazy" decoding="async" alt="The Chasing606 homepage on a phone"></div>
-            </div>
-            <div class="spread-copy">
-              <div><p class="project-meta">E-COMMERCE / DESIGN &amp; DEVELOPMENT</p><h3>Chasing606</h3></div>
-              <div>
-                <p class="work-summary">An outdoor-inspired brand and its storefront, built so exploring the catalog feels as considered as the brand itself.</p>
-                <div class="work-actions">
-                  <a class="work-visit" href="https://chasing606.adkins-adam04.workers.dev/" target="_blank" rel="noopener noreferrer">Visit website <span aria-hidden="true">↗</span></a>
-                  <a class="project-view" href="/work/chasing606.html">See the full showcase <span aria-hidden="true">→</span></a>
-                </div>
-              </div>
-            </div>
-          </article>
-          <article class="spread spread--flip reveal" id="work-davis-brown" style="--panel:#b8c1ec">
-            <div class="spread-stage">
-              <div class="spread-browser"><span class="spread-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="/images/work/davis-desktop-960.webp" srcset="/images/work/davis-desktop-640.webp 640w, /images/work/davis-desktop-960.webp 960w, /images/work/davis-desktop.webp 1280w" sizes="(max-width:800px) 78vw, 62vw" width="1280" height="770" loading="lazy" decoding="async" alt="The Davis Brown homepage: “Davis Brown, Editor” beside an 8-bit room where he edits at night"></div>
-              <div class="spread-phone"><img src="/images/work/davis-phone-400.webp" srcset="/images/work/davis-phone-240.webp 240w, /images/work/davis-phone-400.webp 400w, /images/work/davis-phone.webp 780w" sizes="(max-width:800px) 24vw, 190px" width="780" height="1688" loading="lazy" decoding="async" alt="The Davis Brown homepage on a phone"></div>
-            </div>
-            <div class="spread-copy">
-              <div><p class="project-meta">PORTFOLIO / DESIGN &amp; DEVELOPMENT</p><h3>Davis Brown</h3></div>
-              <div>
-                <p class="work-summary">A video editor’s portfolio drawn as an 8-bit editing room, with his YouTube numbers kept up to date on their own.</p>
-                <div class="work-actions">
-                  <a class="work-visit" href="https://www.davisbrownediting.com/" target="_blank" rel="noopener noreferrer">Visit website <span aria-hidden="true">↗</span></a>
-                  <a class="project-view" href="/work/davis-brown.html">See the full showcase <span aria-hidden="true">→</span></a>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-        <p class="spreads-next reveal"><a class="inline-link spreads-all" href="/work">See all my work <span aria-hidden="true">→</span></a><span class="spreads-sep"> · </span>Want one of these for your business? <a class="inline-link" href="/contact.html">Tell me about it <span aria-hidden="true">↗</span></a></p>
-      </div>
-    </section>
-
-    <section class="services-section section" id="services" aria-labelledby="services-title">
-      <div class="container">
-        <div class="section-heading section-heading-tight reveal">
-          <div><p class="eyebrow section-kicker">02 / WHAT I DO</p><h2 id="services-title">Good looks.<br /><span class="text-secondary">Great thinking.</span></h2></div>
-          <p>Everything a good website needs, from first impression to final detail.</p>
-        </div>
-        <!-- 2026-12-02: all four at once, in two rows that swap widths (it was a pinned sideways slide, over 4,000px of
-             scrolling on a computer). The illustrations play while each card is on screen (services-scroll.js). -->
-        <div class="svc-grid" id="services-scroll">
-          <article class="hs-panel svc svc--wide svc--design">
-            <div class="hs-copy"><h3>Web design</h3><p>A look that&rsquo;s unmistakably yours, with pages your customers find easy to use.</p></div>
-            <div class="art art-design" aria-hidden="true">
-              <div class="ad-page"><span class="ad-bar"></span><span class="ad-hero"></span><span class="ad-cards"><i></i><i></i><i></i></span></div>
-              <div class="ad-swatches"><i style="background:#14202e"></i><i style="background:#8a9faf"></i><i style="background:#e5cf92"></i><i style="background:#b7bd9a"></i><b>Aa</b></div>
-            </div>
-          </article>
-          <article class="hs-panel svc hs-dark svc--build">
-            <div class="hs-copy"><h3>Development</h3><p>Built to work well on every phone and computer, load quickly, and keep running smoothly.</p></div>
-            <div class="art art-code" aria-hidden="true">
-              <div class="ac-bar"><i></i><i></i><i></i><span>index.html</span></div>
-              <pre class="ac-body"><span class="l1"><b>&lt;main</b> <em>class</em>=<u>"home"</u><b>&gt;</b></span><span class="l2">  <b>&lt;h1&gt;</b>Your name here<b>&lt;/h1&gt;</b></span><span class="l3">  <b>&lt;form</b> <em>action</em>=<u>"/api/contact"</u><b>&gt;</b></span><span class="l4">    <b>&lt;button&gt;</b>Say hello<b>&lt;/button&gt;</b></span><span class="l5">  <b>&lt;/form&gt;</b></span><span class="l6"><b>&lt;/main&gt;</b><i class="ac-caret"></i></span></pre>
-              <span class="ac-ok">200 OK</span>
-            </div>
-          </article>
-          <article class="hs-panel svc svc--wide hs-tint svc--redo">
-            <div class="hs-copy"><h3>Redesign &amp; refinement</h3><p>Is your website showing its age? I&rsquo;ll give it a fresh look and make it work the way you need it to now.</p></div>
-            <div class="art art-redo" aria-hidden="true">
-              <div class="ar-old">
-                <p class="ro-nav"><u>Home</u> | <u>About Us</u> | <u>Services</u> | <u>Contact</u></p>
-                <h4>Welcome to Our Website</h4>
-                <div class="ro-row"><span class="ro-img">image</span><p>We are a company. We offer many services. Please look around our website and contact us for more information about what we do.</p></div>
-                <p class="ro-text">Copyright 2009. All rights reserved. Best viewed in Internet Explorer.</p>
-                <span class="ro-btn">Submit</span>
-              </div>
-              <div class="ar-slide">
-                <div class="ar-new">
-                  <p class="rn-nav"><b></b><span>Work</span><span>About</span><em>Get in touch</em></p>
-                  <div class="rn-hero"><h4>Your business, beautifully online<i>.</i></h4><p>Clear, fast and made to be remembered.</p><span class="rn-btn">Start a project ↗</span></div>
-                  <div class="rn-cards"><i></i><i></i><i></i></div>
-                </div>
-              </div>
-              <div class="ar-rail"><span class="ar-handle"></span></div>
-              <span class="ar-tag ar-tag-old">BEFORE</span><span class="ar-tag ar-tag-new">AFTER</span>
-            </div>
-          </article>
-          <article class="hs-panel svc svc--care">
-            <div class="hs-copy"><h3>Lifetime website care</h3><p>Long-term help with fixes, small changes, and keeping your site working as phones and browsers change.</p></div>
-            <div class="art art-care" aria-hidden="true">
-              <p class="aw-head">Included with Lifetime Support</p>
-              <ul><li><i></i>Troubleshooting</li><li><i></i>Minor content changes</li><li><i></i>Compatibility upkeep</li></ul>
-              <img class="aw-wrench" src="/images/wrench.webp" width="48" height="34" alt="">
-            </div>
-          </article>
-        </div>
-        <p class="services-cta reveal">Not sure which one you need? <a class="inline-link" href="/contact.html">Tell me about your project <span aria-hidden="true">↗</span></a></p>
-      </div>
-    </section>
-
-    <section class="packages-section section section-muted" id="packages" aria-labelledby="packages-title">
-      <div class="container">
-        <div class="section-heading reveal">
-          <div><p class="eyebrow section-kicker">03 / PRICING</p><h2 id="packages-title">A great website.<br /><span class="text-secondary">A clear starting point.</span></h2></div>
-          <p>Simple prices, shown up front. Choose a starting point, share your project, and receive a proposal before any payment.</p>
-        </div>
-        <div class="price-tabs reveal" role="tablist" aria-label="What are you planning?" hidden>
-          <span class="price-pill" aria-hidden="true"></span>
-          <button class="price-tab" role="tab" type="button" id="tab-website" aria-controls="panel-website" aria-selected="true">A website</button>
-          <button class="price-tab" role="tab" type="button" id="tab-event" aria-controls="panel-event" aria-selected="false" tabindex="-1">An event</button>
-        </div>
-        <div class="price-viewport reveal"><div class="price-track">
-        <div class="price-panel" id="panel-website" role="tabpanel" aria-labelledby="tab-website">
-          <p class="price-intro">A thoughtful website for your business, or a portfolio that puts your work first.</p>
-          <div class="price-grid price-grid-three">
-            <article class="price-card">
-              <p class="price-label">THE ESSENTIALS</p>
-              <h3>Website Essentials<span class="package-period">.</span></h3>
-              <p class="price-summary">A considered website built for your business, from first impression to launch.</p>
-              <p class="price-amount"><span>$750</span><small>one-time</small></p>
-              <ul class="price-features"><li>Custom, responsive website design</li><li>Essential pages and contact form</li><li>Basic SEO setup</li><li>Deployment and launch assistance</li><li>3 months of support after launch: fixes and small text or image changes</li></ul>
-              <a class="price-button" href="/contact.html?package=essential">Request Essentials <span aria-hidden="true">↗</span></a>
-            </article>
-            <article class="price-card">
-              <p class="price-label">FOR CREATIVES &amp; PROFESSIONALS</p>
-              <h3>Portfolio Website<span class="package-period">.</span></h3>
-              <p class="price-summary">A polished home for your work, your story, and the next opportunity.</p>
-              <p class="price-amount"><span>$500</span><small>one-time</small></p>
-              <ul class="price-features"><li>Custom, responsive portfolio design</li><li>Dedicated space for your work and projects</li><li>About section and contact links</li><li>Basic SEO setup</li><li>Deployment and launch assistance</li></ul>
-              <a class="price-button" href="/contact.html?package=portfolio">Request a Portfolio <span aria-hidden="true">↗</span></a>
-            </article>
-            <article class="price-card is-featured">
-              <p class="price-label">PEACE OF MIND</p>
-              <h3>Website + Lifetime Support<span class="package-period">.</span></h3>
-              <p class="price-summary">Everything in Essentials, plus long-term care for the original website.</p>
-              <p class="price-amount"><span>$1,500</span><small>one-time</small></p>
-              <ul class="price-features"><li>Everything in Website Essentials</li><li>Ongoing troubleshooting and bug fixes</li><li>Minor text and image changes</li><li>Reasonable compatibility and maintenance updates</li><li>No recurring support subscription</li></ul>
-              <a class="price-button" href="/contact.html?package=lifetime">Request Lifetime Support <span aria-hidden="true">↗</span></a>
-            </article>
-          </div>
-        </div>
-        <div class="price-panel" id="panel-event" role="tabpanel" aria-labelledby="tab-event">
-          <p class="price-intro">For weddings, reunions, fundraisers, church events, and everything with a date on it. Get the details in one place, keep it live for the months you need, and renew whenever the next event comes around.</p>
-          <div class="price-grid price-grid-single">
-            <article class="price-card is-featured">
-              <p class="price-label">ONE FLEXIBLE EVENT WEBSITE</p>
-              <h3>Event Website<span class="package-period">.</span></h3>
-              <p class="price-summary">The story, schedule, travel details, RSVP, and photos, all together in one polished place.</p>
-              <p class="price-amount"><span>$150</span><small>setup, then $15 a month live</small></p>
-              <ul class="price-features"><li>Flexible layout for event details, schedule, map, and travel information</li><li>RSVP or sign-up link</li><li>Photo gallery</li><li>Small updates included while it’s live</li><li>Renew any time; updates included, with no setup fee again</li></ul>
-              <p class="price-example">Pay the $150 setup once, then $15 for each month you want the website live. A 2-month event costs $180.</p>
-              <a class="price-button" href="/contact.html?package=event-website">Request an Event Website <span aria-hidden="true">↗</span></a>
-            </article>
-          </div>
-        </div>
-        </div></div>
-        <div class="price-fine reveal">
-          <button class="price-fine-toggle" type="button" aria-expanded="false" aria-controls="price-fine-body"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>The fine print</button>
-          <div class="price-fine-body" id="price-fine-body"><div class="price-fine-inner">
-          <p><strong>Event websites.</strong> The setup fee is paid once. Months are paid ahead, only for the time you want the site live, with no subscription and nothing charged automatically. When the paid months end, the site rests: it goes offline but is kept, and you can renew from your client portal whenever you need it again.</p>
-          <p><strong>After your included support.</strong> When Website Essentials’ 3 months of support end, you can request changes from your client portal (quoted from $50, depending on the work) or upgrade to Lifetime Support for $750, the difference between the two packages.</p>
-          <p><strong>About lifetime support.</strong> Support applies to the original delivered website while it remains operational and The Little Things Studios continues providing website services. It covers reasonable troubleshooting, bug fixes, minor content changes, and compatibility maintenance, not unlimited development, major redesigns, new features, replacement websites, hosting, domains, or third-party fees. No guaranteed response time. Final scope and support terms are agreed in writing before work begins.</p>
-          <p>Nothing here is an instant purchase. Submitting an inquiry does not charge you. I review your project and send an agreement and Stripe invoice after approval.</p>
-        </div></div>
-        </div>
-        <p class="price-more reveal">Need something more specific, or prefer a project deposit? <a href="/contact.html">Request a custom quote ↗</a> Already have an invoice? <a href="/payments.html">Pay it securely ↗</a></p>
-      </div>
-    </section>
-
-    <section class="about-section section" id="about" aria-labelledby="about-title">
-      <div class="container about-layout">
-        <div class="about-copy reveal">
-          <p class="eyebrow section-kicker">04 / A LITTLE ABOUT ME</p>
-          <h2 id="about-title">Designer by instinct.<br /><span class="text-secondary">Problem-solver by nature.</span></h2>
-          <p class="about-lead">I'm Adam. I work at the intersection of creativity and technology, where good ideas become well-built experiences.</p>
-          <p>With a background in information technology and a growing portfolio of design and development work, I bring both a creative eye and a practical mindset to every project. I care about the small details because they're what make the whole experience feel right.</p>
-          <p class="about-built">And yes, this website too. I designed and built every page of tlt-studios.com myself.</p>
-          <a class="inline-link" href="/about.html">More about the studio <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="about-visual reveal" aria-label="The Little Things Studios, design and technology">
-          <div class="about-visual-top"><span>THE LITTLE THINGS STUDIOS / 001</span><span>INDEPENDENT STUDIO ↗</span></div>
-          <div class="about-monogram">a<span>.</span></div>
-          <div class="about-visual-bottom"><div><span class="about-visual-label">A BALANCE OF</span><strong>Creative thinking.<br />Technical depth.</strong></div><span class="about-visual-cross" aria-hidden="true">✳</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="philosophy-section section section-muted" aria-labelledby="philosophy-title">
-      <div class="container">
-        <p class="eyebrow section-kicker reveal">05 / HOW I THINK</p>
-        <div class="philosophy-layout reveal">
-          <h2 id="philosophy-title">The best design<br />doesn't need to <em class="whisper" role="button" tabindex="0" aria-label="shout. Activate to make it louder.">shout.</em></h2>
-          <div><p>Clarity over clutter. Purpose over trends. Every interaction, line of text, and visual detail should earn its place.</p><span class="philosophy-signoff">SIMPLE, NEVER SIMPLISTIC. <span aria-hidden="true">✳</span></span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- The studio's free daily games (games.tlt-studios.com). Unnumbered: a side project, not a service. -->
-    <section class="games-section section" id="games" aria-labelledby="games-title">
-      <div class="container games-layout reveal">
-        <div class="games-copy">
-          <p class="eyebrow section-kicker">ON THE SIDE / GAMES</p>
-          <h2 id="games-title">A little puzzle,<br /><span class="text-secondary">every day.</span></h2>
-          <p>Four free daily games, made in the studio. A few quiet minutes with your morning coffee. No ads, and no account needed.</p>
-          <a class="button button-primary" href="https://games.tlt-studios.com/">Play today's games <span aria-hidden="true">↗</span></a>
-        </div>
-        <ul class="games-list" aria-label="The games">
-          <li><a class="games-card" href="https://games.tlt-studios.com/paper-chain/"><img src="/images/games/paper-chain.png" alt="" width="64" height="64" loading="lazy" /><span class="games-card-text"><strong>Paper Chain</strong><span>A chain of linked words, solved one link at a time.</span></span><span class="games-card-go" aria-hidden="true">↗</span></a></li>
-          <li><a class="games-card" href="https://games.tlt-studios.com/cross-stitch/"><img src="/images/games/cross-stitch.png" alt="" width="64" height="64" loading="lazy" /><span class="games-card-text"><strong>Cross Stitch</strong><span>A little crossword, five across and five down.</span></span><span class="games-card-go" aria-hidden="true">↗</span></a></li>
-          <li><a class="games-card" href="https://games.tlt-studios.com/categories/"><img src="/images/games/categories.png" alt="" width="64" height="64" loading="lazy" /><span class="games-card-text"><strong>Categories!</strong><span>Game-show trivia. One category, five clues.</span></span><span class="games-card-go" aria-hidden="true">↗</span></a></li>
-          <li><a class="games-card" href="https://games.tlt-studios.com/spin-it/"><img src="/images/games/spin-it.png" alt="" width="64" height="64" loading="lazy" /><span class="games-card-text"><strong>Spin It</strong><span>Spin, call letters, and solve the phrase.</span></span><span class="games-card-go" aria-hidden="true">↗</span></a></li>
+      <div class="h-shelf">
+        <ul class="t-wrap h-phones" aria-label="Websites the studio built">
+          <li><a href="/work/wonderfully-made.html"><figure><div class="t-phone"><img src="/images/work/page/wonderfully-made-m-1.webp" width="390" height="844" alt="The Wonderfully Made Salon and Spa website on a phone" fetchpriority="high"></div><figcaption><strong>Wonderfully Made</strong><span>Hair salon, Worthington, Kentucky</span></figcaption></figure></a></li>
+          <li><a href="/work/porter.html"><figure><div class="t-phone"><img src="/images/work/page/porter-m-1.webp" width="390" height="844" alt="The Porter Property Maintenance website on a phone"></div><figcaption><strong>Porter Property Maintenance</strong><span>Pressure washing</span></figcaption></figure></a></li>
+          <li><a href="/work/chasing606.html"><figure><div class="t-phone"><img src="/images/work/page/chasing606-m-1.webp" width="390" height="844" alt="The Chasing606 website on a phone"></div><figcaption><strong>Chasing606</strong><span>Outdoor brand and shop</span></figcaption></figure></a></li>
+          <li><a href="/work/davis-brown.html"><figure><div class="t-phone"><img src="/images/work/page/davis-brown-m-1.webp" width="390" height="844" alt="The Davis Brown website on a phone"></div><figcaption><strong>Davis Brown</strong><span>Video editor</span></figcaption></figure></a></li>
         </ul>
       </div>
     </section>
 
-
-    <section class="contact-section contact-teaser" id="contact" aria-labelledby="contact-title">
-      <div class="idea-bulb reveal" aria-hidden="true">
-        <svg viewBox="0 0 220 320" focusable="false">
-          <defs>
-            <radialGradient id="bulb-glow" cx="50%" cy="50%" r="50%">
-              <stop offset="0" stop-color="#ffe8ad" stop-opacity=".42" />
-              <stop offset=".55" stop-color="#ffe8ad" stop-opacity=".12" />
-              <stop offset="1" stop-color="#ffe8ad" stop-opacity="0" />
-            </radialGradient>
-          </defs>
-          <g class="bulb-outline" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
-            <path class="bulb-glass" d="M110 22C68 22 36 54 36 96c0 27 14 46 29 62 10 11 14 21 14 34h62c0-13 4-23 14-34 15-16 29-35 29-62 0-42-32-74-74-74z" />
-            <path d="M79 192h62M81 205h58M84 218h52M89 231h42M95 244h30" />
-            <path d="M96 244q14 16 28 0" />
-            <path class="bulb-filament" d="M94 192v-38q0-20 16-20t16 20v38M99 152q5-9 11 0t11 0" />
-          </g>
-          <g class="bulb-lit" fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <circle class="bulb-halo" cx="110" cy="104" r="124" fill="url(#bulb-glow)" stroke="none" />
-            <g class="bulb-lit-glass">
-              <g stroke="#ffe8ad" stroke-width="3" opacity=".85">
-                <path d="M110 -8v-14M44 20 34 8M176 20l10-12M10 72H-4M210 72h14M18 128l-12 8M202 128l12 8" />
-              </g>
-              <path stroke="#ffe8ad" stroke-width="3" d="M110 22C68 22 36 54 36 96c0 27 14 46 29 62 10 11 14 21 14 34h62c0-13 4-23 14-34 15-16 29-35 29-62 0-42-32-74-74-74z" />
-            </g>
-            <path class="bulb-lit-filament" stroke="#fff3cf" stroke-width="3.5" d="M94 192v-38q0-20 16-20t16 20v38M99 152q5-9 11 0t11 0" />
-          </g>
-        </svg>
-      </div>
-      <div class="container contact-inner reveal">
-        <div class="contact-copy">
-          <p class="eyebrow contact-kicker">06 / THE NEXT STEP</p>
-          <h2 id="contact-title">Have something<br /><span>good in mind?</span></h2>
-          <p>Let's talk about your idea. Tell me what you're looking for, and I'll put together a thoughtful next step.</p>
-          <a class="button button-light" href="/contact.html">Start a project <span aria-hidden="true">↗</span></a>
-          <span class="contact-footnote">NO PAYMENT REQUIRED TO INQUIRE</span>
+    <section class="t-section" id="services" aria-labelledby="services-title">
+      <div class="t-wrap">
+        <div class="t-head t-head-split">
+          <h2 class="t-h2" id="services-title">Websites, and the tools that go with them.</h2>
+          <p class="t-lead">Everything a good website needs, from first impression to final detail.</p>
+        </div>
+        <div class="h-products">
+          <a class="h-product" id="websites" href="/pricing#websites">
+            <div class="h-product-art h-art-site" aria-hidden="true"><div class="t-browser"><img src="/images/work/chasing-desktop-960.webp" width="960" height="534" alt="" loading="lazy"></div></div>
+            <div class="h-product-copy">
+              <h3 class="t-h3">Websites</h3>
+              <p>A look that’s unmistakably yours, with pages your customers find easy to use. Built to work well on every phone and computer, load quickly, and keep running smoothly.</p>
+              <p class="h-product-foot"><span class="t-price">From $500, one time</span><span class="t-link">See website pricing</span></p>
+            </div>
+          </a>
+          <a class="h-product" href="/booking">
+            <div class="h-product-art h-art-booking" aria-hidden="true">
+              <div class="t-phone"><img src="/images/booking/customer-service-390.webp" width="390" height="844" alt="" loading="lazy"></div>
+              <div class="t-phone"><img src="/images/booking/customer-time-390.webp" width="390" height="844" alt="" loading="lazy"></div>
+            </div>
+            <div class="h-product-copy">
+              <h3 class="t-h3">Online booking<b class="tlt-new">New</b></h3>
+              <p>Customers book appointments on your website, any time of day. You run the day from your phone.</p>
+              <p class="h-product-foot"><span class="t-price">$10 a month</span><span class="t-link">How booking works</span></p>
+            </div>
+          </a>
+        </div>
+        <div class="h-more">
+          <a href="/pricing#events"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="24" height="22" rx="4"/><path d="M4 13h24M10 3v6M22 3v6"/><path d="M11 20l3.4 3.4L21.5 16.5"/></svg><strong>Event websites</strong><span>For weddings, reunions, fundraisers, church events, and everything with a date on it.</span><em>$150, then $15 a month</em></a>
+          <a href="/pricing#care"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 27S4 19.5 4 11.5A6.5 6.5 0 0 1 16 8a6.5 6.5 0 0 1 12 3.5C28 19.5 16 27 16 27z"/></svg><strong>Website care</strong><span>Long-term help with fixes, small changes, and keeping your site working as phones and browsers change.</span><em>Changes from $50</em></a>
+          <a href="/contact.html"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26.5 13A11 11 0 0 0 6.6 10"/><path d="M5.5 19a11 11 0 0 0 19.9 3"/><path d="M6 4v6h6M26 28v-6h-6"/></svg><strong>Redesigns</strong><span>Is your website showing its age? I’ll give it a fresh look and make it work the way you need it to now.</span><em>Tell me about it</em></a>
+          <a href="/client-portal"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="24" height="18" rx="4"/><path d="M10 12h12M10 17h7"/><path d="M11 23l-2 5 7-5"/></svg><strong>Your client portal</strong><span>Follow your project, approve the launch, pay invoices, and send messages, all in one place.</span><em>Included</em></a>
+        </div>
+        <div class="h-included">
+          <h3 class="t-h3">Every website comes with</h3>
+          <ul>
+            <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="14" height="25" rx="3.5"/><path d="M13 10h6M13 14h6M13 18h3"/></svg><strong>Looks great on a phone</strong><span>Every screen, every size.</span></li>
+            <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 28s8-7.2 8-13a8 8 0 1 0-16 0c0 5.8 8 13 8 13z"/><circle cx="16" cy="15" r="2.6"/></svg><strong>Easy to find</strong><span>Hours, address, and map up front.</span></li>
+            <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20a12 12 0 0 1 24 0"/><path d="M16 20l6-7"/><circle cx="16" cy="20" r="1.8" fill="currentColor" stroke="none"/></svg><strong>Quick to load</strong><span>No waiting around.</span></li>
+            <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4c-4 4-4 20 0 24M16 4c4 4 4 20 0 24"/></svg><strong>Your own address</strong><span>yourbusiness.com, in your account.</span></li>
+            <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="4"/><path d="M5 10l11 8 11-8"/><circle cx="27" cy="7" r="3.5" fill="currentColor" stroke="none"/></svg><strong>Messages that reach you</strong><span>A contact form that works.</span></li>
+            <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="26" height="14" rx="7"/><circle cx="10" cy="16" r="4" fill="currentColor" stroke="none"/></svg><strong>Always up to date</strong><span>Hours and specials, changed in minutes.</span></li>
+          </ul>
         </div>
       </div>
     </section>
 
+    <section class="t-section t-band" id="work" aria-labelledby="work-title">
+      <div class="t-wrap">
+        <div class="t-head t-head-split">
+          <h2 class="t-h2" id="work-title">A few things I’ve been building.</h2>
+          <p class="t-lead">Live websites for real businesses, not mock-ups. Take a look around each one.</p>
+        </div>
+        <div class="h-work">
+          <a href="/work/wonderfully-made.html"><div class="h-work-art" style="--panel:#d3c7ac"><div class="t-browser"><img src="/images/work/wonderfully-desktop-960.webp" width="960" height="600" alt="The Wonderfully Made homepage, with the salon’s round badge logo" loading="lazy"></div></div><div class="h-work-copy"><h3 class="t-h3">Wonderfully Made</h3><span>A faith-centered hair salon, easy to book, with her real work front and center.</span></div></a>
+          <a href="/work/porter.html"><div class="h-work-art" style="--panel:#e5cf92"><div class="t-browser"><img src="/images/work/porter-desktop-960.webp" width="960" height="590" alt="The Porter Property Maintenance homepage: “Pressure washing, done right.”" loading="lazy"></div></div><div class="h-work-copy"><h3 class="t-h3">Porter Property Maintenance</h3><span>An established pressure-washing business, redesigned to be easier to understand and easier to contact.</span></div></a>
+          <a href="/work/chasing606.html"><div class="h-work-art" style="--panel:#b7bd9a"><div class="t-browser"><img src="/images/work/chasing-desktop-960.webp" width="960" height="534" alt="The Chasing606 homepage: a bowhunter kneeling beside a mature buck, with the headline “From the heart of 606.”" loading="lazy"></div></div><div class="h-work-copy"><h3 class="t-h3">Chasing606</h3><span>An outdoor-inspired brand and its storefront.</span></div></a>
+          <a href="/work/davis-brown.html"><div class="h-work-art" style="--panel:#b8c1ec"><div class="t-browser"><img src="/images/work/davis-desktop-960.webp" width="960" height="578" alt="The Davis Brown homepage: “Davis Brown, Editor” beside an 8-bit room where he edits at night" loading="lazy"></div></div><div class="h-work-copy"><h3 class="t-h3">Davis Brown</h3><span>A video editor’s portfolio drawn as an 8-bit editing room, with his YouTube numbers kept up to date on their own.</span></div></a>
+        </div>
+        <p class="h-work-foot"><a class="tlt-btn tlt-btn-secondary" href="/work">See all our work</a></p>
+      </div>
+    </section>
+
+    <section class="t-section" id="process" aria-labelledby="process-title">
+      <div class="t-wrap">
+        <div class="t-head"><h2 class="t-h2" id="process-title">How it works</h2></div>
+        <ol class="h-steps">
+          <li><h3 class="t-h3">Tell me about your business</h3><p>Share what you’re looking for. It takes a couple of minutes, and there’s no payment to inquire.</p></li>
+          <li><h3 class="t-h3">Get a proposal</h3><p>I review your project and send the price in writing. Once you approve, you get an agreement and a Stripe invoice.</p></li>
+          <li><h3 class="t-h3">Watch it come together</h3><p>Follow along in your client portal: see each preview, leave feedback, and approve the launch.</p></li>
+          <li><h3 class="t-h3">Go live</h3><p>Your website goes live at your own address, and you can ask for changes from your portal whenever you need them.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="t-section t-band" id="packages" aria-labelledby="packages-title">
+      <div class="t-wrap">
+        <div class="t-head t-head-split">
+          <h2 class="t-h2" id="packages-title">Simple prices, shown up front.</h2>
+          <p class="t-lead">Choose a starting point, share your project, and receive a proposal before any payment.</p>
+        </div>
+        <div class="p-plans">
+          <article class="p-plan">
+            <h3>Website Essentials</h3>
+            <p class="p-plan-price"><strong>$750</strong><span>one time</span></p>
+            <p>A considered website built for your business, from first impression to launch.</p>
+            <ul><li>Custom, responsive website design</li><li>Essential pages and contact form</li><li>Basic SEO setup</li><li>3 months of support after launch</li></ul>
+            <a class="tlt-btn tlt-btn-secondary" href="/contact.html?package=essential">Request Essentials</a>
+          </article>
+          <article class="p-plan">
+            <h3>Portfolio Website</h3>
+            <p class="p-plan-price"><strong>$500</strong><span>one time</span></p>
+            <p>A polished home for your work, your story, and the next opportunity.</p>
+            <ul><li>Custom, responsive portfolio design</li><li>Dedicated space for your work and projects</li><li>About section and contact links</li><li>Basic SEO setup</li></ul>
+            <a class="tlt-btn tlt-btn-secondary" href="/contact.html?package=portfolio">Request a Portfolio</a>
+          </article>
+          <article class="p-plan p-plan-picked">
+            <p class="p-plan-tag">Peace of mind</p>
+            <h3>Website + Lifetime Support</h3>
+            <p class="p-plan-price"><strong>$1,500</strong><span>one time</span></p>
+            <p>Everything in Essentials, plus long-term care for the original website.</p>
+            <ul><li>Everything in Website Essentials</li><li>Ongoing troubleshooting and bug fixes</li><li>Minor text and image changes</li><li>No recurring support subscription</li></ul>
+            <a class="tlt-btn tlt-btn-primary" href="/contact.html?package=lifetime">Request Lifetime Support</a>
+          </article>
+        </div>
+        <div class="p-addons">
+          <a class="p-addon" href="/booking"><strong>Online booking</strong><span class="t-price">$10 a month</span><span>Appointments on your website, with reminders sent for you.</span></a>
+          <a class="p-addon" href="/pricing#events"><strong>Event website</strong><span class="t-price">$150, then $15 a month</span><span>Live only for the months you need it.</span></a>
+          <a class="p-addon" href="/pricing#care"><strong>Design changes</strong><span class="t-price">From $50</span><span>Requested from your client portal any time.</span></a>
+        </div>
+        <p class="p-more"><a class="t-link" href="/pricing">See full pricing and the fine print</a><span>Already have an invoice? <a class="t-link" href="/payments.html">Pay it securely</a></span></p>
+      </div>
+    </section>
+
+    <section class="t-section" id="about" aria-labelledby="about-title">
+      <div class="t-wrap h-about">
+        <div class="h-about-photo"><img src="/images/adam-and-hailie.webp" width="1024" height="1536" alt="Adam Adkins in his graduation cap and gown, with his wife, Hailie, kissing his cheek." loading="lazy"></div>
+        <div class="h-about-copy">
+          <h2 class="t-h2" id="about-title">A small studio in Ashland, Kentucky.</h2>
+          <p>I’m Adam. I grew up in Flatwoods and studied Information Systems Management at Shawnee State. I bring both a creative eye and a practical mindset to every project, and I care about the small details because they’re what make the whole experience feel right.</p>
+          <p>When I was a kid, my dad always told me:</p>
+          <blockquote>“The difference between good and great is the little things.”</blockquote>
+          <p>That’s where the name comes from. I designed and built every page of this website myself, too.</p>
+          <p><a class="t-link" href="/about.html">Read the whole story</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="t-section t-band" id="games" aria-labelledby="games-title">
+      <div class="t-wrap h-games">
+        <div class="h-games-copy">
+          <h2 class="t-h2" id="games-title">A little puzzle, every day.</h2>
+          <p>Four free daily games, made in the studio. A few quiet minutes with your morning coffee. No ads, and no account needed.</p>
+          <a class="tlt-btn tlt-btn-primary" href="https://games.tlt-studios.com/">Play today’s games</a>
+        </div>
+        <ul aria-label="The games">
+          <li><a href="https://games.tlt-studios.com/paper-chain/"><img src="/images/games/paper-chain.png" alt="" width="64" height="64" loading="lazy"><span><strong>Paper Chain</strong><span>A chain of linked words, solved one link at a time.</span></span></a></li>
+          <li><a href="https://games.tlt-studios.com/cross-stitch/"><img src="/images/games/cross-stitch.png" alt="" width="64" height="64" loading="lazy"><span><strong>Cross Stitch</strong><span>A little crossword, five across and five down.</span></span></a></li>
+          <li><a href="https://games.tlt-studios.com/categories/"><img src="/images/games/categories.png" alt="" width="64" height="64" loading="lazy"><span><strong>Categories!</strong><span>Game-show trivia. One category, five clues.</span></span></a></li>
+          <li><a href="https://games.tlt-studios.com/spin-it/"><img src="/images/games/spin-it.png" alt="" width="64" height="64" loading="lazy"><span><strong>Spin It</strong><span>Spin, call letters, and solve the phrase.</span></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="tlt-cta-band t-dark" id="contact" aria-labelledby="contact-title">
+      <div class="t-wrap">
+        <h2 class="t-h2" id="contact-title">Have something good in mind?</h2>
+        <div class="tlt-cta-band-side">
+          <p class="t-lead">Tell me what you’re looking for, and I’ll put together a thoughtful next step.</p>
+          <div class="t-actions"><a class="tlt-btn tlt-btn-light" href="/contact.html">Start a project</a></div>
+          <p class="t-note">No payment required to inquire. Or email <a href="mailto:hello@tlt-studios.com">hello@tlt-studios.com</a>.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-main"><a href="#top" class="footer-brand"><img class="footer-brand-icon" src="/favicon.svg?v=3" alt="" aria-hidden="true" width="36" height="36" /><span class="footer-brand-name">the little things<span>.</span></span></a><div class="footer-links"><a href="/work">Showcase</a><a href="#services">Services</a><a href="#packages">Pricing</a><a href="/about.html">About</a><a href="https://games.tlt-studios.com/">Games ↗</a><a href="/payments.html">Client payments</a><a href="/careers.html">Join the team</a><a href="mailto:hello@tlt-studios.com">Email ↗</a><a href="https://github.com/adamadkins" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
-    <div class="container footer-bottom"><span>© <span id="year">2026</span> THE LITTLE THINGS STUDIOS. THE DIFFERENCE IS IN THE DETAILS. DESIGNED &amp; BUILT BY ADAM.</span><nav class="footer-legal" aria-label="Legal information"><a href="/client-portal">Client Portal</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a></nav><a href="#top">BACK TO TOP ↑</a></div>
-  </footer>
 
-  <dialog class="case-dialog" id="case-dialog" aria-labelledby="case-title">
-    <div class="dialog-inner">
-      <button type="button" class="dialog-close" id="dialog-close" aria-label="Close project details"><span aria-hidden="true">×</span></button>
-      <p class="eyebrow dialog-kicker" id="case-label">SELECTED WORK</p>
-      <h2 id="case-title" tabindex="-1"></h2>
-      <p class="dialog-summary" id="case-summary"></p>
-      <div class="dialog-divider"></div>
-      <h3>The project</h3>
-      <p id="case-description"></p>
-      <div class="dialog-chips" id="case-chips"></div>
-      <a class="button button-primary dialog-repo" id="case-repo" href="#" target="_blank" rel="noopener noreferrer">Visit live website <span aria-hidden="true">↗</span></a>
+  <!-- shell:footer -->
+  <footer class="tlt-footer">
+    <div class="tlt-footer-main">
+      <div class="tlt-footer-about">
+        <a class="tlt-footer-brand" href="/" aria-label="The Little Things Studios, home"><img class="tlt-footer-mark" src="/favicon.svg?v=3" alt="" width="32" height="32" /><span class="tlt-wordmark">the little things<span>.</span></span></a>
+        <p>Websites for local businesses, made in Ashland, Kentucky.</p>
+        <p><a href="mailto:hello@tlt-studios.com">hello@tlt-studios.com</a></p>
+      </div>
+      <nav class="tlt-footer-cols" aria-label="Footer">
+        <div><p class="tlt-footer-head">Services</p><ul>
+          <li><a href="/#websites">Websites</a></li>
+          <li><a href="/booking">Online booking</a></li>
+          <li><a href="/pricing#events">Event websites</a></li>
+          <li><a href="/pricing#care">Website care</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+        </ul></div>
+        <div><p class="tlt-footer-head">Studio</p><ul>
+          <li><a href="/work">Our work</a></li>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/careers.html">Join the team</a></li>
+          <li><a href="https://games.tlt-studios.com/">Games</a></li>
+        </ul></div>
+        <div><p class="tlt-footer-head">Clients</p><ul>
+          <li><a href="https://portal.tlt-studios.com/">Client login</a></li>
+          <li><a href="/payments.html">Pay an invoice</a></li>
+          <li><a href="/client-portal">About the client portal</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul></div>
+      </nav>
     </div>
-  </dialog>
-  <script src="/script.js" defer></script>
-<script src="/pricing-tabs.js" defer></script>
-<script src="/specs-band.js" defer></script>
-<script src="/alive.js" defer></script>
-<script src="/services-scroll.js" defer></script>
-<script src="/warm-images.js" defer></script>
-<script src="/season.js" defer></script>
+    <div class="tlt-footer-legal">
+      <p>© <span data-year>2026</span> The Little Things Studios. The difference is in the details.</p>
+      <p><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a><a href="https://github.com/adamadkins" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+    </div>
+  </footer>
+  <!-- /shell:footer -->
+
+  <script src="/site.js?v=20261210" defer></script>
+  <script src="/season.js" defer></script>
 </body>
 </html>

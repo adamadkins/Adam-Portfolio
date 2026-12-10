@@ -2,6 +2,30 @@
 
 Static HTML/CSS/JS portfolio deployed as a **Cloudflare Worker with static assets** from branch `main`. `wrangler.jsonc` defines the Worker entry point (`worker.js`) and asset binding (`ASSETS`). The Worker routes `/api/contact` to Cloudflare Email Sending and `/api/payments/*` to the existing Stripe handlers under `functions/`; all other requests are served as static assets. `.assetsignore` excludes backend/configuration files from public assets. **Deploy using Wrangler configuration from this repository**, not a static-assets-only upload. If Cloudflare's Git deployment ignores Wrangler configuration, set the Worker build/deploy command to `npx wrangler deploy` with repository root as working directory, or recreate the deployment as a Git-connected Worker with this configuration. Confirm that the deployment logs show a Worker script, not only static assets.
 
+## How the site is laid out (redesigned 2026-12-10)
+
+Adam asked for a site that feels like a solid, real business rather than something "AI-ey" (squareup.com was his example of
+solid; it's inspiration only, nothing of Square's is copied). The layout and feel changed; the wording mostly didn't.
+
+- **Pages:** the homepage (`index.html`), **Online booking** (`booking.html`, served at `/booking`), and **Pricing**
+  (`pricing.html`, `/pricing`) are on the new look: `<body class="t">` and `site.css` only. The older pages (About, Contact,
+  Payments, Careers, Client portal, Privacy, Terms, Hello, and the work pages) still load `styles.css` for their own parts, with
+  `site.css` after it for the shared header, footer, and a small "older pages" block at its end.
+- **Shared header and footer:** written once in `scripts/shell.mjs` (`SERVICES` is the Services menu: name, line, price, link)
+  and copied into every page between `<!-- shell:header -->` / `<!-- shell:footer -->` markers by `node scripts/build-shell.mjs`
+  (the work pages get them from `scripts/build-work.mjs`). Change the menu there and run both scripts. The tests fail if a page
+  is out of date, or if a price in the menu doesn't come through exactly.
+- **Header:** the logo, a **Services** menu (Websites, Online booking, Event websites, Website care, each with its price; on
+  phones the menu button opens a full sheet), Our work, Pricing, About, Games, Client login, and Start a project (`site.js`).
+- **Look:** white pages, the studio's ink and slate colors, one typeface (Schibsted Grotesk, self-hosted in `fonts/`, OFL), a
+  left-aligned 1200px grid, and real pictures of real work. No numbered labels, two-tone headings, scroll fade-ins, or arrows
+  tacked onto links. The one bold thing is the row of client sites on phones under the homepage's first heading.
+- **Pictures:** `images/booking/` are screenshots of the portal's booking pages with a made-up sample shop (Sudsy Paws Grooming,
+  no address); `images/work/` are the client sites.
+- **Contact form:** `?package=booking` (the "Ask about online booking" buttons) picks **Online booking ($10/mo)**, skips the
+  vibe question, and asks what they take appointments for. Every plan on the form must be in `TYPES` in
+  `functions/api/contact.js` (a test checks).
+
 ## Project inquiry and approval workflow
 
 Website Essentials is $750 and Website + Lifetime Support is $1,500, both one-time package prices. Package buttons open the dedicated `/contact.html` project inquiry page and preselect the chosen option on its contact form. The homepage includes a brief Next Step call-to-action linking to this page. Clients are **not charged** at inquiry. Adam reviews the project, confirms the scope, timeline, written agreement and support terms, then manually sends a Stripe invoice or deposit request. Work starts after payment is verified.
@@ -45,15 +69,18 @@ is fetched. Themes: `valentines`, `easter`, `july4`, `halloween`, `thanksgiving`
 
 Add `?season=halloween` (or any theme name, or `off`) to any page to preview a theme without changing what visitors see.
 
-Hanging strips (Christmas lights, bunting, eggs, hearts, stars): the wire wraps all the way around the floating menu pill, or a
-phone's round menu button, and everything hangs straight down from its bottom (`strip()` in `season-art.js`, Adam's pick on
-2026-12-02). They travel with the header and never hang over the page.
+Hanging strips (Christmas lights, bunting, eggs, hearts, stars): strung along the thin line under the header, the whole width of
+the page, swagging between hooks, and they stay with the header as the page scrolls (`strip()` in `season-art.js`; Adam, 2026-12-10:
+"the lights can go on that little line below the header now that it's back"). From 2026-12-02 until the redesign the header
+floated and the wire wrapped the menu pill instead. They step aside while the phone menu or the Services panel is open, since both
+open right at that line. The costumed logos sit over `.tlt-brand-mark` and `.tlt-footer-mark`, and the dark closing band
+(`.tlt-cta-band`) takes the season's dark color.
 
 To add a theme: draw its pieces in `season-art.js` (a function in `themes`, plus an entry in `icons` for the lightbulb's replacement),
 style them in `season.css`, add its name to `NAMES` in `season.js`, and add it to `THEMES` in the portal's `src/site-theme.js` with its dates.
 Keep moving parts to one transform or opacity animation each (a falling effect is one tiled layer), so a theme stays light on phones.
 
-Images under `/images/` are cached by browsers for a week (see `_headers`), so when a picture changes, give it a new file name (for example `leaves-near-v3.webp`) and update the reference; otherwise visitors keep seeing the old one.
+Images under `/images/` (and the font under `/fonts/`) are cached by browsers for a week (see `_headers`), so when a picture changes, give it a new file name (for example `leaves-near-v3.webp`) and update the reference; otherwise visitors keep seeing the old one.
 
 ## Work pages
 
@@ -65,12 +92,12 @@ To add a project:
 2. Put its screenshots in `images/work/page/`: `<slug>-tall.webp` (a tall full-page desktop screenshot, about 960px wide) and `<slug>-m-1.webp`, `-m-2.webp`, `-m-3.webp` (phone screenshots, 390px wide). Rename an image if you replace it, because images are cached for 7 days.
 3. Run `node scripts/build-work.mjs`, then commit the generated files.
 
-`node --test test/contact.test.mjs test/work.test.mjs` fails if the generated pages are out of date. The first project with `"featured": true` is shown large at the top; the filter chips and the previous / next links appear on their own as projects are added. The header and footer are copied from `about.html` at build time.
+`node --test test/contact.test.mjs test/work.test.mjs` fails if the generated pages are out of date. The first project with `"featured": true` is shown large at the top; the filter chips and the previous / next links appear on their own as projects are added. The header and footer come from `scripts/shell.mjs`.
 
 ## Games
 
 The studio's free daily games live at games.tlt-studios.com (built in the `Client-Portal` repo, `games/`). This site points
-there in three places: **Games** in the main menu on every page (after About; it scrolls to the homepage section, `/#games`), the homepage's **On the side / Games** section (`#games`, between "How I think" and "The next step",
-with each game's icon from `images/games/`), and **Games ↗** in the full footer (home, About, Showcase, and the project
-pages, which copy their header and footer from `about.html` when `node scripts/build-work.mjs` runs). When a game is added, add its card to the section and its icon to `images/games/` (a new file name, since images
+there in three places: **Games** in the header on every page (straight to games.tlt-studios.com), the homepage's games section
+("A little puzzle, every day.", `#games`, near the end, with each game's icon from `images/games/`), and **Games** in the
+footer's Studio column (both from `scripts/shell.mjs`). When a game is added, add its card to the section and its icon to `images/games/` (a new file name, since images
 are cached for a week).

@@ -8,9 +8,9 @@ html[data-season="july4"]{--season:#e5484d;--season-dark:#131c36;--specs-bg:#e2e
 html[data-season="valentines"]{--season:#e0457b;--season-dark:#2a1420;--specs-bg:#f7e3ea}
 html[data-season="newyear"]{--season:#d9a826;--season-dark:#12131f;--specs-bg:#efe8d3}
 [data-season] .hero-title-stacked .hero-period{background:var(--season)}
-[data-season] .brand-name-dot,[data-season] .package-period{color:var(--season)}
-[data-season] .contact-section{background-color:var(--season-dark)}
-[data-season] .brand{position:relative}
+[data-season] .brand-name-dot,[data-season] .package-period,[data-season] .tlt-wordmark span{color:var(--season)}
+[data-season] .contact-section,[data-season] .tlt-cta-band{background-color:var(--season-dark)}
+[data-season] .brand,[data-season] .tlt-brand{position:relative}
 ::selection{background:color-mix(in srgb,var(--season,#d7e2ea) 35%,white)}
 
 /* The lightbulb becomes something seasonal. */
@@ -44,11 +44,13 @@ html[data-season="newyear"]{--season:#d9a826;--season-dark:#12131f;--specs-bg:#e
 .season-web{position:absolute;top:0;left:0;z-index:1;pointer-events:none;opacity:.55}
 .season-web path{stroke:#fff;stroke-width:1.1}
 .season-web.flip{left:auto;right:0;transform:scaleX(-1)}
-.site-footer{position:relative}
+.site-footer,.tlt-footer,.tlt-cta-band{position:relative}
 
-/* Hanging strips: Christmas lights, Fourth of July bunting, Easter eggs. The wire wraps the floating menu pill (or a
-   phone's round menu button) and they hang from its bottom, drawn in the header's own space, behind the pill. */
-.season-strip{position:absolute;left:0;top:0;z-index:-1;max-width:100%;pointer-events:none;overflow:visible}
+/* Hanging strips: Christmas lights, Fourth of July bunting, Easter eggs. Strung along the header's bottom line (top:100% is
+   the top of its 1px border), the whole width, and they hang just over the page below it. */
+.season-strip{position:absolute;left:0;top:100%;z-index:-1;max-width:100%;pointer-events:none;overflow:visible}
+/* The phone menu and the Services panel open right at that line, so the strip steps aside while one is open. */
+.tlt-menu-open .season-strip,.tlt-header:has(#tlt-services:not([hidden])) .season-strip{display:none}
 .season-lights .wire{stroke:#2f5a45;stroke-width:1.5}
 .season-eggs .wire{stroke:#a893c9;stroke-width:1.6}
 .season-bunting .wire{stroke:#8996a8;stroke-width:1.6}
@@ -120,16 +122,18 @@ html[data-season="newyear"]{--season:#d9a826;--season-dark:#12131f;--specs-bg:#e
 [data-season="halloween"] .nav-link:hover,[data-season="halloween"] .inline-link:hover{color:#e8741e}
 [data-season="halloween"] ::selection{background:#ffd5a8}
 @media(max-width:700px){.season-spider{right:8%;--drop:116px}.season-bats{top:72px}}
-.site-header .season-web{opacity:.75}
-.site-header .season-web path{stroke:#9aa5ae}
-@media(max-width:700px){.site-header .season-web{display:none}}
+.site-header .season-web,.tlt-header .season-web{opacity:.75}
+.site-header .season-web path,.tlt-header .season-web path{stroke:#9aa5ae}
+@media(max-width:700px){.site-header .season-web,.tlt-header .season-web{display:none}}
 
 /* The costumed logos sit exactly over the normal logo (see LOGOS in season-art.js). */
 .brand,.footer-brand{--tile:43px}
 .footer-brand{--tile:36px;position:relative}
+.tlt-brand{--tile:36px}
+.tlt-footer-brand{--tile:32px}
 @media(max-width:700px){.brand{--tile:39px}}
 .season-logo{position:absolute;left:calc(var(--tile)*var(--x));top:50%;margin-top:calc(var(--tile)*var(--y));width:calc(var(--tile)*var(--k));height:auto;max-width:none;pointer-events:none;z-index:2}
-.has-season-logo .brand-symbol,.has-season-logo .footer-brand-icon{opacity:0}
+.has-season-logo .brand-symbol,.has-season-logo .footer-brand-icon,.has-season-logo .tlt-brand-mark,.has-season-logo .tlt-footer-mark{opacity:0}
 
 /* Thanksgiving: the acorn is a candle, and its flame flickers. */
 .idea-bulb .season-lit .flame{transform-box:view-box;transform-origin:110px 150px;animation:flame 2.4s ease-in-out infinite}
