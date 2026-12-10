@@ -44,7 +44,7 @@ put("THE DIFFERENCE BETWEEN GOOD AND GREAT IS", 68, 194, 20)
 put("THE LITTLE", 52, 266, 115, "black")
 end = put("THINGS", 52, 385, 130, "black")
 put(".", end-5, 458, 130, "black")
-put("THOUGHTFUL WEBSITES. BUILT WITH INTENTION.", 65, 575, 14, "medium")
+put("WEBSITES FOR LOCAL BUSINESSES.", 65, 575, 14, "medium")
 put("TLT-STUDIOS.COM", 968, 575, 14, "semi")
 
 finished = canvas.resize((WIDTH, HEIGHT), Image.Resampling.LANCZOS)
@@ -54,5 +54,5 @@ finished.quantize(colors=16, method=Image.Quantize.FASTOCTREE, dither=Image.Dith
 
 homepage = ROOT / "index.html"
 markup = homepage.read_text()
-markup = re.sub(r"social-preview\.png\?v=\d+", "social-preview.png?v=5", markup)
+markup = re.sub(r"social-preview\.png\?v=\d+", "social-preview.png?v=6", markup)
 homepage.write_text(markup)
