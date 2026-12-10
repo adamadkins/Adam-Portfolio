@@ -127,9 +127,9 @@ export const INDUSTRY_PAGES = [
       lead: "Customers book on your website at any hour, and you see every booking on your phone. No more calling back between dogs.",
       note: "These are real screens from the studio’s online booking, shown with a made-up shop.",
       shots: [
-        { title: "Pick a service", text: "Prices and times follow the dog’s size, so customers see the right ones for their dog.", img: "/images/booking/customer-service-390.webp" },
-        { title: "Pick a day", text: "Only open days show, worked out from your hours, your time off, and the bookings you already have.", img: "/images/booking/customer-day-390.webp" },
-        { title: "Pick a time", text: "Then their name, number, and dog. They get a confirmation right away and a reminder the day before.", img: "/images/booking/customer-time-390.webp" },
+        { title: "Pick a service", text: "Prices and times follow the dog’s size, so customers see the right ones for their dog.", img: "/images/booking/customer-service-v2-390.webp" },
+        { title: "Pick a day", text: "Only open days show, worked out from your hours, your time off, and the bookings you already have.", img: "/images/booking/customer-day-v2-390.webp" },
+        { title: "Pick a time", text: "Then their name, number, and dog. They get a confirmation right away and a reminder the day before.", img: "/images/booking/customer-time-v2-390.webp" },
       ],
     },
     feats: {

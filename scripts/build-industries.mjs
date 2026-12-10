@@ -31,7 +31,7 @@ const block = (b) => {
 
 const status = `<div class="f-status"><span>9:41</span><i></i></div>`;
 const screen = (flow, step, i) => {
-  if (step.img) return `<div class="f-screen is-shot${i === 0 ? " is-on" : ""}"><img src="${step.img}" width="390" height="844" alt="" loading="lazy"></div>`;
+  if (step.img) return `<div class="f-screen is-shot${i === 0 ? " is-on" : ""}"><img src="${step.img}" srcset="${step.img} 390w, ${step.img.replace("-390.webp", ".webp")} 780w" sizes="260px" width="390" height="844" alt="" loading="lazy"></div>`;
   if (step.owner) return `<div class="f-screen is-owner${i === 0 ? " is-on" : ""}"><div class="f-lock"><p class="f-lock-time">10:42</p><p class="f-lock-date">Tuesday, June 9</p></div><div class="f-body">${step.screen.map(block).join("")}</div></div>`;
   const foot = step.screen.filter((b) => b.foot);
   const body = step.screen.filter((b) => !b.foot);
@@ -91,7 +91,7 @@ const proof = (p, page) => {
         </div>
         <div class="t-combo">
           <img class="t-combo-photo" src="/images/photos/groomer-480.webp" srcset="/images/photos/groomer-480.webp 480w, /images/photos/groomer-800.webp 800w" sizes="(max-width: 900px) 80vw, 420px" width="480" height="600" alt="" loading="lazy">
-          <div class="t-phone"><img src="/images/booking/owner-phone-390.webp" srcset="/images/booking/owner-phone-390.webp 390w, /images/booking/owner-phone.webp 780w" sizes="210px" width="390" height="844" alt="" loading="lazy"></div>
+          <div class="t-phone"><img src="/images/booking/owner-phone-v2-390.webp" srcset="/images/booking/owner-phone-v2-390.webp 390w, /images/booking/owner-phone-v2.webp 780w" sizes="210px" width="390" height="844" alt="" loading="lazy"></div>
         </div>
       </div>
     </section>`;
