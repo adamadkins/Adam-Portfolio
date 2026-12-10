@@ -48,3 +48,41 @@
     if (panel && !panel.hidden && !wrap.contains(e.target)) setServices(false);
   });
 })();
+
+// Pages: the round arrows beside a row that scrolls sideways, and the steps whose picture follows the open one.
+(() => {
+  "use strict";
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  document.querySelectorAll(".t-arrows[data-for]").forEach((arrows) => {
+    const row = document.getElementById(arrows.dataset.for);
+    if (!row) return;
+    const [back, next] = arrows.querySelectorAll("[data-step]");
+    const update = () => {
+      back.disabled = row.scrollLeft <= 4;
+      next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
+    };
+    arrows.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-step]");
+      if (!b) return;
+      const card = row.firstElementChild;
+      const step = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(row).columnGap || 0) : row.clientWidth;
+      row.scrollBy({ left: Number(b.dataset.step) * step, behavior: still.matches ? "auto" : "smooth" });
+    });
+    row.addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    update();
+  });
+
+  // How it works: <details name="how"> opens one step at a time; the picture beside it follows.
+  document.querySelectorAll(".h-how-grid").forEach((grid) => {
+    const steps = [...grid.querySelectorAll(".h-how-steps details")];
+    const art = [...grid.querySelectorAll(".h-how-art > *")];
+    steps.forEach((d, i) => d.addEventListener("toggle", () => {
+      if (d.open) {
+        art.forEach((a, j) => a.classList.toggle("is-on", j === i));
+        // older browsers don't close the others on their own
+        steps.forEach((o) => { if (o !== d && o.open) o.open = false; });
+      }
+    }));
+  });
+})();

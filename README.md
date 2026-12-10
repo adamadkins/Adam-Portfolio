@@ -17,11 +17,23 @@ solid; it's inspiration only, nothing of Square's is copied). The layout and fee
   is out of date, or if a price in the menu doesn't come through exactly.
 - **Header:** the logo, a **Services** menu (Websites, Online booking, Event websites, Website care, each with its price; on
   phones the menu button opens a full sheet), Our work, Pricing, About, Games, Client login, and Start a project (`site.js`).
-- **Look:** white pages, the studio's ink and slate colors, one typeface (Schibsted Grotesk, self-hosted in `fonts/`, OFL), a
-  left-aligned 1200px grid, and real pictures of real work. No numbered labels, two-tone headings, scroll fade-ins, or arrows
-  tacked onto links. The one bold thing is the row of client sites on phones under the homepage's first heading.
-- **Pictures:** `images/booking/` are screenshots of the portal's booking pages with a made-up sample shop (Sudsy Paws Grooming,
-  no address); `images/work/` are the client sites.
+- **Look (second pass, the same day: Adam said the first "missed the mark a little" and sent a scroll through Square's
+  site):** photographs of people at work, big serif headings, and rounded panels. Headings, prices, and the quote are
+  **Newsreader** (a serif: its display optical size, weights 360 to 560 plus an italic, cut down to Latin letters; `fonts/newsreader*.woff2`, license in `fonts/OFL-newsreader.txt`); everything you read or tap is **Schibsted
+  Grotesk** (`fonts/`, OFL). Sections are plain white, or panels (`.t-panel`: light `.t-mist` or navy `.t-dark`) set
+  12px in from the window's edge (8px on phones) with 28px corners. Buttons are pills. The footer is navy, the width of
+  the window, on every page. The only motion that plays by itself is the top photo settling in as the page opens.
+- **Homepage, top to bottom:** a photo card (a baker; on phones a tall crop) with the heading over it; "For the places
+  your town runs on" with five photos of local businesses (cafés, barbers, florists, groomers, garages), staggered on a
+  computer and a row you swipe on a phone; the client sites as big cards in a row that scrolls sideways (round arrows on
+  a computer); online booking on navy (a groomer photo with the booking page in front of it); the services as a plain
+  list; how it works as four steps that open one at a time (`<details name="how">`) with a picture that follows the open
+  one (`site.js`); prices on navy with hairlines between the plans; about; the games; and a centered "Have something good
+  in mind?".
+- **Pictures:** `images/photos/` are stock photos from Pexels (free for business use), there for the feel only and **never
+  presented as clients**: captions name a kind of business, never a business, and their alt text is empty. Credits and
+  rules for picking more are in `images/photos/CREDITS.md`. `images/booking/` are screenshots of the portal's booking
+  pages with a made-up sample shop (Sudsy Paws Grooming, no address); `images/work/` are the client sites.
 - **Contact form:** `?package=booking` (the "Ask about online booking" buttons) picks **Online booking ($10/mo)**, skips the
   vibe question, and asks what they take appointments for. Every plan on the form must be in `TYPES` in
   `functions/api/contact.js` (a test checks).

@@ -24,7 +24,8 @@
   <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4" />
   <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site.css?v=20261210" />
+  <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/site.css?v=20261210b" />
   <title>Online booking | The Little Things Studios</title>
 </head>
 <body class="t">
@@ -85,22 +86,22 @@
   <main id="main">
     <section class="t-wrap b-hero" aria-labelledby="booking-title">
       <div class="b-hero-copy">
-        <p class="t-label">Online booking <b class="tlt-new">New</b></p>
+        <p class="t-pill">New</p>
         <h1 class="t-h1" id="booking-title">Let customers book while you work.</h1>
         <p class="t-lead">Customers pick a service, who they’d like, and a time on your website, day or night. You see every booking on your phone, and reminders go out on their own.</p>
-        <p class="b-price"><strong>$10 a month</strong> on top of your website</p>
+        <p class="t-big-price"><strong>$10</strong><span>a month, on top of your website</span></p>
         <div class="t-actions">
           <a class="tlt-btn tlt-btn-primary" href="/contact.html?package=booking">Ask about online booking</a>
           <a class="tlt-btn tlt-btn-secondary" href="#how">See how it works</a>
         </div>
       </div>
-      <div class="b-hero-art">
-        <div class="t-phone"><img src="/images/booking/customer-service.webp" width="780" height="1688" alt="A sample grooming shop’s booking page on a phone: the dog’s size is chosen, and three services are listed with prices and times" fetchpriority="high"></div>
-        <div class="t-phone"><img src="/images/booking/customer-day.webp" width="780" height="1688" alt="The same booking page at the next step: a month calendar with the open days lit"></div>
+      <div class="t-combo">
+        <img class="t-combo-photo" src="/images/photos/groomer-800.webp" srcset="/images/photos/groomer-480.webp 480w, /images/photos/groomer-800.webp 800w" sizes="(max-width: 960px) 86vw, 480px" width="800" height="1000" alt="" fetchpriority="high">
+        <div class="t-phone"><img src="/images/booking/customer-service-390.webp" srcset="/images/booking/customer-service-390.webp 390w, /images/booking/customer-service.webp 780w" sizes="210px" width="390" height="844" alt="A sample grooming shop’s booking page on a phone: the dog’s size is chosen, and three services are listed with prices and times"></div>
       </div>
     </section>
 
-    <section class="t-section t-band" id="how" aria-labelledby="how-title">
+    <section class="t-panel t-mist" id="how" aria-labelledby="how-title">
       <div class="t-wrap">
         <div class="t-head t-head-split">
           <h2 class="t-h2" id="how-title">How your customers book</h2>
@@ -114,7 +115,7 @@
       </div>
     </section>
 
-    <section class="t-section t-band" aria-labelledby="owner-title">
+    <section class="t-panel t-dark" aria-labelledby="owner-title">
       <div class="t-wrap b-owner">
         <div class="t-head t-head-split">
           <h2 class="t-h2" id="owner-title">Run the day from one page.</h2>
@@ -159,19 +160,17 @@
 
     <section class="t-section" aria-label="Who it’s for">
       <div class="t-wrap b-honest">
-        <p><strong>Built first for a local dog groomer,</strong> so it knows dogs: sizes, breeds, and groomers. Take appointments of another kind? Ask how it would work for your business.</p>
+        <p>Built first for a local dog groomer, so it knows dogs: sizes, breeds, and groomers. <span>Take appointments of another kind? Ask how it would work for your business.</span></p>
         <a class="tlt-btn tlt-btn-secondary" href="/contact.html?package=booking">Ask about online booking</a>
       </div>
     </section>
 
-    <section class="tlt-cta-band t-dark" aria-labelledby="cta-title">
+    <section class="t-section t-close" aria-labelledby="cta-title">
       <div class="t-wrap">
-        <h2 class="t-h2" id="cta-title">Ready to take bookings online?</h2>
-        <div class="tlt-cta-band-side">
-          <p class="t-lead">$10 a month, on top of your website. Tell me about your business and I’ll set it up with you.</p>
-          <div class="t-actions"><a class="tlt-btn tlt-btn-light" href="/contact.html?package=booking">Ask about online booking</a></div>
-          <p class="t-note">No payment required to inquire.</p>
-        </div>
+        <h2 class="t-display" id="cta-title">Ready to take bookings online?</h2>
+        <p class="t-lead">$10 a month, on top of your website. Tell me about your business and I’ll set it up with you.</p>
+        <div class="t-actions"><a class="tlt-btn tlt-btn-primary" href="/contact.html?package=booking">Ask about online booking</a></div>
+        <p class="t-note">No payment required to inquire.</p>
       </div>
     </section>
   </main>
@@ -213,7 +212,7 @@
   </footer>
   <!-- /shell:footer -->
 
-  <script src="/site.js?v=20261210" defer></script>
+  <script src="/site.js?v=20261210b" defer></script>
   <script src="/season.js" defer></script>
 </body>
 </html>
