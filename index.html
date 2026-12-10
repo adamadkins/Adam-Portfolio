@@ -25,7 +25,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4" />
   <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site.css?v=20261210c" />
+  <link rel="stylesheet" href="/site.css?v=20261210d" />
   <script>/* motion: hidden-until-arrived starts now; motion.js takes over, or this undoes it */(function(d){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("motion");setTimeout(function(){if(!d.classList.contains("motion-on"))d.classList.remove("motion")},3000)})(document.documentElement)</script>
   <title>The Little Things Studios | Design & Development</title>
 </head>
@@ -42,42 +42,65 @@
         <div class="tlt-menu-wrap">
           <button class="tlt-nav-link tlt-services-button" type="button" aria-expanded="false" aria-controls="tlt-services">Services <svg class="tlt-chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <div class="tlt-services" id="tlt-services" hidden>
-            <div class="tlt-services-grid">
-              <a class="tlt-service" href="/#websites"><strong>Websites</strong><span>Designed and built for your business, and made to work on every phone.</span><em>From $500</em></a>
-              <a class="tlt-service" href="/booking"><strong>Online booking <b class="tlt-new">New</b></strong><span>Customers book appointments on your website, any time of day.</span><em>$10 a month</em></a>
-              <a class="tlt-service" href="/pricing#events"><strong>Event websites</strong><span>The date, the schedule, and the RSVPs, together in one place.</span><em>$150, then $15 a month</em></a>
-              <a class="tlt-service" href="/pricing#care"><strong>Website care</strong><span>Fixes and small changes after launch, or support for good.</span><em>Changes from $50</em></a>
+            <div class="tlt-services-inner">
+              <div class="tlt-services-make">
+                <p class="tlt-services-head" id="tlt-make">What I make</p>
+                <div class="tlt-services-grid" role="group" aria-labelledby="tlt-make">
+                  <a class="tlt-service" href="/websites"><strong>Websites</strong><span>Designed and built for your business, and made to work on every phone.</span><em>From $500</em></a>
+                  <a class="tlt-service" href="/booking"><strong>Online booking <b class="tlt-new">New</b></strong><span>Customers book appointments on your website, any time of day.</span><em>$10 a month</em></a>
+                  <a class="tlt-service" href="/pricing#events"><strong>Event websites</strong><span>The date, the schedule, and the RSVPs, together in one place.</span><em>$150, then $15 a month</em></a>
+                  <a class="tlt-service" href="/pricing#care"><strong>Website care</strong><span>Fixes and small changes after launch, or support for good.</span><em>Changes from $50</em></a>
+                </div>
+              </div>
+              <div class="tlt-services-for">
+                <p class="tlt-services-head" id="tlt-for">Who it’s for</p>
+                <ul role="list" aria-labelledby="tlt-for">
+                  <li><a href="/for/cafes">Cafés and restaurants</a></li>
+                  <li><a href="/for/salons">Salons and barbers</a></li>
+                  <li><a href="/for/pet-care">Groomers and pet care</a></li>
+                  <li><a href="/for/shops">Shops and makers</a></li>
+                  <li><a href="/for/trades">Trades and home services</a></li>
+                </ul>
+              </div>
             </div>
-            <p class="tlt-services-foot"><a href="/pricing">See all pricing</a><a href="/contact.html">Not sure what you need? Ask me</a></p>
+            <p class="tlt-services-foot"><a href="/pricing">See all pricing</a><a href="/process">How a project works</a><a href="/contact">Not sure what you need? Ask me</a></p>
           </div>
         </div>
         <a class="tlt-nav-link" href="/work">Our work</a>
+        <a class="tlt-nav-link" href="/process">How it works</a>
         <a class="tlt-nav-link" href="/pricing">Pricing</a>
-        <a class="tlt-nav-link" href="/about.html">About</a>
-        <a class="tlt-nav-link" href="https://games.tlt-studios.com/">Games</a>
+        <a class="tlt-nav-link" href="/about">About</a>
       </nav>
       <div class="tlt-actions">
         <a class="tlt-login" href="https://portal.tlt-studios.com/">Client login</a>
-        <a class="tlt-cta" href="/contact.html">Start a project</a>
+        <a class="tlt-cta" href="/contact">Start a project</a>
         <button class="tlt-menu-button" type="button" aria-expanded="false" aria-controls="tlt-sheet" aria-label="Open menu"><span></span><span></span></button>
       </div>
     </div>
     <div class="tlt-sheet" id="tlt-sheet" hidden>
-      <p class="tlt-sheet-head">Services</p>
+      <p class="tlt-sheet-head">What I make</p>
       <ul class="tlt-sheet-services">
-        <li><a href="/#websites"><strong>Websites</strong><span>From $500</span></a></li>
+        <li><a href="/websites"><strong>Websites</strong><span>From $500</span></a></li>
         <li><a href="/booking"><strong>Online booking <b class="tlt-new">New</b></strong><span>$10 a month</span></a></li>
         <li><a href="/pricing#events"><strong>Event websites</strong><span>$150, then $15 a month</span></a></li>
         <li><a href="/pricing#care"><strong>Website care</strong><span>Changes from $50</span></a></li>
       </ul>
+      <p class="tlt-sheet-head">Who it’s for</p>
+      <ul class="tlt-sheet-for">
+        <li><a href="/for/cafes">Cafés and restaurants</a></li>
+        <li><a href="/for/salons">Salons and barbers</a></li>
+        <li><a href="/for/pet-care">Groomers and pet care</a></li>
+        <li><a href="/for/shops">Shops and makers</a></li>
+        <li><a href="/for/trades">Trades and home services</a></li>
+      </ul>
       <ul class="tlt-sheet-links">
         <li><a href="/work">Our work</a></li>
+        <li><a href="/process">How it works</a></li>
         <li><a href="/pricing">Pricing</a></li>
-        <li><a href="/about.html">About</a></li>
-        <li><a href="https://games.tlt-studios.com/">Games</a></li>
+        <li><a href="/about">About</a></li>
       </ul>
       <div class="tlt-sheet-actions">
-        <a class="tlt-btn tlt-btn-primary" href="/contact.html">Start a project</a>
+        <a class="tlt-btn tlt-btn-primary" href="/contact">Start a project</a>
         <a class="tlt-btn tlt-btn-secondary" href="https://portal.tlt-studios.com/">Client login</a>
       </div>
     </div>
@@ -95,7 +118,7 @@
           <h1 class="t-display" id="hero-title">Websites for local businesses that care about the little things.</h1>
           <p>Designed, built, and looked after from Ashland, Kentucky. Online booking and event websites too.</p>
           <div class="t-actions">
-            <a class="tlt-btn tlt-btn-light" href="/contact.html">Start a project</a>
+            <a class="tlt-btn tlt-btn-light" href="/contact">Start a project</a>
             <a class="tlt-btn tlt-btn-ghost-light" href="/work">See our work</a>
           </div>
         </div>
@@ -109,11 +132,11 @@
           <p class="t-lead">Cafés, barbers, florists, groomers, and garages: the businesses people know by name. If you look after your customers, I’d like to build your website.</p>
         </div>
         <ul class="h-who-tiles" role="list">
-          <li data-word="cafés"><figure><img src="/images/photos/cafe-480.webp" srcset="/images/photos/cafe-480.webp 480w, /images/photos/cafe-800.webp 800w" sizes="(max-width: 900px) 38vw, 15vw" width="480" height="600" alt="" loading="lazy"><figcaption>Cafés</figcaption></figure></li>
-          <li data-word="barbers"><figure><img src="/images/photos/barber-480.webp" srcset="/images/photos/barber-480.webp 480w, /images/photos/barber-800.webp 800w" sizes="(max-width: 900px) 38vw, 12vw" width="480" height="600" alt="" loading="lazy"><figcaption>Barbers</figcaption></figure></li>
-          <li data-word="florists"><figure><img src="/images/photos/florist-480.webp" srcset="/images/photos/florist-480.webp 480w, /images/photos/florist-800.webp 800w" sizes="(max-width: 900px) 38vw, 14vw" width="480" height="600" alt="" loading="lazy"><figcaption>Florists</figcaption></figure></li>
-          <li data-word="groomers"><figure><img src="/images/photos/groomer-480.webp" srcset="/images/photos/groomer-480.webp 480w, /images/photos/groomer-800.webp 800w" sizes="(max-width: 900px) 46vw, 13vw" width="480" height="600" alt="" loading="lazy"><figcaption>Groomers</figcaption></figure></li>
-          <li data-word="garages"><figure><img src="/images/photos/mechanic-480.webp" srcset="/images/photos/mechanic-480.webp 480w, /images/photos/mechanic-800.webp 800w" sizes="(max-width: 900px) 46vw, 14vw" width="480" height="600" alt="" loading="lazy"><figcaption>Garages</figcaption></figure></li>
+          <li data-word="cafés"><a href="/for/cafes" aria-label="Websites for cafés and restaurants"><figure><img src="/images/photos/cafe-480.webp" srcset="/images/photos/cafe-480.webp 480w, /images/photos/cafe-800.webp 800w" sizes="(max-width: 900px) 38vw, 15vw" width="480" height="600" alt="" loading="lazy"><figcaption>Cafés</figcaption></figure></a></li>
+          <li data-word="barbers"><a href="/for/salons" aria-label="Websites for salons and barbers"><figure><img src="/images/photos/barber-480.webp" srcset="/images/photos/barber-480.webp 480w, /images/photos/barber-800.webp 800w" sizes="(max-width: 900px) 38vw, 12vw" width="480" height="600" alt="" loading="lazy"><figcaption>Barbers</figcaption></figure></a></li>
+          <li data-word="florists"><a href="/for/shops" aria-label="Websites for shops and makers"><figure><img src="/images/photos/florist-480.webp" srcset="/images/photos/florist-480.webp 480w, /images/photos/florist-800.webp 800w" sizes="(max-width: 900px) 38vw, 14vw" width="480" height="600" alt="" loading="lazy"><figcaption>Florists</figcaption></figure></a></li>
+          <li data-word="groomers"><a href="/for/pet-care" aria-label="Websites for groomers and pet care"><figure><img src="/images/photos/groomer-480.webp" srcset="/images/photos/groomer-480.webp 480w, /images/photos/groomer-800.webp 800w" sizes="(max-width: 900px) 46vw, 13vw" width="480" height="600" alt="" loading="lazy"><figcaption>Groomers</figcaption></figure></a></li>
+          <li data-word="garages"><a href="/for/trades" aria-label="Websites for trades and home services"><figure><img src="/images/photos/mechanic-480.webp" srcset="/images/photos/mechanic-480.webp 480w, /images/photos/mechanic-800.webp 800w" sizes="(max-width: 900px) 46vw, 14vw" width="480" height="600" alt="" loading="lazy"><figcaption>Garages</figcaption></figure></a></li>
         </ul>
       </div>
     </section>
@@ -130,28 +153,28 @@
         </div>
       </div>
       <ul class="h-work-row" id="work-row">
-        <li><a href="/work/wonderfully-made.html">
+        <li><a href="/work/wonderfully-made">
           <div class="h-work-art" style="--panel:#d9ceb6">
             <div class="t-browser"><img src="/images/work/wonderfully-desktop-960.webp" width="960" height="600" alt="" loading="lazy"></div>
             <div class="t-phone"><img src="/images/work/page/wonderfully-made-m-1.webp" width="390" height="844" alt="" loading="lazy"></div>
           </div>
           <h3 class="t-h3">Wonderfully Made</h3><p>A faith-centered hair salon, easy to book, with her real work front and center.</p>
         </a></li>
-        <li><a href="/work/porter.html">
+        <li><a href="/work/porter">
           <div class="h-work-art" style="--panel:#e8d59f">
             <div class="t-browser"><img src="/images/work/porter-desktop-960.webp" width="960" height="590" alt="" loading="lazy"></div>
             <div class="t-phone"><img src="/images/work/page/porter-m-1.webp" width="390" height="844" alt="" loading="lazy"></div>
           </div>
           <h3 class="t-h3">Porter Property Maintenance</h3><p>A pressure-washing business, redesigned to be easier to understand and easier to call.</p>
         </a></li>
-        <li><a href="/work/chasing606.html">
+        <li><a href="/work/chasing606">
           <div class="h-work-art" style="--panel:#bfc5a4">
             <div class="t-browser"><img src="/images/work/chasing-desktop-960.webp" width="960" height="534" alt="" loading="lazy"></div>
             <div class="t-phone"><img src="/images/work/page/chasing606-m-1.webp" width="390" height="844" alt="" loading="lazy"></div>
           </div>
           <h3 class="t-h3">Chasing606</h3><p>An outdoor brand from eastern Kentucky, and its storefront.</p>
         </a></li>
-        <li><a href="/work/davis-brown.html">
+        <li><a href="/work/davis-brown">
           <div class="h-work-art" style="--panel:#c1c9ee">
             <div class="t-browser"><img src="/images/work/davis-desktop-960.webp" width="960" height="578" alt="" loading="lazy"></div>
             <div class="t-phone"><img src="/images/work/page/davis-brown-m-1.webp" width="390" height="844" alt="" loading="lazy"></div>
@@ -171,7 +194,7 @@
           <p class="t-big-price"><strong>$10</strong><span>a month, on top of your website</span></p>
           <div class="t-actions">
             <a class="tlt-btn tlt-btn-light" href="/booking">How booking works</a>
-            <a class="tlt-btn tlt-btn-ghost-light" href="/contact.html?package=booking">Ask about it</a>
+            <a class="tlt-btn tlt-btn-ghost-light" href="/contact?package=booking">Ask about it</a>
           </div>
         </div>
         <div class="t-combo">
@@ -185,10 +208,10 @@
       <div class="t-wrap h-list">
         <h2 class="t-h2" id="services-title">Websites, and what goes with them.</h2>
         <ul>
-          <li id="websites"><a href="/pricing#websites"><strong>Websites</strong><span>A look that’s yours, with pages your customers find easy to use, on every phone and computer.</span><em>From $500</em></a></li>
+          <li id="websites"><a href="/websites"><strong>Websites</strong><span>A look that’s yours, with pages your customers find easy to use, on every phone and computer.</span><em>From $500</em></a></li>
           <li><a href="/pricing#events"><strong>Event websites</strong><span>For weddings, reunions, fundraisers, church events, and anything else with a date on it.</span><em>$150, then $15 a month</em></a></li>
           <li><a href="/pricing#care"><strong>Website care</strong><span>Fixes and small changes after launch, or support for as long as you have the website.</span><em>Changes from $50</em></a></li>
-          <li><a href="/contact.html"><strong>Redesigns</strong><span>A fresh look for a website that’s showing its age, made to work the way you need it to now.</span><em>Tell me about it</em></a></li>
+          <li><a href="/contact?path=have"><strong>Redesigns</strong><span>A fresh look for a website that’s showing its age, made to work the way you need it to now.</span><em>Tell me about it</em></a></li>
           <li><a href="/client-portal"><strong>Your client portal</strong><span>Follow your project, approve the launch, pay invoices, and send messages, all in one place.</span><em>Included</em></a></li>
         </ul>
       </div>
@@ -211,6 +234,7 @@
           <details name="how"><summary><span>2</span>Get a proposal</summary><p>I look over your project and send the price in writing. Once you approve, you get an agreement and an invoice through Stripe.</p></details>
           <details name="how"><summary><span>3</span>Watch it come together</summary><p>Follow along in your client portal: see each preview, leave feedback, and approve the launch.</p></details>
           <details name="how"><summary><span>4</span>Go live</summary><p>Your website goes live at your own address, and you can ask for changes from your portal whenever you need them.</p></details>
+          <p class="h-how-more"><a class="t-link" href="/process">See every step, and what to have ready</a></p>
         </div>
       </div>
     </section>
@@ -227,14 +251,14 @@
             <p class="p-plan-price"><strong>$750</strong><span>one time</span></p>
             <p>A considered website built for your business, from first impression to launch.</p>
             <ul><li>Custom, responsive website design</li><li>Essential pages and contact form</li><li>Basic SEO setup</li><li>3 months of support after launch</li></ul>
-            <a class="tlt-btn tlt-btn-ghost-light" href="/contact.html?package=essential">Request Essentials</a>
+            <a class="tlt-btn tlt-btn-ghost-light" href="/contact?package=essential">Request Essentials</a>
           </article>
           <article class="p-plan">
             <h3>Portfolio Website</h3>
             <p class="p-plan-price"><strong>$500</strong><span>one time</span></p>
             <p>A polished home for your work, your story, and the next opportunity.</p>
             <ul><li>Custom, responsive portfolio design</li><li>Dedicated space for your work and projects</li><li>About section and contact links</li><li>Basic SEO setup</li></ul>
-            <a class="tlt-btn tlt-btn-ghost-light" href="/contact.html?package=portfolio">Request a Portfolio</a>
+            <a class="tlt-btn tlt-btn-ghost-light" href="/contact?package=portfolio">Request a Portfolio</a>
           </article>
           <article class="p-plan p-plan-picked">
             <p class="p-plan-tag">Peace of mind</p>
@@ -242,7 +266,7 @@
             <p class="p-plan-price"><strong>$1,500</strong><span>one time</span></p>
             <p>Everything in Essentials, plus long-term care for the original website.</p>
             <ul><li>Everything in Website Essentials</li><li>Ongoing troubleshooting and bug fixes</li><li>Minor text and image changes</li><li>No recurring support subscription</li></ul>
-            <a class="tlt-btn tlt-btn-light" href="/contact.html?package=lifetime">Request Lifetime Support</a>
+            <a class="tlt-btn tlt-btn-light" href="/contact?package=lifetime">Request Lifetime Support</a>
           </article>
         </div>
         <div class="p-addons">
@@ -250,7 +274,7 @@
           <a class="p-addon" href="/pricing#events"><strong>Event website</strong><span class="t-price">$150, then $15 a month</span><span>Live only for the months you need it.</span></a>
           <a class="p-addon" href="/pricing#care"><strong>Design changes</strong><span class="t-price">From $50</span><span>Requested from your client portal any time.</span></a>
         </div>
-        <p class="p-more"><a class="t-link" href="/pricing">See full pricing and the fine print</a><span>Already have an invoice? <a class="t-link" href="/payments.html">Pay it securely</a></span></p>
+        <p class="p-more"><a class="t-link" href="/pricing">See full pricing and the fine print</a><span>Already have an invoice? <a class="t-link" href="/payments">Pay it securely</a></span></p>
       </div>
     </section>
 
@@ -263,7 +287,7 @@
           <p>When I was a kid, my dad always told me:</p>
           <blockquote>“The difference between good and great is the little things.”</blockquote>
           <p>That’s where the name comes from. I designed and built every page of this website myself, too.</p>
-          <p><a class="t-link" href="/about.html">Read the whole story</a></p>
+          <p><a class="t-link" href="/about">Read the whole story</a></p>
         </div>
       </div>
     </section>
@@ -289,7 +313,7 @@
         <h2 class="t-display" id="contact-title">Have something good in mind?</h2>
         <p class="t-lead">Tell me what you’re looking for, and I’ll put together a thoughtful next step.</p>
         <div class="t-actions">
-          <a class="tlt-btn tlt-btn-primary" href="/contact.html">Start a project</a>
+          <a class="tlt-btn tlt-btn-primary" href="/contact">Start a project</a>
           <a class="tlt-btn tlt-btn-secondary" href="mailto:hello@tlt-studios.com">Email me</a>
         </div>
         <p class="t-note">No payment required to inquire.</p>
@@ -305,38 +329,47 @@
         <a class="tlt-footer-brand" href="/" aria-label="The Little Things Studios, home"><img class="tlt-footer-mark" src="/favicon.svg?v=3" alt="" width="32" height="32" /><span class="tlt-wordmark">the little things<span>.</span></span></a>
         <p>Websites for local businesses, made in Ashland, Kentucky.</p>
         <p><a href="mailto:hello@tlt-studios.com">hello@tlt-studios.com</a></p>
+        <a class="tlt-btn tlt-btn-light tlt-footer-cta" href="/contact">Start a project</a>
       </div>
       <nav class="tlt-footer-cols" aria-label="Footer">
         <div><p class="tlt-footer-head">Services</p><ul>
-          <li><a href="/#websites">Websites</a></li>
+          <li><a href="/websites">Websites</a></li>
           <li><a href="/booking">Online booking</a></li>
           <li><a href="/pricing#events">Event websites</a></li>
           <li><a href="/pricing#care">Website care</a></li>
           <li><a href="/pricing">Pricing</a></li>
         </ul></div>
+        <div><p class="tlt-footer-head">Who it’s for</p><ul>
+          <li><a href="/for/cafes">Cafés and restaurants</a></li>
+          <li><a href="/for/salons">Salons and barbers</a></li>
+          <li><a href="/for/pet-care">Groomers and pet care</a></li>
+          <li><a href="/for/shops">Shops and makers</a></li>
+          <li><a href="/for/trades">Trades and home services</a></li>
+        </ul></div>
         <div><p class="tlt-footer-head">Studio</p><ul>
           <li><a href="/work">Our work</a></li>
-          <li><a href="/about.html">About</a></li>
-          <li><a href="/careers.html">Join the team</a></li>
+          <li><a href="/process">How it works</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/careers">Join the team</a></li>
           <li><a href="https://games.tlt-studios.com/">Games</a></li>
         </ul></div>
         <div><p class="tlt-footer-head">Clients</p><ul>
           <li><a href="https://portal.tlt-studios.com/">Client login</a></li>
-          <li><a href="/payments.html">Pay an invoice</a></li>
+          <li><a href="/payments">Pay an invoice</a></li>
           <li><a href="/client-portal">About the client portal</a></li>
-          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/contact">Contact</a></li>
         </ul></div>
       </nav>
     </div>
     <div class="tlt-footer-legal">
       <p>© <span data-year>2026</span> The Little Things Studios. The difference is in the details.</p>
-      <p><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a><a href="https://github.com/adamadkins" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+      <p><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="https://github.com/adamadkins" target="_blank" rel="noopener noreferrer">GitHub</a></p>
     </div>
   </footer>
   <!-- /shell:footer -->
 
-  <script src="/site.js?v=20261210c" defer></script>
-  <script src="/motion.js?v=20261210c" defer></script>
+  <script src="/site.js?v=20261210d" defer></script>
+  <script src="/motion.js?v=20261210d" defer></script>
   <script src="/season.js" defer></script>
 </body>
 </html>

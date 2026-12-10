@@ -158,8 +158,18 @@ test("the conversation's project details are folded into the message",async()=>{
  assert.match(sent[0].text,/Current website: chloe\.com/);assert.match(sent[0].text,/Wants to change: A fresh new look/);
  assert.match(sent[0].text,/Currently uses: Stripe, Squarespace/);assert.match(sent[0].text,/Colors: sage and cream/);
 });
+test("the kind of business and its name lead the details",async()=>{
+ const {env,sent}=setup();
+ const r=await onRequestPost({request:request({...fields,message:"",kind:"Café or restaurant",business:"Juniper & Rye"}),env});
+ assert.equal(r.status,200);
+ assert.match(sent[0].text,/^Business: Juniper & Rye \(Café or restaurant\)$/m);
+ assert.match(sent[0].html,/Juniper &amp; Rye/);
+ const other=setup();
+ await onRequestPost({request:request({...fields,kind:"Something else"}),env:other.env});
+ assert.match(other.sent[0].text,/^Kind of business: Something else$/m);assert.match(other.sent[0].text,/In their words:\nHello, I would like/);
+});
 test("project details are validated",async()=>{
- for(const update of [{site:"not a url"},{site:"x<y"},{colors:"a\r\nb"},{colors:"x".repeat(151)},{vibe:"<script>"}]){
+ for(const update of [{site:"not a url"},{site:"x<y"},{colors:"a\r\nb"},{colors:"x".repeat(151)},{vibe:"<script>"},{kind:"Bank"},{business:"<b>Shop</b>"},{business:"A\nB"},{business:"x".repeat(121)}]){
   const {env,sent}=setup();
   assert.equal((await onRequestPost({request:request({...fields,...update}),env})).status,400,JSON.stringify(update));assert.equal(sent.length,0);
  }

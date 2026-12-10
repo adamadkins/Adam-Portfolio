@@ -76,7 +76,8 @@
   // How it works: <details name="how"> opens one step at a time; the picture beside it follows.
   document.querySelectorAll(".h-how-grid").forEach((grid) => {
     const steps = [...grid.querySelectorAll(".h-how-steps details")];
-    const art = [...grid.querySelectorAll(".h-how-art > *")];
+    // a picture per step, or, on the "Who it's for" pages, a phone whose screen follows the step
+    const art = [...grid.querySelectorAll(".h-how-art > :not(.f-phone), .f-screen")];
     steps.forEach((d, i) => d.addEventListener("toggle", () => {
       if (d.open) {
         art.forEach((a, j) => a.classList.toggle("is-on", j === i));

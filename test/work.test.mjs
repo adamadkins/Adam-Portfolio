@@ -18,3 +18,7 @@ test("the shared header keeps its prices exactly as written", async () => {
     for (const s of SERVICES) assert.ok(html.includes(s.price), `${file} is missing “${s.price}”`);
   }
 });
+
+test("the Who it's for pages match scripts/industries.mjs", () => {
+  assert.doesNotThrow(() => execFileSync("node", ["scripts/build-industries.mjs", "--check"], { stdio: "pipe" }));
+});

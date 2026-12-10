@@ -6,6 +6,8 @@ const ADDRESS = "hello@tlt-studios.com";
 const FORM_SENDER = "forms@tlt-studios.com";
 const TYPES = new Set(["New website", "Website Essentials ($750)", "Portfolio Website ($500)", "Website + Lifetime Support ($1500)", "Website redesign", "Technical support", "Other inquiry", "Demo website", "Event Website ($150 + $15/mo)", "Online booking ($10/mo)", "Event Page ($150 + $15/mo)", "Event Site ($250 + $20/mo)", "Joining the team"]);
 const DEMO_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+// The contact conversation's "What kind of business is it?" answers.
+const KINDS = new Set(["Café or restaurant", "Salon or barber", "Groomer or pet care", "Shop or maker", "Trades or home services", "Something else"]);
 // Gmail's iOS dark mode inverts colors but leaves background images alone. Navy panels paint
 // with a gradient so they stay navy, and the Gmail-only (u + .body) blend wrappers flip the
 // inverted header text back. Keep images outside keepLight() so they are not inverted.
@@ -194,11 +196,15 @@ export async function onRequestPost({request, env}) {
     if (fields.project_type !== "Demo website" && !joining) {
       const picks = key => data.getAll(key).map(value => value.trim()).filter(Boolean);
       const site = (data.get("site")||"").trim(), colors = (data.get("colors")||"").trim();
+      const kind = (data.get("kind")||"").trim(), business = (data.get("business")||"").trim();
       const lists = {changes: picks("changes"), tools: picks("tools"), vibe: picks("vibe")};
       const clean = value => value.length <= 80 && !/[\x00-\x1f<>]/.test(value);
       if ((site && (site.length > 200 || /[\s<>\x00-\x1f]/.test(site))) || colors.length > 150 || !clean(colors)
+        || (kind && !KINDS.has(kind)) || business.length > 120 || /[\x00-\x1f<>]/.test(business)
         || Object.values(lists).some(list => list.length > 12 || !list.every(clean)))
         return respond(request,400,"Please check the website address and the details you picked.");
+      if (business) details.push("Business: " + business + (kind ? " (" + kind + ")" : ""));
+      else if (kind) details.push("Kind of business: " + kind);
       if (site) details.push("Current website: " + site);
       if (lists.changes.length) details.push("Wants to change: " + lists.changes.join(", "));
       if (lists.tools.length) details.push("Currently uses: " + lists.tools.join(", "));

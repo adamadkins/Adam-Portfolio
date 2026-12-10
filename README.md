@@ -7,16 +7,23 @@ Static HTML/CSS/JS portfolio deployed as a **Cloudflare Worker with static asset
 Adam asked for a site that feels like a solid, real business rather than something "AI-ey" (squareup.com was his example of
 solid; it's inspiration only, nothing of Square's is copied). The layout and feel changed; the wording mostly didn't.
 
-- **Pages:** the homepage (`index.html`), **Online booking** (`booking.html`, served at `/booking`), and **Pricing**
-  (`pricing.html`, `/pricing`) are on the new look: `<body class="t">` and `site.css` only. The older pages (About, Contact,
-  Payments, Careers, Client portal, Privacy, Terms, Hello, and the work pages) still load `styles.css` for their own parts, with
-  `site.css` after it for the shared header, footer, and a small "older pages" block at its end.
+- **Pages:** on the new look (`<body class="t">`, `site.css` only): the homepage (`index.html`), **Websites**
+  (`websites.html`, `/websites`), **Online booking** (`/booking`), **How it works** (`process.html`, `/process`),
+  **Pricing** (`/pricing`), **About** (`/about`), **Contact** (`/contact`), and the five **Who it's for** pages
+  (`for/*.html`). The rest (Payments, Careers, Client portal, Privacy, Terms, Hello, and the work pages) still load
+  `styles.css` for their own parts, with `site.css` after it for the shared header, footer, and a small "older pages"
+  block at its end.
+- **Clean addresses:** links use `/websites`, `/process`, `/for/cafes`, and so on. The Worker serves `x.html` at `/x`
+  and sends `.html` addresses to the clean one (keeping `?package=` and the like), so old links keep working.
 - **Shared header and footer:** written once in `scripts/shell.mjs` (`SERVICES` is the Services menu: name, line, price, link)
   and copied into every page between `<!-- shell:header -->` / `<!-- shell:footer -->` markers by `node scripts/build-shell.mjs`
-  (the work pages get them from `scripts/build-work.mjs`). Change the menu there and run both scripts. The tests fail if a page
+  (the work pages get them from `scripts/build-work.mjs`, the Who it's for pages from `scripts/build-industries.mjs`).
+  Change the menu there and run all three. The tests fail if a page
   is out of date, or if a price in the menu doesn't come through exactly.
-- **Header:** the logo, a **Services** menu (Websites, Online booking, Event websites, Website care, each with its price; on
-  phones the menu button opens a full sheet), Our work, Pricing, About, Games, Client login, and Start a project (`site.js`).
+- **Header:** the logo, a **Services** menu (**What I make**: Websites, Online booking, Event websites, Website care, each
+  with its price; **Who it's for**: the five kinds of business; then pricing, how a project works, and "Not sure what you
+  need?"; on phones the menu button opens a full sheet with the same), Our work, How it works, Pricing, About, Client
+  login, and Start a project (`site.js`). Games moved to the footer.
 - **Look (second pass, the same day: Adam said the first "missed the mark a little" and sent a scroll through Square's
   site):** photographs of people at work, big serif headings, and rounded panels. Headings, prices, and the quote are
   **Newsreader** (a serif: its display optical size, weights 360 to 560 plus an italic, cut down to Latin letters; `fonts/newsreader*.woff2`, license in `fonts/OFL-newsreader.txt`); everything you read or tap is **Schibsted
@@ -24,7 +31,7 @@ solid; it's inspiration only, nothing of Square's is copied). The layout and fee
   12px in from the window's edge (8px on phones) with 28px corners. Buttons are pills. The footer is navy, the width of
   the window, on every page.
 - **Motion (2026-12-10, third pass; Adam: "I need animations, transitions, etc, just like square up"):** `motion.js`, on
-  the homepage, booking, and pricing. Headings rise into place a word at a time from under the line; text, cards, and
+  the homepage, booking, pricing, websites, how it works, about, and the Who it's for pages. Headings rise into place a word at a time from under the line; text, cards, and
   plans ease up as they arrive (whatever arrives together goes in order); photos open out from a smaller frame; the
   client sites slide in from the right; panels grow from slightly smaller to full size as they come up the screen; the
   top photo card eases back and its photo drifts slower than the page; the collage photos each drift at their own pace;
@@ -33,7 +40,7 @@ solid; it's inspiration only, nothing of Square's is copied). The layout and fee
   itself while it's on screen (a line fills under the open step, twice round), and stops for good once someone touches
   it. The work row drags with a mouse. On every page, going from page to page cross-fades while the header stays put
   (browsers that support it), the Services menu and phone menu slide in, and buttons give a little when pressed.
-  - **How it stays safe:** an inline script in each of the three pages' heads adds `html.motion` before anything shows,
+  - **How it stays safe:** an inline script in each of those pages' heads adds `html.motion` before anything shows,
     so what's about to arrive starts hidden (styles at the end of `site.css`), and removes it after 3 seconds if
     `motion.js` hasn't run. With "reduce motion" on (or no JavaScript), nothing hides or moves. Headings carry their
     words in `aria-label`, so screen readers read them once. The lists of what arrives are in both `motion.js` and
@@ -46,6 +53,27 @@ solid; it's inspiration only, nothing of Square's is copied). The layout and fee
   list; how it works as four steps that open one at a time (`<details name="how">`) with a picture that follows the open
   one (`site.js`); prices on navy with hairlines between the plans; about; the games; and a centered "Have something good
   in mind?".
+- **The flow (fourth pass, 2026-12-10; Adam: "go the extra mile as far as flow goes ... high tier professionalism ... They
+  shouldn't have to feel trapped into trying to design a square site themselves"):** every page leads somewhere, and the
+  pages answer what a business owner actually wonders, in order.
+  - **Websites** (`/websites`): what you get instead of building it yourself (a side-by-side of "On your own" and "With
+    us"), the three things a good small-business website does (find you, choose, do it), what comes with every website,
+    the editor (drawn in HTML with a made-up café), the tools they keep (Square, Stripe, Toast, Clover, Shopify, YouTube,
+    their booking tool), the plans, and questions.
+  - **How it works** (`/process`): the project at a glance, six steps each saying what Adam does and what the business
+    does, what to have ready, the client portal (drawn with the same made-up café), and questions.
+  - **Who it's for** (`/for/cafes`, `/for/salons`, `/for/pet-care`, `/for/shops`, `/for/trades`; written by
+    `scripts/build-industries.mjs` from `scripts/industries.mjs`): a page per kind of business. Each plays the few taps a
+    customer makes on that kind of website on a phone drawn in HTML (the `f-*` styles; the tap that comes next has a
+    ring), with a made-up business that the page says is made up (the pet care page uses real screenshots of online
+    booking instead), then what every such website has, the tools they keep, real client work, questions, and the
+    other kinds of business. Change the words in `industries.mjs` and run the builder (a test fails if a page is stale).
+  - **About** is on the new look: the gallery story, Adam, the saying behind the name on navy, and four ways he works.
+  - **Contact** is on the new look with a "What happens next" panel beside the form, and asks **what kind of business**
+    it is (and its name, optional) after the path question; `?for=cafes` and the other slugs pick the kind (the Who it's
+    for pages' buttons). The kind and name lead the email's details (`KINDS` in `functions/api/contact.js`).
+  - **Homepage:** each collage photo opens its Who it's for page, Websites in the services list opens `/websites`, and
+    how it works ends with a link to `/process`.
 - **Pictures:** `images/photos/` are stock photos from Pexels (free for business use), there for the feel only and **never
   presented as clients**: captions name a kind of business, never a business, and their alt text is empty. Credits and
   rules for picking more are in `images/photos/CREDITS.md`. `images/booking/` are screenshots of the portal's booking

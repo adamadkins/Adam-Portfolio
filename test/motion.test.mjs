@@ -17,7 +17,9 @@ test("the motion lists in motion.js and site.css match", () => {
 });
 
 test("pages with motion load motion.js and the head flag that undoes itself", () => {
-  for (const file of ["index.html", "booking.html", "pricing.html"]) {
+  const pages = ["index.html", "booking.html", "pricing.html", "websites.html", "process.html", "about.html",
+    "for/cafes.html", "for/salons.html", "for/pet-care.html", "for/shops.html", "for/trades.html"];
+  for (const file of pages) {
     const html = read(file);
     assert.match(html, /<script src="\/motion\.js\?v=[\w]+" defer><\/script>/, `${file} doesn't load motion.js`);
     const head = html.slice(0, html.indexOf("</head>"));

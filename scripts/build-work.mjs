@@ -49,7 +49,7 @@ const page = ({ title, description, path, body, ogTitle }) => `<!doctype html>
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4" />
   <link rel="stylesheet" href="/styles.css" />
   <link rel="stylesheet" href="/work.css" />
-  <link rel="stylesheet" href="/site.css?v=20261210c" />
+  <link rel="stylesheet" href="/site.css?v=20261210d" />
   <script src="/script.js" defer></script>
   <script src="/work.js" defer></script>
 </head>
@@ -60,7 +60,7 @@ ${body}
 
 ${foot}
 
-<script src="/site.js?v=20261210c" defer></script>
+<script src="/site.js?v=20261210d" defer></script>
 <script src="/season.js" defer></script>
 </body>
 </html>
@@ -84,7 +84,7 @@ const card = (p, i) => {
   const ph = p.phoneFiles[0];
   const alt = p.phones[0][0];
   return `
-        <a class="wk-card${p.featured ? " wk-card--feature" : ""}" href="/work/${p.slug}.html" data-cat="${p.category}" style="--panel:${p.panel}">
+        <a class="wk-card${p.featured ? " wk-card--feature" : ""}" href="/work/${p.slug}" data-cat="${p.category}" style="--panel:${p.panel}">
           <div class="wk-card-stage">
             <div class="wk-card-browser">${bar}<div class="wk-view">${tall(p, !p.featured)}</div></div>
             <div class="wk-card-phone"><img src="/images/work/page/${ph.file}" width="${ph.size[0]}" height="${ph.size[1]}" loading="lazy" decoding="async" alt="${alt}"></div>
@@ -116,7 +116,7 @@ const indexBody = `    <section class="wk-hero container" aria-labelledby="wk-ti
     <section class="wk-end container reveal" aria-labelledby="wk-end-title">
       <h2 id="wk-end-title">Want one of these<br /><span class="text-secondary">for your business?</span></h2>
       <p>Tell me a little about what you do and I will tell you what I would build.</p>
-      <a class="wk-visit" href="/contact.html">Tell me about it</a>
+      <a class="wk-visit" href="/contact">Tell me about it</a>
     </section>`;
 
 // ---------- one page per project ----------
@@ -128,14 +128,14 @@ const detail = (p, i) => {
   const phones = p.phoneFiles.map((f, j) => `<figure class="wk-phone reveal"><div class="wk-phone-frame"><img src="/images/work/page/${f.file}" width="${f.size[0]}" height="${f.size[1]}" loading="lazy" decoding="async" alt="${p.phones[j][0]}"></div><figcaption>${p.phones[j][1]}</figcaption></figure>`).join("");
   const more = projects.length > 1 ? `
     <nav class="wk-more container" aria-label="More work">
-      <a class="wk-more-link wk-more-prev" href="/work/${prev.slug}.html"><span>← Previous</span><b>${prev.name}</b></a>
+      <a class="wk-more-link wk-more-prev" href="/work/${prev.slug}"><span>← Previous</span><b>${prev.name}</b></a>
       <a class="wk-more-all" href="/work">Full showcase</a>
-      <a class="wk-more-link wk-more-next" href="/work/${next.slug}.html"><span>Next →</span><b>${next.name}</b></a>
+      <a class="wk-more-link wk-more-next" href="/work/${next.slug}"><span>Next →</span><b>${next.name}</b></a>
     </nav>` : "";
   return page({
     title: `${p.name} | Showcase | The Little Things Studios`,
     description: p.summary,
-    path: `/work/${p.slug}.html`,
+    path: `/work/${p.slug}`,
     body: `    <section class="wk-chapter wk-chapter--solo" id="${p.slug}" style="--panel:${p.panel}" aria-labelledby="${p.slug}-title">
       <div class="container"><a class="wk-back" href="/work"><span aria-hidden="true">←</span> Full showcase</a></div>
       <div class="container wk-grid">

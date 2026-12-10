@@ -19,6 +19,11 @@
     if (radio && !preset) radio.checked = true;
     return radio && !preset ? wanted : "";
   })();
+  // A page for a kind of business (/for/cafes and the like) links here with ?for=, so that answer is already picked.
+  const KINDS = { cafes: "Café or restaurant", salons: "Salon or barber", "pet-care": "Groomer or pet care", shops: "Shop or maker", trades: "Trades or home services" };
+  const kindFor = KINDS[new URLSearchParams(location.search).get("for")];
+  const kindRadio = kindFor && form.querySelector('input[name="kind"][value="' + kindFor + '"]');
+  if (kindRadio) kindRadio.checked = true;
   const order = Object.keys(steps);
   const branching = Boolean(steps.path); // pages without a "what brings you here" question just ask everything in order
 
@@ -29,7 +34,9 @@
     if (!branching) return order;
     const kind = path() || "new";
     const middle = kind === "have" ? ["site", "changes", "tools"] : kind === "other" ? [] : preset ? (booking() ? [] : ["vibe"]) : booking() ? ["plan"] : ["plan", "vibe"];
-    return ["name", ...(skipPath ? [] : ["path"]), ...middle, "notes", "email"];
+    // what kind of business, and its name: asked of anyone with a website project, not of a general question
+    const business = steps.kind && kind !== "other" ? ["kind"] : [];
+    return ["name", ...(skipPath ? [] : ["path"]), ...business, ...middle, "notes", "email"];
   };
   let current = order[0];
 
@@ -61,7 +68,9 @@
       form.querySelector("[data-greeting]").textContent = first ? "Nice to meet you, " + first + "." : "Nice to meet you.";
     }
     sync();
-    if (focus) steps[id].querySelector("input:not([type=radio]):not([type=checkbox]):not(:disabled),textarea")?.focus({ preventScroll: true });
+    // A step with choices starts on its choices (a text box there would pop a phone's keyboard up over them).
+    if (focus) (steps[id].querySelector("input:is([type=radio],[type=checkbox]):checked:not(:disabled)")
+      || steps[id].querySelector("input:not(:disabled),textarea"))?.focus({ preventScroll: true });
   };
   const go = offset => { const active = flow(); show(active[Math.max(0, Math.min(active.length - 1, active.indexOf(current) + offset))]); };
   const advance = () => { sync(); if (valid(steps[current])) go(1); };
