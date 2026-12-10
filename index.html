@@ -25,7 +25,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4" />
   <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site.css?v=20261210b" />
+  <link rel="stylesheet" href="/site.css?v=20261210c" />
+  <script>/* motion: hidden-until-arrived starts now; motion.js takes over, or this undoes it */(function(d){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("motion");setTimeout(function(){if(!d.classList.contains("motion-on"))d.classList.remove("motion")},3000)})(document.documentElement)</script>
   <title>The Little Things Studios | Design & Development</title>
 </head>
 <body class="t">
@@ -102,17 +103,19 @@
     </section>
 
     <section class="t-section h-who" aria-labelledby="who-title">
-      <div class="t-wrap h-who-head">
-        <h2 class="t-h2" id="who-title">For the places your town runs on.</h2>
-        <p class="t-lead">Cafés, barbers, florists, groomers, and garages: the businesses people know by name. If you look after your customers, I’d like to build your website.</p>
+      <div class="h-who-stage">
+        <div class="h-who-head">
+          <h2 class="t-h2" id="who-title">For the <span class="h-rotor" aria-hidden="true"><span>places</span><span>cafés</span><span>barbers</span><span>florists</span><span>groomers</span><span>garages</span></span><span class="tlt-sr">places</span><br> your town runs on.</h2>
+          <p class="t-lead">Cafés, barbers, florists, groomers, and garages: the businesses people know by name. If you look after your customers, I’d like to build your website.</p>
+        </div>
+        <ul class="h-who-tiles" role="list">
+          <li data-word="cafés"><figure><img src="/images/photos/cafe-480.webp" srcset="/images/photos/cafe-480.webp 480w, /images/photos/cafe-800.webp 800w" sizes="(max-width: 900px) 38vw, 15vw" width="480" height="600" alt="" loading="lazy"><figcaption>Cafés</figcaption></figure></li>
+          <li data-word="barbers"><figure><img src="/images/photos/barber-480.webp" srcset="/images/photos/barber-480.webp 480w, /images/photos/barber-800.webp 800w" sizes="(max-width: 900px) 38vw, 12vw" width="480" height="600" alt="" loading="lazy"><figcaption>Barbers</figcaption></figure></li>
+          <li data-word="florists"><figure><img src="/images/photos/florist-480.webp" srcset="/images/photos/florist-480.webp 480w, /images/photos/florist-800.webp 800w" sizes="(max-width: 900px) 38vw, 14vw" width="480" height="600" alt="" loading="lazy"><figcaption>Florists</figcaption></figure></li>
+          <li data-word="groomers"><figure><img src="/images/photos/groomer-480.webp" srcset="/images/photos/groomer-480.webp 480w, /images/photos/groomer-800.webp 800w" sizes="(max-width: 900px) 46vw, 13vw" width="480" height="600" alt="" loading="lazy"><figcaption>Groomers</figcaption></figure></li>
+          <li data-word="garages"><figure><img src="/images/photos/mechanic-480.webp" srcset="/images/photos/mechanic-480.webp 480w, /images/photos/mechanic-800.webp 800w" sizes="(max-width: 900px) 46vw, 14vw" width="480" height="600" alt="" loading="lazy"><figcaption>Garages</figcaption></figure></li>
+        </ul>
       </div>
-      <ul class="h-who-tiles">
-        <li><figure><img src="/images/photos/cafe-480.webp" srcset="/images/photos/cafe-480.webp 480w, /images/photos/cafe-800.webp 800w" sizes="(max-width: 700px) 46vw, 20vw" width="480" height="600" alt="" loading="lazy"><figcaption>Cafés</figcaption></figure></li>
-        <li><figure><img src="/images/photos/barber-480.webp" srcset="/images/photos/barber-480.webp 480w, /images/photos/barber-800.webp 800w" sizes="(max-width: 700px) 46vw, 20vw" width="480" height="600" alt="" loading="lazy"><figcaption>Barbers</figcaption></figure></li>
-        <li><figure><img src="/images/photos/florist-480.webp" srcset="/images/photos/florist-480.webp 480w, /images/photos/florist-800.webp 800w" sizes="(max-width: 700px) 46vw, 20vw" width="480" height="600" alt="" loading="lazy"><figcaption>Florists</figcaption></figure></li>
-        <li><figure><img src="/images/photos/groomer-480.webp" srcset="/images/photos/groomer-480.webp 480w, /images/photos/groomer-800.webp 800w" sizes="(max-width: 700px) 46vw, 20vw" width="480" height="600" alt="" loading="lazy"><figcaption>Groomers</figcaption></figure></li>
-        <li><figure><img src="/images/photos/mechanic-480.webp" srcset="/images/photos/mechanic-480.webp 480w, /images/photos/mechanic-800.webp 800w" sizes="(max-width: 700px) 46vw, 20vw" width="480" height="600" alt="" loading="lazy"><figcaption>Garages</figcaption></figure></li>
-      </ul>
     </section>
 
     <section class="t-section h-work" id="work" aria-labelledby="work-title">
@@ -332,7 +335,8 @@
   </footer>
   <!-- /shell:footer -->
 
-  <script src="/site.js?v=20261210b" defer></script>
+  <script src="/site.js?v=20261210c" defer></script>
+  <script src="/motion.js?v=20261210c" defer></script>
   <script src="/season.js" defer></script>
 </body>
 </html>

@@ -22,10 +22,26 @@ solid; it's inspiration only, nothing of Square's is copied). The layout and fee
   **Newsreader** (a serif: its display optical size, weights 360 to 560 plus an italic, cut down to Latin letters; `fonts/newsreader*.woff2`, license in `fonts/OFL-newsreader.txt`); everything you read or tap is **Schibsted
   Grotesk** (`fonts/`, OFL). Sections are plain white, or panels (`.t-panel`: light `.t-mist` or navy `.t-dark`) set
   12px in from the window's edge (8px on phones) with 28px corners. Buttons are pills. The footer is navy, the width of
-  the window, on every page. The only motion that plays by itself is the top photo settling in as the page opens.
+  the window, on every page.
+- **Motion (2026-12-10, third pass; Adam: "I need animations, transitions, etc, just like square up"):** `motion.js`, on
+  the homepage, booking, and pricing. Headings rise into place a word at a time from under the line; text, cards, and
+  plans ease up as they arrive (whatever arrives together goes in order); photos open out from a smaller frame; the
+  client sites slide in from the right; panels grow from slightly smaller to full size as they come up the screen; the
+  top photo card eases back and its photo drifts slower than the page; the collage photos each drift at their own pace;
+  the booking page's schedule tips up from lying back. "For the places your town runs on" turns over its word (places,
+  cafés, barbers, florists, groomers, garages) and lights the photo it names. How it works plays its four steps by
+  itself while it's on screen (a line fills under the open step, twice round), and stops for good once someone touches
+  it. The work row drags with a mouse. On every page, going from page to page cross-fades while the header stays put
+  (browsers that support it), the Services menu and phone menu slide in, and buttons give a little when pressed.
+  - **How it stays safe:** an inline script in each of the three pages' heads adds `html.motion` before anything shows,
+    so what's about to arrive starts hidden (styles at the end of `site.css`), and removes it after 3 seconds if
+    `motion.js` hasn't run. With "reduce motion" on (or no JavaScript), nothing hides or moves. Headings carry their
+    words in `aria-label`, so screen readers read them once. The lists of what arrives are in both `motion.js` and
+    `site.css`; `test/motion.test.mjs` checks they match. Only transforms and opacity animate, positions come from
+    layout (not the screen), and scroll work happens once a frame.
 - **Homepage, top to bottom:** a photo card (a baker; on phones a tall crop) with the heading over it; "For the places
-  your town runs on" with five photos of local businesses (cafés, barbers, florists, groomers, garages), staggered on a
-  computer and a row you swipe on a phone; the client sites as big cards in a row that scrolls sideways (round arrows on
+  your town runs on" with five photos of local businesses (cafés, barbers, florists, groomers, garages) laid around it
+  like a collage (three above and two below it on phones); the client sites as big cards in a row that scrolls sideways (round arrows on
   a computer); online booking on navy (a groomer photo with the booking page in front of it); the services as a plain
   list; how it works as four steps that open one at a time (`<details name="how">`) with a picture that follows the open
   one (`site.js`); prices on navy with hairlines between the plans; about; the games; and a centered "Have something good
