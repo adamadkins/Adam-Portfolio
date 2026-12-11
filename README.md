@@ -74,20 +74,23 @@ solid; it's inspiration only, nothing of Square's is copied). The layout and fee
     for pages' buttons). The kind and name lead the email's details (`KINDS` in `functions/api/contact.js`).
   - **Homepage:** each collage photo opens its Who it's for page, Websites in the services list opens `/websites`, and
     how it works ends with a link to `/process`.
-- **Rewards** (`/rewards`, 2026-12-11; Adam said yes to giving the portal's stamp card its own spot): the hero is a café
-  photo with a stamp card drawn in HTML in front of it (`.r-card`; its stamps press in one at a time on arrival), then how
+- **Rewards** (`/rewards`, 2026-12-11; Adam said yes to giving the portal's stamp card its own spot): the hero is a photo
+  of a regular at a shop counter with a stamp card drawn in HTML in front of it (`.r-card`; its stamps press in one at a time on arrival), then how
   customers use it (three real phone screens), staff stamping on navy (two staff phones: the stamp page, and a card
   opened by a scan; redone 2026-12-11 when the portal's counter and iPads gave way to staff scanning the card's code,
-  `.r-staff`), four sample cards for other kinds of business (`.r-kinds`, drawn in HTML, captions name a kind of business),
-  their own address, the little things, and a close. The made-up café is **Juniper & Rye**, and the page says so. Pricing
+  `.r-staff`), four sample cards for other kinds of business (`.r-kinds`, drawn in HTML, captions name a kind of business:
+  groomers, car washes, shops, then cafés), their own address, the little things, and a close. **Not coffee-first**
+  (Adam, 2026-12-11: "too coffee centric ... this would deter people"): the sample business is a made-up salon,
+  **Ash & Ivy** (plum, star stamps, 8 for a free blowout), and the page says it's made up; the lead names a blowout, a
+  nail trim, a car wash, and a coffee; the close names salons, barbershops, groomers, car washes, shops, and cafés. Pricing
   has a "Booking and rewards" group (events got their own group), the homepage's extras list it, the contact form has
-  **Rewards ($15/mo)** (`?package=rewards`, which asks what a full card gets them), and the cafés page answers it.
+  **Rewards ($15/mo)** (`?package=rewards`, which asks what a full card gets them), and the cafés, salons, pet care, and shops pages each answer it.
 - **Pictures:** `images/photos/` are stock photos from Pexels (free for business use), there for the feel only and **never
   presented as clients**: captions name a kind of business, never a business, and their alt text is empty. Credits and
   rules for picking more are in `images/photos/CREDITS.md`. **Each photo is used in one place only, and no two come from the same shoot** (Adam, 2026-12-11: no reused stock images); `test/photos.test.mjs` fails if a photo shows on two pages. `images/booking/` are screenshots of the portal's booking
   pages with a made-up sample shop (Sudsy Paws Grooming, no address); `images/rewards/` are screenshots of the
   portal's rewards (joining, the card with its code, a reward ready, and the staff stamp page before and after a scan)
-  with the made-up café Juniper & Rye; `images/work/` are the client sites.
+  with the made-up salon Ash & Ivy; `images/work/` are the client sites.
 - **Contact form:** `?package=booking` (the "Ask about online booking" buttons) picks **Online booking ($15/mo)**, skips the
   vibe question, and asks what they take appointments for. `?package=rewards` does the same for **Rewards ($15/mo)**
   and asks what a full card gets them. Every plan on the form must be in `TYPES` in

@@ -521,7 +521,7 @@ main>.t-panel:last-child{margin-bottom:var(--inset)}
 .r-staff-phones .t-phone+.t-phone{margin-top:56px}
 .r-staff .b-feats{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:960px){.r-staff{grid-template-columns:1fr}.r-staff-phones{width:min(100%,520px);justify-self:center}}
-/* Four sample cards for other kinds of business, in four of the portal's card colors. Every stamp is the same size. */
+/* Four sample cards for different kinds of business, in four of the portal’s card colors. Every stamp is the same size. */
 .r-kinds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px}
 .r-kinds>li{display:grid;grid-template-rows:1fr auto;gap:14px}
 .r-kinds>li>p{font-weight:650;padding-left:4px}
@@ -530,7 +530,7 @@ main>.t-panel:last-child{margin-bottom:var(--inset)}
 .r-mini .r-card-top b{font-size:19px}
 .r-mini .r-stamps{gap:8px;grid-template-columns:repeat(5,minmax(0,40px));justify-content:center;align-content:center}
 .r-mini .r-stamps.r-cols-3{grid-template-columns:repeat(3,minmax(0,40px))}.r-mini .r-stamps.r-cols-4{grid-template-columns:repeat(4,minmax(0,40px))}
-.r-brown{--r-bg:#5b3a29}.r-green{--r-bg:#2f5d50}.r-blue{--r-bg:#24466b}.r-gray{--r-bg:#3d3d3d}
+.r-brown{--r-bg:#5b3a29}.r-green{--r-bg:#2f5d50}.r-blue{--r-bg:#24466b}.r-gray{--r-bg:#3d3d3d}.r-plum{--r-bg:#6b4a8a}
 @media(max-width:960px){.r-kinds{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){
   .r-kinds{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 calc(-1*var(--gutter));padding:0 var(--gutter) 24px;scroll-padding:0 var(--gutter);scrollbar-width:none}
