@@ -19,7 +19,7 @@ no two photos on the site come from the same shoot, so the same person never sho
 | `groomer-*.webp` | Homepage, the collage | [Woman trimming a dog](https://www.pexels.com/photo/woman-in-long-sleeve-shirt-shaving-a-dog-6131147/) | Tima Miroshnichenko |
 | `mechanic-*.webp` | Homepage, the collage | [Mechanic in a repair shop](https://www.pexels.com/photo/happy-mechanic-working-in-auto-repair-shop-40658647/) | Anna Kapustina |
 | `haircut-*.webp` | Homepage, booking | [A person getting a haircut](https://www.pexels.com/photo/a-person-getting-their-hair-cut-17784004/) | Alex Ozerov-Meyer |
-| `packing-orders-*.webp` | Homepage, how it works (1) | [Woman packing orders](https://www.pexels.com/photo/woman-sitting-at-the-table-and-packing-orders-7857532/) | see the Pexels page |
+| `notebook-plan-*.webp` | Homepage, how it works (1) | [A person writing on a planner](https://www.pexels.com/photo/a-person-writing-on-a-planner-7718689/) | see the Pexels page |
 | `blow-dry-*.webp` | Homepage, how it works (2) | [Stylist blow-drying hair](https://www.pexels.com/photo/photo-of-a-man-blow-drying-a-woman-s-hair-7440133/) | cottonbro studio |
 | `open-sign-*.webp` | Homepage, how it works (3) | [Open sign of a store](https://www.pexels.com/photo/open-sign-of-a-store-19418844/) | Tim Mossholder |
 | `dog-bowtie-*.webp` | Booking | [Small dog in a bow tie](https://www.pexels.com/photo/shallow-focus-photo-of-long-coated-dog-3361722/) | Goochie Poochie Grooming |
@@ -41,5 +41,6 @@ Each was downloaded from Pexels' image server, cropped (4:5 for the row of tiles
 a tall crop of the baker for phones, 4:5 `*-hero` crops for the tops of the "Who it's for" pages under `for/`, and
 300px squares for the little pictures on those pages' phone), and saved as WebP. The salon shop square is cropped low
 to leave out a sign in the mirror. Pick photos with no visible brand names or
-logos (a coffee shop photo with a card reader's logo and a mechanic in a branded shirt were passed over), and no
-children.
+logos (a coffee shop photo with a card reader's logo and a mechanic in a branded shirt were passed over), no
+children, and nothing revealing: no low necklines or shots down a shirt (Adam, 2026-12-11, about the woman
+packing orders, now replaced by hands writing in a notebook).
