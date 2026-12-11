@@ -402,7 +402,7 @@ main>.t-panel:last-child{margin-bottom:var(--inset)}
 /* ---------------- Home: about ---------------- */
 .h-about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:center}
 .h-about-photo{border-radius:var(--r-panel);background:var(--mist);padding:32px 24px 0;display:flex;justify-content:center;overflow:hidden}
-.h-about-photo img{mix-blend-mode:multiply;width:min(100%,480px);aspect-ratio:5/4;object-fit:cover;object-position:50% 0}
+.h-about-photo img{mix-blend-mode:multiply;width:min(100%,480px);height:auto;aspect-ratio:1025/820}
 .h-about-copy{display:grid;gap:20px}
 .h-about-copy p{color:var(--muted);max-width:56ch}
 .h-about-copy blockquote{margin:12px 0;font-family:var(--serif);font-style:italic;font-size:clamp(28px,3vw,40px);line-height:1.15;font-weight:400;letter-spacing:-.02em;max-width:20ch;color:var(--ink)}
@@ -1094,3 +1094,5 @@ main.payments-page,main.legal-main{padding-top:clamp(48px,7vw,88px)}
 }
 @media (prefers-reduced-motion:reduce){.tlt-offer{transition:none;transform:none}}
 .h-prices .p-sale-tag,.t-dark .p-sale-tag{background:#fff;color:var(--ink)}
+.careers-list{margin:12px 0 14px;padding-left:20px;display:grid;gap:8px}
+.careers-list li{line-height:1.55}
