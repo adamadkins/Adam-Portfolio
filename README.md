@@ -8,7 +8,7 @@ Adam asked for a site that feels like a solid, real business rather than somethi
 solid; it's inspiration only, nothing of Square's is copied). The layout and feel changed; the wording mostly didn't.
 
 - **Pages:** on the new look (`<body class="t">`, `site.css` only): the homepage (`index.html`), **Websites**
-  (`websites.html`, `/websites`), **Online booking** (`/booking`), **How it works** (`process.html`, `/process`),
+  (`websites.html`, `/websites`), **Online booking** (`/booking`), **Rewards** (`/rewards`), **How it works** (`process.html`, `/process`),
   **Pricing** (`/pricing`), **About** (`/about`), **Contact** (`/contact`), and the five **Who it's for** pages
   (`for/*.html`). The rest (Payments, Careers, Client portal, Privacy, Terms, Hello, and the work pages) still load
   `styles.css` for their own parts, with `site.css` after it for the shared header, footer, and a small "older pages"
@@ -20,8 +20,8 @@ solid; it's inspiration only, nothing of Square's is copied). The layout and fee
   (the work pages get them from `scripts/build-work.mjs`, the Who it's for pages from `scripts/build-industries.mjs`).
   Change the menu there and run all three. The tests fail if a page
   is out of date, or if a price in the menu doesn't come through exactly.
-- **Header:** the logo, a **Services** menu (**What I make**: Websites, Online booking, Event websites, Website care, each
-  with its price; **Who it's for**: the five kinds of business; then pricing, how a project works, and "Not sure what you
+- **Header:** the logo, a **Services** menu (**What I make**: Websites, Online booking, Rewards, Event websites, Website care, each
+  with its price; Websites takes the whole top row so the rest pair up; **Who it's for**: the five kinds of business; then pricing, how a project works, and "Not sure what you
   need?"; on phones the menu button opens a full sheet with the same), Our work, How it works, Pricing, About, Client
   login, and Start a project (`site.js`). Games moved to the footer.
 - **Look (second pass, the same day: Adam said the first "missed the mark a little" and sent a scroll through Square's
@@ -31,7 +31,7 @@ solid; it's inspiration only, nothing of Square's is copied). The layout and fee
   12px in from the window's edge (8px on phones) with 28px corners. Buttons are pills. The footer is navy, the width of
   the window, on every page.
 - **Motion (2026-12-10, third pass; Adam: "I need animations, transitions, etc, just like square up"):** `motion.js`, on
-  the homepage, booking, pricing, websites, how it works, about, and the Who it's for pages. Headings rise into place a word at a time from under the line; text, cards, and
+  the homepage, booking, rewards, pricing, websites, how it works, about, and the Who it's for pages. Headings rise into place a word at a time from under the line; text, cards, and
   plans ease up as they arrive (whatever arrives together goes in order); photos open out from a smaller frame; the
   client sites slide in from the right; panels grow from slightly smaller to full size as they come up the screen; the
   top photo card eases back and its photo drifts slower than the page; the collage photos each drift at their own pace;
@@ -74,12 +74,22 @@ solid; it's inspiration only, nothing of Square's is copied). The layout and fee
     for pages' buttons). The kind and name lead the email's details (`KINDS` in `functions/api/contact.js`).
   - **Homepage:** each collage photo opens its Who it's for page, Websites in the services list opens `/websites`, and
     how it works ends with a link to `/process`.
+- **Rewards** (`/rewards`, 2026-12-11; Adam said yes to giving the portal's stamp card its own spot): the hero is a café
+  photo with a stamp card drawn in HTML in front of it (`.r-card`; its stamps press in one at a time on arrival), then how
+  customers use it (three real phone screens), the counter on navy (the iPad counter, or the shop's phone counter on a
+  phone), four sample cards for other kinds of business (`.r-kinds`, drawn in HTML, captions name a kind of business),
+  their own address, the little things, and a close. The made-up café is **Juniper & Rye**, and the page says so. Pricing
+  has a "Booking and rewards" group (events got their own group), the homepage's extras list it, the contact form has
+  **Rewards ($10/mo)** (`?package=rewards`, which asks what a full card gets them), and the cafés page answers it.
 - **Pictures:** `images/photos/` are stock photos from Pexels (free for business use), there for the feel only and **never
   presented as clients**: captions name a kind of business, never a business, and their alt text is empty. Credits and
   rules for picking more are in `images/photos/CREDITS.md`. `images/booking/` are screenshots of the portal's booking
-  pages with a made-up sample shop (Sudsy Paws Grooming, no address); `images/work/` are the client sites.
+  pages with a made-up sample shop (Sudsy Paws Grooming, no address); `images/rewards/` are screenshots of the
+  portal's rewards (the card, joining, a reward ready, the counter on a phone and an iPad) with the made-up café Juniper &
+  Rye; `images/work/` are the client sites.
 - **Contact form:** `?package=booking` (the "Ask about online booking" buttons) picks **Online booking ($10/mo)**, skips the
-  vibe question, and asks what they take appointments for. Every plan on the form must be in `TYPES` in
+  vibe question, and asks what they take appointments for. `?package=rewards` does the same for **Rewards ($10/mo)**
+  and asks what a full card gets them. Every plan on the form must be in `TYPES` in
   `functions/api/contact.js` (a test checks).
 
 ## Project inquiry and approval workflow

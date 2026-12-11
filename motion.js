@@ -1,4 +1,4 @@
-// Motion for the pages on the new look (home, booking, pricing). Headings rise into place a word at a time, blocks and
+// Motion for the pages on the new look (home, booking, rewards, pricing). Headings rise into place a word at a time, blocks and
 // photos ease in as they arrive, panels grow into place, photos drift at their own pace as the page scrolls, the
 // "For the places your town runs on" word turns over, and the steps of "How your website comes together" play through
 // by themselves until someone touches them.
@@ -11,7 +11,7 @@
   if (!html.classList.contains("motion") || !("IntersectionObserver" in window)) { html.classList.remove("motion"); return; }
   html.classList.add("motion-on");
 
-  const RISE = ".t-lead, .t-actions, .t-note, .t-pill, .t-big-price, .h-hero-copy > p, .h-work-head .t-arrows, .h-work-foot, .h-list li, .h-how-steps, .p-plan, .p-addon, .p-more, .h-about-copy > p, .h-games-copy > p, .h-games-copy > .tlt-btn, .h-games li, .t-combo .t-phone, .b-steps > li, .b-feats > li, .b-url, .b-honest > *, .pr-group > header > p, .pr-card, .pr-fine, .i-crumb, .i-flow-note, .i-others li, .i-work-art, .w-hero-caption, .w-fan .t-phone, .w-compare-row, .w-steps > li, .w-for, .w-chips li, .w-editor-note, .c-glance, .c-who, .c-ready-list li, .c-portal-list li, .c-portal-note, .a-hero-copy > p:not([class]), .a-prose > p:not([class]), .a-name-intro, .a-name-copy, .a-ways > li";
+  const RISE = ".t-lead, .t-actions, .t-note, .t-pill, .t-big-price, .h-hero-copy > p, .h-work-head .t-arrows, .h-work-foot, .h-list li, .h-how-steps, .p-plan, .p-addon, .p-more, .h-about-copy > p, .h-games-copy > p, .h-games-copy > .tlt-btn, .h-games li, .t-combo .t-phone, .b-steps > li, .b-feats > li, .b-url, .b-honest > *, .pr-group > header > p, .pr-card, .pr-fine, .i-crumb, .i-flow-note, .i-others li, .i-work-art, .w-hero-caption, .w-fan .t-phone, .w-compare-row, .w-steps > li, .w-for, .w-chips li, .w-editor-note, .c-glance, .c-who, .c-ready-list li, .c-portal-list li, .c-portal-note, .a-hero-copy > p:not([class]), .a-prose > p:not([class]), .a-name-intro, .a-name-copy, .a-ways > li, .r-hero-card, .r-kinds > li";
   const SLIDE = ".h-work-row > li";
   const WIPE = ".h-how-art, .h-about-photo, .t-combo-photo, .h-who-tiles figure, .i-hero-photo, .i-split-photo, .w-mock, .c-card";
   const WORDS = ".t-display, .t-h1, .t-h2, .h-about-copy blockquote, .a-quote";

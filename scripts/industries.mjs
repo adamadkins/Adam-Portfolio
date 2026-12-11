@@ -63,6 +63,7 @@ export const INDUSTRY_PAGES = [
       { q: "I already have a Square website. Why switch?", a: "You don’t have to give up Square. Keep it for payments and ordering, and let your website be designed around your café instead of a template. I’ll link the two so ordering works just like it does now." },
       { q: "Can I change the menu myself?", a: "Yes. In your client portal you click the words on your live website, type, and publish. Or send me a message and I’ll do it." },
       FAQ_TIME,
+      { q: "Can you do a rewards card for our regulars?", a: "Yes. The studio’s <a class=\"t-link\" href=\"/rewards\">rewards</a> are a stamp card your regulars keep on their phone, with stamps at the counter in two taps. It’s $10 a month, on top of your website." },
       { q: "What does it cost?", a: "A café website usually fits Website Essentials, $750, paid once. There’s no monthly subscription for a regular website." },
       FAQ_ASK,
     ],

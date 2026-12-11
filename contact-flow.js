@@ -28,12 +28,15 @@
   const branching = Boolean(steps.path); // pages without a "what brings you here" question just ask everything in order
 
   const path = () => (preset ? "new" : checked("path"));
-  const booking = () => checked("plan").startsWith("Online booking"); // a booking question skips the vibe step
+  // Booking and rewards come with the studio's own pages, so a question about either skips the vibe step.
+  const booking = () => checked("plan").startsWith("Online booking");
+  const rewards = () => checked("plan").startsWith("Rewards");
+  const addOn = () => booking() || rewards();
   const skipPath = preset || Boolean(presetPath);
   const flow = () => {
     if (!branching) return order;
     const kind = path() || "new";
-    const middle = kind === "have" ? ["site", "changes", "tools"] : kind === "other" ? [] : preset ? (booking() ? [] : ["vibe"]) : booking() ? ["plan"] : ["plan", "vibe"];
+    const middle = kind === "have" ? ["site", "changes", "tools"] : kind === "other" ? [] : preset ? (addOn() ? [] : ["vibe"]) : addOn() ? ["plan"] : ["plan", "vibe"];
     // what kind of business, and its name: asked of anyone with a website project, not of a general question
     const business = steps.kind && kind !== "other" ? ["kind"] : [];
     return ["name", ...(skipPath ? [] : ["path"]), ...business, ...middle, "notes", "email"];
@@ -49,7 +52,7 @@
     if (branching) {
       notes.required = kind === "other";
       notes.minLength = kind === "other" ? 10 : 0;
-      form.querySelector("[data-notes-title]").innerHTML = kind === "other" ? "Tell me about it<em>.</em>" : booking() ? "What do you take appointments for<em>?</em>" : "Anything else I should know<em>?</em>";
+      form.querySelector("[data-notes-title]").innerHTML = kind === "other" ? "Tell me about it<em>.</em>" : booking() ? "What do you take appointments for<em>?</em>" : rewards() ? "What would a full card get them<em>?</em>" : "Anything else I should know<em>?</em>";
       form.querySelector("[data-notes-hint]").textContent = kind === "other" ? "A sentence or two is plenty." : "Optional. A sentence or two is plenty.";
     }
     progress.replaceChildren(...active.map(() => document.createElement("li")));

@@ -11,7 +11,7 @@ const check = process.argv.includes("--check");
 // Each page, and which menu item it is (so the menu marks it as the current page).
 export const PAGES = {
   "index.html": "home", "websites.html": "websites", "process.html": "process", "booking.html": "booking",
-  "pricing.html": "pricing", "about.html": "about",
+  "rewards.html": "rewards", "pricing.html": "pricing", "about.html": "about",
   "contact.html": "", "payments.html": "", "careers.html": "", "hello.html": "", "client-portal.html": "",
   "privacy.html": "", "terms.html": "",
 };

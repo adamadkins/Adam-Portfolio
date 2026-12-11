@@ -59,7 +59,8 @@ html{scroll-padding-top:calc(var(--head) + 16px)}
 .tlt-header :focus-visible,.tlt-footer :focus-visible,body.t :focus-visible{outline:3px solid #6f93b3;outline-offset:3px}
 .tlt-new{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--ink);color:#fff;font-size:11px;font-weight:650;letter-spacing:.01em;vertical-align:2px}
 
-/* The Services menu: a panel the width of the page under the bar. What the studio makes on the left, two by two,
+/* The Services menu: a panel the width of the page under the bar. What the studio makes on the left, two by two
+   (websites alone on the top row when there's an odd number),
    and the kinds of business it's for on the right. */
 .tlt-menu-wrap{position:static;height:100%;display:flex;align-items:center}
 .tlt-services{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px -18px rgba(20,32,46,.18)}
@@ -67,6 +68,8 @@ html{scroll-padding-top:calc(var(--head) + 16px)}
 .tlt-services-inner{width:var(--page);margin:0 auto;padding:24px 0 18px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px 32px}
 .tlt-services-head{margin:0 0 6px;padding:0 16px;font-size:13.5px;font-weight:600;color:var(--muted)}
 .tlt-services-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+/* An odd number of services: the first (websites, the main thing) takes the whole row, and the rest pair up. */
+.tlt-services-grid>.tlt-service:first-child:nth-last-child(odd){grid-column:1/-1}
 .tlt-service{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name price" "line line";align-items:baseline;gap:4px 16px;padding:14px 16px;border-radius:16px}
 .tlt-service:hover,.tlt-service[aria-current="page"]{background:var(--mist)}
 .tlt-service strong{grid-area:name;font-size:17px;font-weight:650;letter-spacing:-.01em}
@@ -372,7 +375,8 @@ main>.t-panel:last-child{margin-bottom:var(--inset)}
   .p-plan{grid-row:span 6;grid-template-rows:subgrid}
   .p-plan-tag{grid-row:1}.p-plan>h3{grid-row:2}.p-plan>.p-plan-price{grid-row:3}.p-plan>p:not([class]){grid-row:4}.p-plan>ul{grid-row:5}.p-plan>.tlt-btn{grid-row:6;align-self:end}
 }}
-.p-addons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px;margin-top:40px}
+.p-addons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;margin-top:40px}
+@media(max-width:1100px) and (min-width:961px){.p-addons{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .p-addon{display:grid;align-content:start;gap:6px;padding-top:20px;border-top:1px solid #c9d3db;text-decoration:none}
 .p-addon:hover strong{text-decoration:underline;text-underline-offset:3px}
 .p-addon strong{font-size:18px;font-weight:650}
@@ -467,6 +471,71 @@ main>.t-panel:last-child{margin-bottom:var(--inset)}
   .b-url{border-radius:18px}
 }
 
+/* ---------------- Rewards page ---------------- */
+/* A stamp card drawn in HTML, like the real one in the portal (Client-Portal public/rewards/rewards.css): the shop's
+   color, round spots, each stamp turned a little as if pressed by hand (tilt() in its stamps.js), and a gift on the
+   last spot. The hero's card presses its stamps in one at a time as it arrives. */
+.r-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.r-card{--r-bg:#5b3a29;--r-on:#fff;position:relative;isolation:isolate;display:grid;gap:14px;padding:18px 18px 16px;border-radius:22px;background:var(--r-bg);color:var(--r-on);box-shadow:0 1px 0 rgba(0,0,0,.08),0 24px 40px -24px rgba(20,32,46,.6)}
+.r-card::before{content:"";position:absolute;inset:7px;border:1px solid currentColor;border-radius:16px;opacity:.22;pointer-events:none;z-index:-1}
+.r-card p{margin:0}
+.r-card-top,.r-card-foot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:0 4px}
+.r-card-top b{font-family:var(--serif);font-size:22px;font-weight:500;line-height:1.15;letter-spacing:-.01em}
+.r-card-top span{font-size:13px;opacity:.78;white-space:nowrap}
+.r-card-foot{font-size:14px}
+.r-card-foot strong{font-size:17px;font-weight:650;font-variant-numeric:tabular-nums}
+.r-card-foot span{opacity:.85;text-align:right}
+.r-stamps{list-style:none;margin:0;padding:2px 4px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.r-stamps.r-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.r-stamps.r-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.r-stamps li{position:relative;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;min-width:0}
+.r-stamps li::before{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px dashed currentColor;opacity:.45}
+.r-stamps span{font-size:11px;opacity:.55;font-variant-numeric:tabular-nums}
+.r-stamps svg{width:62%;height:62%;fill:none;stroke:var(--r-bg);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.r-stamps .is-on{background:var(--r-on)}
+.r-stamps .is-on::before{display:none}
+.r-stamps .is-goal::before{border-style:solid;border-width:2px;opacity:.6}
+.r-stamps .is-goal svg{width:54%;height:54%;stroke:currentColor;stroke-width:1.6;opacity:.85;rotate:none}
+.r-stamps li:nth-child(10n+1) svg{rotate:-9deg}.r-stamps li:nth-child(10n+2) svg{rotate:6deg}.r-stamps li:nth-child(10n+3) svg{rotate:-3deg}.r-stamps li:nth-child(10n+4) svg{rotate:11deg}.r-stamps li:nth-child(10n+5) svg{rotate:-7deg}.r-stamps li:nth-child(10n+6) svg{rotate:4deg}.r-stamps li:nth-child(10n+7) svg{rotate:-12deg}.r-stamps li:nth-child(10n+8) svg{rotate:8deg}.r-stamps li:nth-child(10n+9) svg{rotate:-5deg}.r-stamps li:nth-child(10n+10) svg{rotate:2deg}
+.r-hero .t-combo{padding-bottom:56px}
+.r-hero-card{position:absolute;left:-64px;bottom:0;width:min(80%,344px);rotate:-2.5deg}
+@media(max-width:900px){.r-hero-card{left:0}}
+@media(max-width:480px){.r-hero-card{gap:10px;padding:14px 12px 12px;border-radius:18px}.r-hero-card::before{inset:5px;border-radius:13px}.r-hero-card .r-stamps{gap:7px}.r-hero-card .r-card-top b{font-size:18px}.r-hero-card .r-card-foot{font-size:12.5px}.r-hero-card .r-card-foot strong{font-size:15px}}
+@keyframes r-press{0%{transform:scale(1.6);opacity:0}60%{transform:scale(.94);opacity:1}100%{transform:scale(1)}}
+@media screen and (prefers-reduced-motion:no-preference){
+  html.motion-on .r-hero-card.is-in .is-on{animation:r-press .55s cubic-bezier(.2,.8,.2,1) both}
+  html.motion-on .r-hero-card.is-in .is-on:nth-child(1){animation-delay:0.55s}
+  html.motion-on .r-hero-card.is-in .is-on:nth-child(2){animation-delay:0.69s}
+  html.motion-on .r-hero-card.is-in .is-on:nth-child(3){animation-delay:0.83s}
+  html.motion-on .r-hero-card.is-in .is-on:nth-child(4){animation-delay:0.97s}
+  html.motion-on .r-hero-card.is-in .is-on:nth-child(5){animation-delay:1.11s}
+  html.motion-on .r-hero-card.is-in .is-on:nth-child(6){animation-delay:1.25s}
+  html.motion-on .r-hero-card.is-in .is-on:nth-child(7){animation-delay:1.39s}
+  html.motion-on .r-hero-card.is-in .is-on:nth-child(8){animation-delay:1.53s}
+  html.motion-on .r-hero-card.is-in .is-on:nth-child(9){animation-delay:1.67s}
+}
+/* The counter on an iPad. */
+.t-tablet{border-radius:30px;padding:14px;background:#151b22;border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.t-tablet img{display:block;width:100%;height:auto;aspect-ratio:1600/1112;object-fit:cover;border-radius:16px;background:#eceef1}
+.r-counter-shot{width:min(100%,960px);justify-self:center}
+/* Four sample cards for other kinds of business, in four of the portal's card colors. Every stamp is the same size. */
+.r-kinds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px}
+.r-kinds>li{display:grid;grid-template-rows:1fr auto;gap:14px}
+.r-kinds>li>p{font-weight:650;padding-left:4px}
+.r-mini{grid-template-rows:auto 1fr auto;gap:12px;padding:16px 14px 14px;border-radius:18px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 18px 30px -22px rgba(20,32,46,.55)}
+.r-mini::before{inset:6px;border-radius:13px}
+.r-mini .r-card-top b{font-size:19px}
+.r-mini .r-stamps{gap:8px;grid-template-columns:repeat(5,minmax(0,40px));justify-content:center;align-content:center}
+.r-mini .r-stamps.r-cols-3{grid-template-columns:repeat(3,minmax(0,40px))}.r-mini .r-stamps.r-cols-4{grid-template-columns:repeat(4,minmax(0,40px))}
+.r-brown{--r-bg:#5b3a29}.r-green{--r-bg:#2f5d50}.r-blue{--r-bg:#24466b}.r-gray{--r-bg:#3d3d3d}
+@media(max-width:960px){.r-kinds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+  .r-kinds{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 calc(-1*var(--gutter));padding:0 var(--gutter) 24px;scroll-padding:0 var(--gutter);scrollbar-width:none}
+  .r-kinds::-webkit-scrollbar{display:none}
+  .r-kinds>li{flex:0 0 min(76vw,300px);scroll-snap-align:start}
+  .t-tablet{border-radius:20px;padding:8px}.t-tablet img{border-radius:12px}
+}
+
 /* ---------------- Pricing page ---------------- */
 .pr-hero{padding:80px 0 64px;display:grid;gap:22px}
 .pr-group{display:grid;gap:32px}
@@ -482,6 +551,10 @@ main>.t-panel:last-child{margin-bottom:var(--inset)}
 .pr-card li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px}
 .pr-card li::before{content:"";width:12px;height:7px;margin-top:6px;border-left:2px solid var(--slate-deep);border-bottom:2px solid var(--slate-deep);transform:rotate(-45deg)}
 .pr-card .t-actions{margin-top:6px}
+.pr-wide{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 56px;align-items:start}
+.pr-wide>div{display:grid;gap:16px;align-content:start}
+.pr-wide>ul{padding-top:8px}
+.pr-wide>div>p:not([class]){color:var(--muted)}
 .pr-example{font-size:15px;color:var(--muted);padding:14px 18px;border-radius:14px;background:var(--mist)}
 .pr-fine{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .pr-fine summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:24px 0;font-family:var(--serif);font-size:28px;font-weight:420;letter-spacing:-.015em}
@@ -490,7 +563,7 @@ main>.t-panel:last-child{margin-bottom:var(--inset)}
 .pr-fine[open] summary::after{transform:rotate(-135deg)}
 .pr-fine-body{display:grid;gap:16px;padding-bottom:28px;max-width:72ch;color:var(--muted);font-size:16px}
 .pr-fine-body strong{color:var(--ink)}
-@media(max-width:860px){.pr-two{grid-template-columns:1fr}.pr-card{padding:28px 22px}.pr-hero{padding-top:56px}}
+@media(max-width:860px){.pr-two,.pr-wide{grid-template-columns:1fr}.pr-card{padding:28px 22px}.pr-hero{padding-top:56px}}
 
 /* ---------------- Who it's for: a page for each kind of business ----------------
    A split opening (words, then a tall photo), the customer's few taps played through on a phone, what's built in,
@@ -925,7 +998,7 @@ main.payments-page,main.legal-main{padding-top:clamp(48px,7vw,88px)}
 @media screen and (prefers-reduced-motion:no-preference){
   html.motion{scroll-behavior:smooth}
   /* rise: fades up into place */
-  html.motion body.t :is(.t-lead, .t-actions, .t-note, .t-pill, .t-big-price, .h-hero-copy > p, .h-work-head .t-arrows, .h-work-foot, .h-list li, .h-how-steps, .p-plan, .p-addon, .p-more, .h-about-copy > p, .h-games-copy > p, .h-games-copy > .tlt-btn, .h-games li, .t-combo .t-phone, .b-steps > li, .b-feats > li, .b-url, .b-honest > *, .pr-group > header > p, .pr-card, .pr-fine, .i-crumb, .i-flow-note, .i-others li, .i-work-art, .w-hero-caption, .w-fan .t-phone, .w-compare-row, .w-steps > li, .w-for, .w-chips li, .w-editor-note, .c-glance, .c-who, .c-ready-list li, .c-portal-list li, .c-portal-note, .a-hero-copy > p:not([class]), .a-prose > p:not([class]), .a-name-intro, .a-name-copy, .a-ways > li){opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.16,1,.3,1) var(--d,0ms),transform 1.15s cubic-bezier(.16,1,.3,1) var(--d,0ms)}
+  html.motion body.t :is(.t-lead, .t-actions, .t-note, .t-pill, .t-big-price, .h-hero-copy > p, .h-work-head .t-arrows, .h-work-foot, .h-list li, .h-how-steps, .p-plan, .p-addon, .p-more, .h-about-copy > p, .h-games-copy > p, .h-games-copy > .tlt-btn, .h-games li, .t-combo .t-phone, .b-steps > li, .b-feats > li, .b-url, .b-honest > *, .pr-group > header > p, .pr-card, .pr-fine, .i-crumb, .i-flow-note, .i-others li, .i-work-art, .w-hero-caption, .w-fan .t-phone, .w-compare-row, .w-steps > li, .w-for, .w-chips li, .w-editor-note, .c-glance, .c-who, .c-ready-list li, .c-portal-list li, .c-portal-note, .a-hero-copy > p:not([class]), .a-prose > p:not([class]), .a-name-intro, .a-name-copy, .a-ways > li, .r-hero-card, .r-kinds > li){opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.16,1,.3,1) var(--d,0ms),transform 1.15s cubic-bezier(.16,1,.3,1) var(--d,0ms)}
   /* slide: the work cards come in from the right */
   html.motion body.t :is(.h-work-row > li){opacity:0;transform:translateX(96px);transition:opacity .9s cubic-bezier(.16,1,.3,1) var(--d,0ms),transform 1.25s cubic-bezier(.16,1,.3,1) var(--d,0ms)}
   /* wipe: photos open out from a smaller frame as they rise */
