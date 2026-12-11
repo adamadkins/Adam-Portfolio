@@ -188,3 +188,23 @@ an Essentials or Lifetime inquiry's details while it runs. After it ends, nothin
 you like. Decided for Adam (confirm): the offer is for projects asked about by January 30 (the price goes in the
 agreement even if the work finishes later), and it doesn't cover Portfolio sites, monthly plans, event sites, or
 upgrading to Lifetime later.
+
+## Join the team (/careers, 2026-12-11)
+
+Adam: "a preview on the left of the position and then click the job and open. build a whole apply process". The open
+jobs are cards on the left; the one you pick opens on the right (on a phone it takes the screen, with All jobs to go
+back; `#sales-rep` in the address opens it). **Apply for this job** opens the application, one step at a time, with a
+progress bar, chips for choices, an optional resume (PDF or Word, up to 5 MB), a Check and send step with Edit links,
+and a done screen. Answers stay on that device until they're sent.
+
+- **The jobs and their questions** are in `jobs.js`, shared by the page (`careers.js`) and the server
+  (`functions/api/apply.js`), which checks every answer against them. Each job's write-up is an
+  `<article id="job-<id>">` in `careers.html`, and its card in the list links to `#<id>`; a test checks they match.
+  To add a job: its questions in `jobs.js`, its card and article in `careers.html`.
+- **What happens on send:** `/api/apply` emails the application to hello@ from forms@ (Reply-To the applicant, the resume
+  attached), adds a `studio_pings` line so the portal pushes "New application from …" to Adam's phone, and sends the
+  applicant a short "We got your application" email. The same spam checks as the contact form (a hidden field, time on
+  the page, links for names, spam words) and its rate limit apply.
+- Decided for Adam (confirm): the questions, "he reads every one himself" and "he'll email you to set up a short call",
+  the four steps of how applying works, the contractor box, and the grand opening pill not showing on this page.
+- Not built yet: a list of applicants in the portal (with "Make them a rep").

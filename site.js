@@ -90,7 +90,7 @@
 
 // The grand opening offer (Adam, 2026-12-11): 20% off Website Essentials and 30% off Lifetime Support through
 // January 30, 2027 (Eastern). While it runs, prices marked data-sale show the sale price, and a small pill offers it
-// on every page but Pricing and Contact. Closing the pill keeps it closed on this device. It all stops by itself.
+// on every page but Pricing, Contact, and Join the team. Closing the pill keeps it closed on this device. It all stops by itself.
 (() => {
   "use strict";
   const ENDS = Date.parse("2027-01-31T05:00:00Z"); // the end of January 30 in Kentucky
@@ -115,7 +115,7 @@
   });
 
   const page = location.pathname.replace(/\.html$/, "").replace(/\/$/, "");
-  if (page === "/pricing" || page === "/contact") return;
+  if (page === "/pricing" || page === "/contact" || page === "/careers") return;
   let closed = false;
   try { closed = localStorage.getItem("tlt:offer-closed") === "2027-01"; } catch {}
   if (closed) return;

@@ -11,10 +11,10 @@ const KINDS = new Set(["Café or restaurant", "Salon or barber", "Groomer or pet
 // Gmail's iOS dark mode inverts colors but leaves background images alone. Navy panels paint
 // with a gradient so they stay navy, and the Gmail-only (u + .body) blend wrappers flip the
 // inverted header text back. Keep images outside keepLight() so they are not inverted.
-const EMAIL_HEAD = `<meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><style>u + .body .gmail-screen{background:#000;mix-blend-mode:screen}u + .body .gmail-difference{background:#000;mix-blend-mode:difference}</style>`;
-const NAVY_PANEL = "background-color:#14202e;background-image:linear-gradient(#14202e,#14202e)";
-const keepLight = html => `<div class="gmail-screen"><div class="gmail-difference">${html}</div></div>`;
-const escape = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+export const EMAIL_HEAD = `<meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><style>u + .body .gmail-screen{background:#000;mix-blend-mode:screen}u + .body .gmail-difference{background:#000;mix-blend-mode:difference}</style>`;
+export const NAVY_PANEL = "background-color:#14202e;background-image:linear-gradient(#14202e,#14202e)";
+export const keepLight = html => `<div class="gmail-screen"><div class="gmail-difference">${html}</div></div>`;
+export const escape = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 export function inquiryMessage({name, email, project_type, message, subject}) {
   return {
@@ -118,7 +118,7 @@ export function pingFor(fields, joining, userMessage) {
   if (joining) return { kind: "joining", title: fields.subject, body: flat(fields.message.split("\n")[0], 200), url: "/" };
   return { kind: "inquiry", title: "New project inquiry from " + fields.name, body: flat(fields.project_type + ": " + (userMessage || fields.message), 200), url: "/" };
 }
-async function ping(env, note) {
+export async function ping(env, note) {
   if (!env.DB?.prepare) return;
   try {
     await env.DB.prepare("INSERT INTO studio_pings(kind, title, body, url) VALUES(?, ?, ?, ?)").bind(note.kind, String(note.title).slice(0, 120), note.body, note.url).run();
