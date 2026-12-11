@@ -23,7 +23,7 @@ no two photos on the site come from the same shoot, so the same person never sho
 | `blow-dry-*.webp` | Homepage, how it works (2) | [Stylist blow-drying hair](https://www.pexels.com/photo/photo-of-a-man-blow-drying-a-woman-s-hair-7440133/) | cottonbro studio |
 | `open-sign-*.webp` | Homepage, how it works (3) | [Open sign of a store](https://www.pexels.com/photo/open-sign-of-a-store-19418844/) | Tim Mossholder |
 | `dog-bowtie-*.webp` | Booking | [Small dog in a bow tie](https://www.pexels.com/photo/shallow-focus-photo-of-long-coated-dog-3361722/) | Goochie Poochie Grooming |
-| `market-counter-*.webp` | Rewards | [A man paying at a market counter](https://www.pexels.com/photo/a-man-paying-his-bill-in-the-grocery-store-8475146/) | see the Pexels page |
+| `salon-chair-*.webp` | Rewards, top | [Hairstylist with a client in a pink salon](https://www.pexels.com/photo/a-woman-sitting-on-the-chair-7755166/) | see the Pexels page |
 | `latte-table-720.webp` | Websites (the editor drawing) | [Cups of coffee with latte art](https://www.pexels.com/photo/cups-of-coffee-with-latte-art-12670701/) | see the Pexels page |
 | `cafe-order-720.webp` | How it works (the portal card) | [Barista taking an order](https://www.pexels.com/photo/barista-taking-orders-from-a-customer-4921159/) | see the Pexels page |
 | `barista-hero-*.webp` | Cafés, top | [Barista at an espresso machine](https://www.pexels.com/photo/barista-preparing-coffee-using-coffee-machine-4353572/) | see the Pexels page |
