@@ -76,8 +76,9 @@ solid; it's inspiration only, nothing of Square's is copied). The layout and fee
     how it works ends with a link to `/process`.
 - **Rewards** (`/rewards`, 2026-12-11; Adam said yes to giving the portal's stamp card its own spot): the hero is a café
   photo with a stamp card drawn in HTML in front of it (`.r-card`; its stamps press in one at a time on arrival), then how
-  customers use it (three real phone screens), the counter on navy (the iPad counter, or the shop's phone counter on a
-  phone), four sample cards for other kinds of business (`.r-kinds`, drawn in HTML, captions name a kind of business),
+  customers use it (three real phone screens), staff stamping on navy (two staff phones: the stamp page, and a card
+  opened by a scan; redone 2026-12-11 when the portal's counter and iPads gave way to staff scanning the card's code,
+  `.r-staff`), four sample cards for other kinds of business (`.r-kinds`, drawn in HTML, captions name a kind of business),
   their own address, the little things, and a close. The made-up café is **Juniper & Rye**, and the page says so. Pricing
   has a "Booking and rewards" group (events got their own group), the homepage's extras list it, the contact form has
   **Rewards ($15/mo)** (`?package=rewards`, which asks what a full card gets them), and the cafés page answers it.
@@ -85,8 +86,8 @@ solid; it's inspiration only, nothing of Square's is copied). The layout and fee
   presented as clients**: captions name a kind of business, never a business, and their alt text is empty. Credits and
   rules for picking more are in `images/photos/CREDITS.md`. **Each photo is used in one place only, and no two come from the same shoot** (Adam, 2026-12-11: no reused stock images); `test/photos.test.mjs` fails if a photo shows on two pages. `images/booking/` are screenshots of the portal's booking
   pages with a made-up sample shop (Sudsy Paws Grooming, no address); `images/rewards/` are screenshots of the
-  portal's rewards (the card, joining, a reward ready, the counter on a phone and an iPad) with the made-up café Juniper &
-  Rye; `images/work/` are the client sites.
+  portal's rewards (joining, the card with its code, a reward ready, and the staff stamp page before and after a scan)
+  with the made-up café Juniper & Rye; `images/work/` are the client sites.
 - **Contact form:** `?package=booking` (the "Ask about online booking" buttons) picks **Online booking ($15/mo)**, skips the
   vibe question, and asks what they take appointments for. `?package=rewards` does the same for **Rewards ($15/mo)**
   and asks what a full card gets them. Every plan on the form must be in `TYPES` in

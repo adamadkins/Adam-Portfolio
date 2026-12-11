@@ -514,10 +514,13 @@ main>.t-panel:last-child{margin-bottom:var(--inset)}
   html.motion-on .r-hero-card.is-in .is-on:nth-child(8){animation-delay:1.53s}
   html.motion-on .r-hero-card.is-in .is-on:nth-child(9){animation-delay:1.67s}
 }
-/* The counter on an iPad. */
-.t-tablet{border-radius:30px;padding:14px;background:#151b22;border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
-.t-tablet img{display:block;width:100%;height:auto;aspect-ratio:1600/1112;object-fit:cover;border-radius:16px;background:#eceef1}
-.r-counter-shot{width:min(100%,960px);justify-self:center}
+/* The stamp page on two staff phones, the second set lower, beside what it does. */
+.r-staff{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px 64px;align-items:center}
+.r-staff-phones{display:flex;align-items:flex-start;justify-content:center;gap:clamp(14px,2vw,24px)}
+.r-staff-phones .t-phone{flex:0 1 250px;min-width:0;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 30px 60px -30px rgba(0,0,0,.6)}
+.r-staff-phones .t-phone+.t-phone{margin-top:56px}
+.r-staff .b-feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:960px){.r-staff{grid-template-columns:1fr}.r-staff-phones{width:min(100%,520px);justify-self:center}}
 /* Four sample cards for other kinds of business, in four of the portal's card colors. Every stamp is the same size. */
 .r-kinds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px}
 .r-kinds>li{display:grid;grid-template-rows:1fr auto;gap:14px}
@@ -533,7 +536,9 @@ main>.t-panel:last-child{margin-bottom:var(--inset)}
   .r-kinds{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 calc(-1*var(--gutter));padding:0 var(--gutter) 24px;scroll-padding:0 var(--gutter);scrollbar-width:none}
   .r-kinds::-webkit-scrollbar{display:none}
   .r-kinds>li{flex:0 0 min(76vw,300px);scroll-snap-align:start}
-  .t-tablet{border-radius:20px;padding:8px}.t-tablet img{border-radius:12px}
+  .r-staff-phones .t-phone{padding:5px;border-radius:26px}.r-staff-phones .t-phone img{border-radius:21px}
+  .r-staff-phones .t-phone+.t-phone{margin-top:32px}
+  .r-staff .b-feats{grid-template-columns:1fr}
 }
 
 /* ---------------- Pricing page ---------------- */
