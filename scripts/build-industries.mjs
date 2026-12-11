@@ -8,7 +8,7 @@ import { INDUSTRY_PAGES } from "./industries.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const check = process.argv.includes("--check");
-export const VERSION = "20261211b"; // the ?v= on site.css, site.js, and motion.js, the same on every page
+export const VERSION = "20261211c"; // the ?v= on site.css, site.js, and motion.js, the same on every page
 
 const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const tap = (on) => (on ? " f-tap" : "");
@@ -90,7 +90,7 @@ const proof = (p, page) => {
           </div>
         </div>
         <div class="t-combo">
-          <img class="t-combo-photo" src="/images/photos/groomer-480.webp" srcset="/images/photos/groomer-480.webp 480w, /images/photos/groomer-800.webp 800w" sizes="(max-width: 900px) 80vw, 420px" width="480" height="600" alt="" loading="lazy">
+          <img class="t-combo-photo" src="/images/photos/dog-bath-480.webp" srcset="/images/photos/dog-bath-480.webp 480w, /images/photos/dog-bath-800.webp 800w" sizes="(max-width: 900px) 80vw, 420px" width="480" height="600" alt="" loading="lazy">
           <div class="t-phone"><img src="/images/booking/owner-phone-v2-390.webp" srcset="/images/booking/owner-phone-v2-390.webp 390w, /images/booking/owner-phone-v2.webp 780w" sizes="210px" width="390" height="844" alt="" loading="lazy"></div>
         </div>
       </div>

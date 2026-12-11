@@ -83,7 +83,7 @@ solid; it's inspiration only, nothing of Square's is copied). The layout and fee
   **Rewards ($15/mo)** (`?package=rewards`, which asks what a full card gets them), and the cafés page answers it.
 - **Pictures:** `images/photos/` are stock photos from Pexels (free for business use), there for the feel only and **never
   presented as clients**: captions name a kind of business, never a business, and their alt text is empty. Credits and
-  rules for picking more are in `images/photos/CREDITS.md`. `images/booking/` are screenshots of the portal's booking
+  rules for picking more are in `images/photos/CREDITS.md`. **Each photo is used in one place only, and no two come from the same shoot** (Adam, 2026-12-11: no reused stock images); `test/photos.test.mjs` fails if a photo shows on two pages. `images/booking/` are screenshots of the portal's booking
   pages with a made-up sample shop (Sudsy Paws Grooming, no address); `images/rewards/` are screenshots of the
   portal's rewards (the card, joining, a reward ready, the counter on a phone and an iPad) with the made-up café Juniper &
   Rye; `images/work/` are the client sites.
@@ -175,3 +175,16 @@ contact form has **Booking and rewards · $25/mo** (`?package=booking-rewards`),
 accepts the old $10 values so an open page can send. `privacy.html#texts` and `terms.html#texts` cover the texts (what's
 sent, how often, STOP and HELP, no sharing of mobile numbers for marketing); the carriers' verification links to them,
 so keep those addresses.
+
+## Grand opening offer (2026-12-11 to 2027-01-30)
+
+Adam: 20% off Website Essentials ($600 instead of $750) and 30% off Website + Lifetime Support ($1,050 instead of
+$1,500), ending January 30, 2027. `site.js` does it all and stops by itself at the end of January 30 Eastern
+(`2027-01-31T05:00:00Z`): prices marked `data-sale` and `data-off` (homepage, Websites, and Pricing) show the old price
+struck out, the sale price, and a "Grand opening" tag, and a small pill sits at the bottom of the window on every page
+but Pricing and Contact, linking to `/pricing#websites`. Closing it keeps it closed on that device. The Pricing page's
+fine print has the terms, and `functions/api/contact.js` adds "Grand opening offer: 20% off, $600" (or 30%, $1,050) to
+an Essentials or Lifetime inquiry's details while it runs. After it ends, nothing needs undoing; delete the code then if
+you like. Decided for Adam (confirm): the offer is for projects asked about by January 30 (the price goes in the
+agreement even if the work finishes later), and it doesn't cover Portfolio sites, monthly plans, event sites, or
+upgrading to Lifetime later.

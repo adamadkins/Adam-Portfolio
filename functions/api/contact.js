@@ -216,6 +216,11 @@ export async function onRequestPost({request, env}) {
       || /[\x00-\x1f\x7f]/.test(fields.email) || !TYPES.has(fields.project_type)
       || (fields.message.length<10 && !details.length) || fields.message.length>4000 || fields.message.includes("\0"))
       return respond(request,400,"Please check your name, email, project type, and message (10–4,000 characters).");
+    // The grand opening offer (through January 30, 2027, Eastern): noted on the inquiry so the proposal uses it.
+    if (Date.now() < Date.parse("2027-01-31T05:00:00Z")) {
+      if (fields.project_type === "Website Essentials ($750)") details.push("Grand opening offer: 20% off, $600");
+      if (fields.project_type === "Website + Lifetime Support ($1500)") details.push("Grand opening offer: 30% off, $1,050");
+    }
     if (details.length) fields.message = details.join("\n") + (userMessage ? "\n\nIn their words:\n" + userMessage : "");
     const result = await env.CONTACT_EMAIL.send(inquiryMessage(fields));
     if (!result?.messageId) throw Object.assign(new Error("Missing acceptance"),{code:"NO_MESSAGE_ID"});

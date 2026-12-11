@@ -24,7 +24,7 @@ export const INDUSTRY_PAGES = [
     name: "Cafés and restaurants",
     title: "Websites for cafés and restaurants",
     description: "Café and restaurant websites with your menu, your hours, and ordering ahead, designed and built for you by a small studio in Ashland, Kentucky.",
-    photo: { src: "cafe-hero", w: 900, caption: "Cafés" },
+    photo: { src: "barista-hero", w: 900, caption: "Cafés" },
     h1: "A café website that gets people to the counter.",
     lead: "Your menu, your hours, and a way to order ahead, laid out so a hungry person can find them with one thumb. I design it, build it, and keep it working, so you can keep pouring.",
     flow: {
@@ -55,7 +55,7 @@ export const INDUSTRY_PAGES = [
     },
     proof: {
       kind: "split",
-      img: "cafe-counter",
+      img: "barista-smile",
       h2: "Keep the tools you already have.",
       text: ["If you take orders with Square, Toast, or Clover, keep doing it. Your website is the front door: it should make your food look good and make ordering the obvious next step.", "The ordering itself stays where your staff already knows it, so there’s nothing new to learn on a busy morning."],
     },
@@ -75,7 +75,7 @@ export const INDUSTRY_PAGES = [
     name: "Salons and barbers",
     title: "Websites for salons and barbers",
     description: "Salon and barbershop websites that show your work and make booking easy, designed and built for you by a small studio in Ashland, Kentucky.",
-    photo: { src: "barber-hero", w: 1000, caption: "Barbers" },
+    photo: { src: "stylist-hero", w: 1000, caption: "Salons" },
     h1: "Show your best work. Fill your chair.",
     lead: "A website that puts your cuts, color, and style up front, then makes booking the easy part. Designed and built for your shop, not dragged together from a template.",
     flow: {
@@ -86,7 +86,7 @@ export const INDUSTRY_PAGES = [
       brand: "Ash & Ivy",
       steps: [
         { title: "See your work", text: "Real photos of your cuts and color, big and sharp, right on the first screen.",
-          screen: [{ h: "Cuts, color, and care." }, { grid: [{ img: "/images/photos/salon-dryer-300.webp" }, { img: "/images/photos/salon-shop-300.webp" }, { img: "/images/photos/salon-cut-300.webp" }, { tone: "#e6cfc6" }] }, { btn: "Book a visit", tap: true, foot: true }] },
+          screen: [{ h: "Cuts, color, and care." }, { grid: [{ img: "/images/photos/salon-dryer-300.webp" }, { img: "/images/photos/salon-shop-300.webp" }, { img: "/images/photos/salon-scissors-300.webp" }, { tone: "#e6cfc6" }] }, { btn: "Book a visit", tap: true, foot: true }] },
         { title: "Pick a service", text: "Every service with how long it takes and what it starts at, so nobody’s surprised at the register.",
           screen: [{ h: "Services" }, { rows: [["Haircut", "45 min, $35"], ["Beard trim", "20 min, $18"], ["Color", "from $85"], ["Blowout", "30 min, $40"]], pick: 0 }, { btn: "Choose a time", tap: true, foot: true }] },
         { title: "Pick a time", text: "Linked to the booking you already use, or ask about the studio’s own online booking, which lives right on your website.",
@@ -120,7 +120,7 @@ export const INDUSTRY_PAGES = [
     name: "Groomers and pet care",
     title: "Websites and online booking for groomers",
     description: "Grooming websites with online booking built for dogs: sizes, breeds, and groomers, with reminders by text and email. $15 a month for booking, texts included.",
-    photo: { src: "groomer-hero", w: 1000, caption: "Groomers" },
+    photo: { src: "dog-brush-hero", w: 1000, caption: "Pet care" },
     h1: "Let them book the bath while you’re giving one.",
     lead: "Online booking built for grooming, with dog sizes, breeds, and groomers, and reminders sent for you. On a website designed around your shop.",
     flow: {
@@ -160,7 +160,7 @@ export const INDUSTRY_PAGES = [
     name: "Shops and makers",
     title: "Websites for shops, florists, and makers",
     description: "Websites for local shops, florists, and makers that show your work at its best and make it easy to buy, pick up, or come by.",
-    photo: { src: "florist-hero", w: 1000, caption: "Florists" },
+    photo: { src: "wrapping-hero", w: 1000, caption: "Shops and makers" },
     h1: "A shop people enjoy browsing.",
     lead: "Florists, boutiques, gift shops, and makers: a website that shows what you make at its best, and makes it easy to buy, pick it up, or come by.",
     flow: {
@@ -171,9 +171,9 @@ export const INDUSTRY_PAGES = [
       brand: "Fern & Finch",
       steps: [
         { title: "Browse the good stuff", text: "Your best pieces up front, in sharp photos, with the price right there.",
-          screen: [{ h: "Fresh this week" }, { grid: [{ img: "/images/photos/shop-counter-300.webp", name: "Garden bouquet", price: "$45" }, { img: "/images/photos/shop-shelf-300.webp", name: "Market bunch", price: "$32" }, { img: "/images/photos/shop-stems-300.webp", name: "Carnations", price: "$24" }, { tone: "#e9dcea", name: "Gift card", price: "from $25" }], tap: 0 }, { btn: "See everything", alt: true, foot: true }] },
+          screen: [{ h: "Fresh this week" }, { grid: [{ img: "/images/photos/bouquet-garden-300.webp", name: "Garden bouquet", price: "$45" }, { img: "/images/photos/bouquet-tulips-300.webp", name: "Market bunch", price: "$32" }, { img: "/images/photos/bouquet-dried-300.webp", name: "Dried flowers", price: "$24" }, { tone: "#e9dcea", name: "Gift card", price: "from $25" }], tap: 0 }, { btn: "See everything", alt: true, foot: true }] },
         { title: "Choose the details", text: "Sizes, colors, and a note for the card, without a maze of options.",
-          screen: [{ photo: "/images/photos/shop-counter-300.webp", title: "", pos: "50% 40%", short: true }, { h: "Garden bouquet" }, { chips: ["Small", "Classic", "Grand"], pick: 1, label: "Size" }, { field: "Note for the card", value: "Happy birthday, Mom!" }, { btn: "Add to bag, $45", tap: true, foot: true }] },
+          screen: [{ photo: "/images/photos/bouquet-garden-300.webp", title: "", pos: "50% 40%", short: true }, { h: "Garden bouquet" }, { chips: ["Small", "Classic", "Grand"], pick: 1, label: "Size" }, { field: "Note for the card", value: "Happy birthday, Mom!" }, { btn: "Add to bag, $45", tap: true, foot: true }] },
         { title: "Buy it, or come by", text: "Checkout runs through the shop you already use, like Square or Shopify, or they pick it up in store. For print-on-demand goods, I can build checkout right into your website.",
           screen: [{ h: "Your bag" }, { rows: [["Garden bouquet, classic", "$45"]] }, { chips: ["Pick up", "Delivery"], pick: 0, label: "How" }, { line: "Ready Saturday after 10 AM" }, { btn: "Check out", tap: true, foot: true }] },
       ],
@@ -205,7 +205,7 @@ export const INDUSTRY_PAGES = [
     name: "Trades and home services",
     title: "Websites for trades and home services",
     description: "Websites for plumbers, mechanics, cleaners, and contractors that say what you do and where, and make calling or asking for a quote take one tap.",
-    photo: { src: "mechanic-hero", w: 1000, caption: "Garages" },
+    photo: { src: "handyman-hero", w: 1000, caption: "Trades" },
     h1: "More calls from people who need you.",
     lead: "Plumbers, mechanics, cleaners, and contractors: a website that says what you do and where you work, and makes calling or asking for a quote take one tap.",
     flow: {

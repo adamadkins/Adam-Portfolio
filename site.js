@@ -87,3 +87,50 @@
     }));
   });
 })();
+
+// The grand opening offer (Adam, 2026-12-11): 20% off Website Essentials and 30% off Lifetime Support through
+// January 30, 2027 (Eastern). While it runs, prices marked data-sale show the sale price, and a small pill offers it
+// on every page but Pricing and Contact. Closing the pill keeps it closed on this device. It all stops by itself.
+(() => {
+  "use strict";
+  const ENDS = Date.parse("2027-01-31T05:00:00Z"); // the end of January 30 in Kentucky
+  if (Date.now() >= ENDS) return;
+  document.documentElement.classList.add("offer-on");
+  document.querySelectorAll(".p-plan-price[data-sale]").forEach((p) => {
+    const price = p.querySelector("strong");
+    if (!price || p.querySelector(".p-was")) return;
+    const was = document.createElement("s");
+    was.className = "p-was";
+    was.textContent = price.textContent;
+    was.setAttribute("aria-label", "was " + price.textContent);
+    price.textContent = p.dataset.sale;
+    p.prepend(was);
+    const row = document.createElement("span");
+    row.className = "p-sale-row";
+    const tag = document.createElement("b");
+    tag.className = "p-sale-tag";
+    tag.textContent = "Grand opening, " + p.dataset.off + "% off until January 30";
+    row.append(tag);
+    p.append(row);
+  });
+
+  const page = location.pathname.replace(/\.html$/, "").replace(/\/$/, "");
+  if (page === "/pricing" || page === "/contact") return;
+  let closed = false;
+  try { closed = localStorage.getItem("tlt:offer-closed") === "2027-01"; } catch {}
+  if (closed) return;
+  const pill = document.createElement("aside");
+  pill.className = "tlt-offer";
+  pill.setAttribute("aria-label", "Grand opening offer");
+  pill.innerHTML = '<a class="tlt-offer-link" href="/pricing#websites"><b>Grand opening</b>'
+    + '<span>20% off Essentials, 30% off Lifetime Support, until January 30</span></a>'
+    + '<button class="tlt-offer-close" type="button" aria-label="Close the offer">'
+    + '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>';
+  pill.querySelector("button").addEventListener("click", () => {
+    try { localStorage.setItem("tlt:offer-closed", "2027-01"); } catch {}
+    pill.classList.remove("is-in");
+    setTimeout(() => pill.remove(), 300);
+  });
+  document.body.append(pill);
+  setTimeout(() => pill.classList.add("is-in"), 1200);
+})();
