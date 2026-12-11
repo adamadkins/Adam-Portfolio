@@ -4,7 +4,7 @@ const ADDRESS = "hello@tlt-studios.com";
 // The inquiry notification comes from its own address, not from hello@ to hello@: mail a mailbox sends to itself through an outside
 // server is easily mistaken for spoofing. Replying goes to the visitor (replyTo).
 const FORM_SENDER = "forms@tlt-studios.com";
-const TYPES = new Set(["New website", "Website Essentials ($750)", "Portfolio Website ($500)", "Website + Lifetime Support ($1500)", "Website redesign", "Technical support", "Other inquiry", "Demo website", "Event Website ($150 + $15/mo)", "Online booking ($10/mo)", "Rewards ($10/mo)", "Event Page ($150 + $15/mo)", "Event Site ($250 + $20/mo)", "Joining the team"]);
+const TYPES = new Set(["New website", "Website Essentials ($750)", "Portfolio Website ($500)", "Website + Lifetime Support ($1500)", "Website redesign", "Technical support", "Other inquiry", "Demo website", "Event Website ($150 + $15/mo)", "Online booking ($10/mo)", "Rewards ($10/mo)", "Online booking ($15/mo)", "Rewards ($15/mo)", "Online booking and rewards ($25/mo)", "Event Page ($150 + $15/mo)", "Event Site ($250 + $20/mo)", "Joining the team"]);
 const DEMO_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 // The contact conversation's "What kind of business is it?" answers.
 const KINDS = new Set(["Café or restaurant", "Salon or barber", "Groomer or pet care", "Shop or maker", "Trades or home services", "Something else"]);

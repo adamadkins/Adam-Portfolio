@@ -220,9 +220,10 @@ test("every plan on the contact form, and every package link, is a project type 
  const {readFileSync}=await import("node:fs");
  const plans=[...readFileSync(new URL("../contact.html",import.meta.url),"utf8").matchAll(/name="plan" value="([^"]+)"/g)].map(m=>m[1].replaceAll("&amp;","&"));
  const links=Object.values(JSON.parse(readFileSync(new URL("../inquiry.js",import.meta.url),"utf8").match(/const choices = (\{[^}]+\})/)[1].replace(/([{,])([a-z-]+|"[a-z-]+"):/g,(_,a,k)=>a+JSON.stringify(k.replaceAll('"',""))+":")));
- assert.ok(plans.includes("Online booking ($10/mo)"));
- assert.ok(plans.includes("Rewards ($10/mo)"));
- assert.ok(links.includes("Rewards ($10/mo)"),"?package=rewards picks Rewards");
+ assert.ok(plans.includes("Online booking ($15/mo)"));
+ assert.ok(plans.includes("Rewards ($15/mo)"));
+ assert.ok(links.includes("Rewards ($15/mo)"),"?package=rewards picks Rewards");
+ assert.ok(plans.includes("Online booking and rewards ($25/mo)") && links.includes("Online booking and rewards ($25/mo)"),"the bundle is on the form and has a link");
  for(const type of new Set([...plans,...links])){
   const {env}=setup();
   const r=await onRequestPost({request:request({...fields,project_type:type}),env});

@@ -6,8 +6,8 @@
 // What the studio offers. The menu, the phone menu, and the footer all list these.
 export const SERVICES = [
   { name: "Websites", href: "/websites", line: "Designed and built for your business, and made to work on every phone.", price: "From $500", page: "websites" },
-  { name: "Online booking", href: "/booking", line: "Customers book appointments on your website, any time of day.", price: "$10 a month", isNew: true, page: "booking" },
-  { name: "Rewards", href: "/rewards", line: "A stamp card your regulars keep on their phone.", price: "$10 a month", isNew: true, page: "rewards" },
+  { name: "Online booking", href: "/booking", line: "Customers book appointments on your website, any time of day.", price: "$15 a month", isNew: true, page: "booking" },
+  { name: "Rewards", href: "/rewards", line: "A stamp card your regulars keep on their phone.", price: "$15 a month", isNew: true, page: "rewards" },
   { name: "Event websites", href: "/pricing#events", line: "The date, the schedule, and the RSVPs, together in one place.", price: "$150, then $15 a month" },
   { name: "Website care", href: "/pricing#care", line: "Fixes and small changes after launch, or support for good.", price: "Changes from $50" },
 ];

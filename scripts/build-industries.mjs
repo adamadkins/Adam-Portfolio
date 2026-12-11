@@ -8,7 +8,7 @@ import { INDUSTRY_PAGES } from "./industries.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const check = process.argv.includes("--check");
-export const VERSION = "20261211a"; // the ?v= on site.css, site.js, and motion.js, the same on every page
+export const VERSION = "20261211b"; // the ?v= on site.css, site.js, and motion.js, the same on every page
 
 const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const tap = (on) => (on ? " f-tap" : "");
@@ -83,7 +83,7 @@ const proof = (p, page) => {
         <div class="h-booking-copy">
           <h2 class="t-h2" id="proof-title">Run the day from your phone.</h2>
           <p class="t-lead">Every booking lands in your client portal, next to your website: today’s dogs, requests to confirm, and each customer’s pets and notes.</p>
-          <p class="t-big-price"><strong>$10</strong><span>a month, on top of your website</span></p>
+          <p class="t-big-price"><strong>$15</strong><span>a month, texts included</span></p>
           <div class="t-actions">
             <a class="tlt-btn tlt-btn-light" href="/booking">How booking works</a>
             <a class="tlt-btn tlt-btn-ghost-light" href="/contact?package=booking">Ask about it</a>
