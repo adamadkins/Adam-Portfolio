@@ -13,7 +13,7 @@ export const PAGES = {
   "index.html": "home", "websites.html": "websites", "process.html": "process", "booking.html": "booking",
   "rewards.html": "rewards", "pricing.html": "pricing", "about.html": "about",
   "contact.html": "", "payments.html": "", "careers.html": "", "hello.html": "", "client-portal.html": "",
-  "privacy.html": "", "terms.html": "",
+  "privacy.html": "", "terms.html": "", "quote.html": "",
 };
 const swap = (html, name, block) => {
   const re = new RegExp(`(<!-- shell:${name} -->)[\\s\\S]*?(<!-- /shell:${name} -->)`);

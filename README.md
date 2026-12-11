@@ -212,3 +212,35 @@ and a done screen. Answers stay on that device until they're sent.
 - Decided for Adam (confirm): the questions, "he reads every one himself" and "he'll email you to set up a short call",
   the four steps of how applying works, the contractor box, and the grand opening pill not showing on this page.
 - Not built yet: a list of applicants in the portal (with "Make them a rep").
+
+## Website quote (/quote, trying it out, 2026-12-11)
+
+Adam: "make it like a custom quote questionnaire type thing where they are asked questions about their needs and it
+collects their contact info and gives them a quote based on their answers. I just want to test this out. Also want to
+give financing options". **Live at tlt-studios.com/quote, linked from nowhere and kept out of search** (a test checks
+both); `/pricing` keeps its prices. Send the link to whoever should try it.
+
+- **The questions** (`estimate.js`, shared by the page and the server): what they need (a business website, a
+  portfolio, or an event), then the business (kind, current website), what it needs (pages, and what it should do), after
+  launch (3 months of help or Lifetime support, a domain, words and photos ready), timing and paying, and their details.
+  An event asks the occasion and how many months it stays up instead. Each step is one screen; answers stay on the device
+  until sent. The price is shown only at the end, after their details; prices of extras show beside them as they pick.
+- **The price** (`estimate()`): Essentials $750 (Lifetime $1,500), with the grand opening's $600 and $1,050 until
+  January 30 (the same end as `site.js`); Portfolio $500; 6 to 10 pages +$200, more than 10 +$400 (and "I'll take a look");
+  selling online +$250; posting their own news and events +$250 and $15 a month; booking $15, rewards $15, or both $25 a
+  month; a domain at cost. Events are $150 plus $15 a month for the months chosen. One price, plus any monthly line.
+- **Paying over time:** all at once, or 2, 3, 4, or 6 monthly payments, no interest and no fees, in whole dollars with
+  any leftover on the first (`split()`, $850 over 6 is $145 then $141). The first payment starts the work. Not for events.
+  It's the studio's own plan, not a lender: Stripe's pay-later options (Affirm, Klarna) are for shoppers, not
+  businesses, and don't work with invoices. The portal's payment plans send each payment as an invoice (Client-Portal,
+  Billing → Payment plans).
+- **Sending** (`functions/api/quote.js`, `/api/quote`): every answer is checked against the questions and the price is
+  worked out again on the server (anything the page sends as a price is ignored). It emails hello@ from forms@ ("Quote
+  request: Jamie Cole (Ash & Ivy), $850", Reply-To them, with the estimate and every answer), pushes "New quote request
+  from …" to Adam's phone, emails them their estimate from hello@, and shows it: the price, the payments, what's in it,
+  and "This is an estimate. I'll look it over and confirm the price in writing before anything starts. Nothing is
+  charged now." The same spam checks and limit as the other forms. The grand opening pill stays off this page.
+- Decided for Adam (confirm): the questions and their wording; +$200 for 6 to 10 pages and +$400 for more than 10;
+  +$250 to sell online; the unconfirmed editable-website price (+$250 and $15 a month) for posting news and events;
+  Lifetime support offered on business sites only; up to 6 payments with the leftover dollars on the first; no payment
+  plan for events; the price shown only after their details; the estimate kept on their device for 30 days.

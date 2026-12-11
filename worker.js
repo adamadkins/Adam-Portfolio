@@ -1,6 +1,7 @@
 import { onRequestPost as invoice } from "./functions/api/payments/invoice.js";
 import { onRequestPost as contact } from "./functions/api/contact.js";
 import { onRequestPost as apply } from "./functions/api/apply.js";
+import { onRequestPost as quote } from "./functions/api/quote.js";
 import { fail } from "./functions/api/payments/_shared.js";
 
 export default {
@@ -10,8 +11,8 @@ export default {
     const routes = {
       "/api/payments/invoice": { POST: invoice },
       "/api/contact": { POST: contact },
-      "/api/apply": { POST: apply }
-
+      "/api/apply": { POST: apply },
+      "/api/quote": { POST: quote }
     };
     const route = routes[url.pathname];
     if (!route) return fail("Not found.", 404);
