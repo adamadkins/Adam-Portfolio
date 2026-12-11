@@ -232,8 +232,8 @@ both); `/pricing` keeps its prices. Send the link to whoever should try it.
 - **Paying over time:** all at once, or 2, 3, 4, or 6 monthly payments, no interest and no fees, in whole dollars with
   any leftover on the first (`split()`, $850 over 6 is $145 then $141). The first payment starts the work. Not for events.
   It's the studio's own plan, not a lender: Stripe's pay-later options (Affirm, Klarna) are for shoppers, not
-  businesses, and don't work with invoices. The portal's payment plans send each payment as an invoice (Client-Portal,
-  Billing → Payment plans).
+  businesses, and don't work with invoices. The portal's payment plans send each payment as an invoice (Client-Portal: a
+  new invoice's **Payments** choice; its CLAUDE.md, Payment plans).
 - **Sending** (`functions/api/quote.js`, `/api/quote`): every answer is checked against the questions and the price is
   worked out again on the server (anything the page sends as a price is ignored). It emails hello@ from forms@ ("Quote
   request: Jamie Cole (Ash & Ivy), $850", Reply-To them, with the estimate and every answer), pushes "New quote request
