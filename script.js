@@ -23,7 +23,7 @@
       title: "Chasing606",
       summary: "An outdoor-inspired brand brought together through a modern storefront experience.",
       mobileDescription: "A custom storefront with brand storytelling, responsive product galleries, intuitive filters, and integrated shopping.",
-      description: "A brand-focused web experience designed to connect storytelling, product discovery, and shopping. The work includes responsive product galleries, intuitive filtering, custom interactions, and e-commerce integration. The goal: make exploring the catalog feel as considered as the brand itself.",
+      description: "A brand-focused web experience designed to connect storytelling, product discovery, and shopping. The work includes responsive product galleries, intuitive filtering, custom interactions, and e-commerce integration. It makes the catalog easy to browse.",
       tags: ["Web design", "Front-end development", "E-commerce", "Responsive UI"],
       repo: "https://chasing606.adkins-adam04.workers.dev/"
     },

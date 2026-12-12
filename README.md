@@ -2,6 +2,23 @@
 
 Static HTML/CSS/JS portfolio deployed as a **Cloudflare Worker with static assets** from branch `main`. `wrangler.jsonc` defines the Worker entry point (`worker.js`) and asset binding (`ASSETS`). The Worker routes `/api/contact` to Cloudflare Email Sending and `/api/payments/*` to the existing Stripe handlers under `functions/`; all other requests are served as static assets. `.assetsignore` excludes backend/configuration files from public assets. **Deploy using Wrangler configuration from this repository**, not a static-assets-only upload. If Cloudflare's Git deployment ignores Wrangler configuration, set the Worker build/deploy command to `npx wrangler deploy` with repository root as working directory, or recreate the deployment as a Git-connected Worker with this configuration. Confirm that the deployment logs show a Worker script, not only static assets.
 
+## Writing and design rules (2026-12-12)
+
+Adam: "We need to identify what ai language is. Because this is obviously AI ... always apply those rules", with the
+"is made up, drawn here to show how a café website should flow" note and an "Open now" pill with a green dot as examples.
+The rules, with an example of each tell and what to write instead, are in Client-Portal's `docs/WRITING.md`; they apply
+to every word and every drawn screen on this site. `test/plain-writing.test.mjs` fails on the tells it can catch:
+brochure words, "drawn here" notes, "X, not Y" lines, em dashes and arrows, headings that end in punctuation, start with
+"Let's", go "From X to Y", or read as a two-part slogan, "New" badges, status pills, fake phone status bars, and headings
+that move a word at a time. When a new tell turns up, add it to the test and to `docs/WRITING.md`.
+
+What changed that day: every heading became a plain label ("Prices", "How booking works", "Start a project"); the
+leads say what the thing is and what it costs; the turning word on the homepage and the word-by-word heading rise went
+(headings now ease in whole); the "New" badges, the drawn phones' 9:41 bars, the green-dot pill, and the trades page's
+lock-screen notification went; the drawn phones are captioned "Example café" and the like. Decided for Adam (confirm):
+the new headings and leads, "Who I build for" in place of the turning word, and "What style do you like" with plain
+"and" choices on the contact form.
+
 ## How the site is laid out (redesigned 2026-12-10)
 
 Adam asked for a site that feels like a solid, real business rather than something "AI-ey" (squareup.com was his example of
@@ -37,12 +54,11 @@ solid; it's inspiration only, nothing of Square's is copied). The layout and fee
   12px in from the window's edge (8px on phones) with 28px corners. Buttons are pills. The footer is navy, the width of
   the window, on every page.
 - **Motion (2026-12-10, third pass; Adam: "I need animations, transitions, etc, just like square up"):** `motion.js`, on
-  the homepage, booking, rewards, pricing, websites, how it works, about, and the Who it's for pages. Headings rise into place a word at a time from under the line; text, cards, and
+  the homepage, booking, rewards, pricing, websites, how it works, about, and the Who it's for pages. Headings, text, cards, and
   plans ease up as they arrive (whatever arrives together goes in order); photos open out from a smaller frame; the
   client sites slide in from the right; panels grow from slightly smaller to full size as they come up the screen; the
   top photo card eases back and its photo drifts slower than the page; the collage photos each drift at their own pace;
-  the booking page's schedule tips up from lying back. "For the places your town runs on" turns over its word (places,
-  cafés, barbers, florists, groomers, garages) and lights the photo it names. How it works plays its four steps by
+  the booking page's schedule tips up from lying back. Hovering a collage photo lights it. How it works plays its four steps by
   itself while it's on screen (a line fills under the open step, twice round), and stops for good once someone touches
   it. The work row drags with a mouse. On every page, going from page to page cross-fades while the header stays put
   (browsers that support it), the Services menu and phone menu slide in, and buttons give a little when pressed.
@@ -71,7 +87,8 @@ solid; it's inspiration only, nothing of Square's is copied). The layout and fee
   - **Who it's for** (`/for/cafes`, `/for/salons`, `/for/pet-care`, `/for/shops`, `/for/trades`; written by
     `scripts/build-industries.mjs` from `scripts/industries.mjs`): a page per kind of business. Each plays the few taps a
     customer makes on that kind of website on a phone drawn in HTML (the `f-*` styles; the tap that comes next has a
-    ring), with a made-up business that the page says is made up (the pet care page uses real screenshots of online
+    ring), with an example business captioned "Example café" and so on, and no status bar, status pill, or pop-up
+    notification drawn in the phone (the pet care page uses real screenshots of online
     booking instead), then what every such website has, the tools they keep, real client work, questions, and the
     other kinds of business. Change the words in `industries.mjs` and run the builder (a test fails if a page is stale).
   - **About** is on the new look: the gallery story, Adam, the saying behind the name on navy, and four ways he works.

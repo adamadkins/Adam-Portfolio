@@ -6,8 +6,8 @@
 // What the studio offers. The menu, the phone menu, and the footer all list these.
 export const SERVICES = [
   { name: "Websites", href: "/websites", line: "Designed and built for your business, and made to work on every phone.", price: "From $500", page: "websites" },
-  { name: "Online booking", href: "/booking", line: "Customers book appointments on your website, any time of day.", price: "$15 a month", isNew: true, page: "booking" },
-  { name: "Rewards", href: "/rewards", line: "A stamp card your regulars keep on their phone.", price: "$15 a month", isNew: true, page: "rewards" },
+  { name: "Online booking", href: "/booking", line: "Customers book appointments on your website, any time of day.", price: "$15 a month", page: "booking" },
+  { name: "Rewards", href: "/rewards", line: "A stamp card your regulars keep on their phone.", price: "$15 a month", page: "rewards" },
   { name: "Event websites", href: "/pricing#events", line: "The date, the schedule, and the RSVPs, together in one place.", price: "$150, then $15 a month" },
   { name: "Website care", href: "/pricing#care", line: "Fixes and small changes after launch, or support for good.", price: "Changes from $50" },
 ];
@@ -29,7 +29,6 @@ const LINKS = [
 ];
 
 const here = (page, key) => (key && key === page ? ' aria-current="page"' : "");
-const tag = (s) => (s.isNew ? ' <b class="tlt-new">New</b>' : "");
 const chevron = '<svg class="tlt-chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const next = '<svg class="tlt-sheet-next" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const back = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -50,7 +49,7 @@ export const header = (page = "") => `<a class="skip-link tlt-skip" href="#main"
               <div class="tlt-services-make">
                 <p class="tlt-services-head" id="tlt-make">What I make</p>
                 <div class="tlt-services-grid" role="group" aria-labelledby="tlt-make">
-${SERVICES.map((s) => `                  <a class="tlt-service" href="${s.href}"${here(page, s.page)}><strong>${s.name}${tag(s)}</strong><span>${s.line}</span><em>${s.price}</em></a>`).join("\n")}
+${SERVICES.map((s) => `                  <a class="tlt-service" href="${s.href}"${here(page, s.page)}><strong>${s.name}</strong><span>${s.line}</span><em>${s.price}</em></a>`).join("\n")}
                 </div>
               </div>
               <div class="tlt-services-for">
@@ -87,7 +86,7 @@ ${LINKS.map((l) => `          <li><a href="${l.href}"${here(page, l.page)}>${l.n
         <button class="tlt-sheet-back" type="button" data-back>${back}Back</button>
         <p class="tlt-sheet-head" id="tlt-sheet-services-head">Services</p>
         <ul class="tlt-sheet-links" aria-labelledby="tlt-sheet-services-head">
-${SERVICES.map((s) => `          <li><a href="${s.href}"${here(page, s.page)}>${s.name}${tag(s)}</a></li>`).join("\n")}
+${SERVICES.map((s) => `          <li><a href="${s.href}"${here(page, s.page)}>${s.name}</a></li>`).join("\n")}
         </ul>
       </div>
       <div class="tlt-sheet-panel" id="tlt-sheet-for" data-panel="sub" hidden>

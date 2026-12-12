@@ -264,9 +264,6 @@ main>.t-panel:last-child{margin-bottom:var(--inset)}
 .h-who-head{pointer-events:none}
 .h-who-head>*{pointer-events:auto}
 /* the word that turns over: all the words share one spot, and only the one showing sets the width */
-.h-rotor{display:inline-grid;justify-items:start;vertical-align:top;overflow:hidden;padding-bottom:.16em;margin-bottom:-.16em;white-space:nowrap}
-.h-rotor>span{grid-area:1/1;width:max-content}
-.h-rotor:not(.is-live)>span:not(:first-child){display:none}
 @media(max-width:900px){
   .h-who-stage{aspect-ratio:auto;min-height:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:10px;align-items:start}
   .h-who-head{position:static;grid-column:1/-1;grid-row:2;padding:44px 0 52px}
@@ -599,9 +596,7 @@ main>.t-panel:last-child{margin-bottom:var(--inset)}
 .f-screen.is-on{opacity:1}
 .f-screen.is-shot img{width:100%;height:100%;object-fit:cover;object-position:top}
 .f-screen p,.f-screen ul{margin:0}
-.f-status{display:flex;justify-content:space-between;align-items:center;flex-shrink:0;height:11cqw;padding:3cqw 8cqw 0;font-size:3.7cqw;font-weight:650}
-.f-status i{width:6.6cqw;height:3.2cqw;border-radius:1cqw;box-shadow:inset 0 0 0 .5cqw currentColor;opacity:.75}
-.f-bar{display:flex;justify-content:space-between;align-items:center;flex-shrink:0;padding:2.6cqw 6cqw 3.4cqw;border-bottom:1px solid var(--s-line)}
+.f-bar{display:flex;justify-content:space-between;align-items:center;flex-shrink:0;padding:7cqw 6cqw 3.4cqw;border-bottom:1px solid var(--s-line)}
 .f-bar b{font-family:var(--s-head);font-size:5.4cqw;font-weight:600;letter-spacing:-.015em}
 .f-bar i{width:5.6cqw;height:2.4cqw;border-top:.6cqw solid currentColor;border-bottom:.6cqw solid currentColor}
 .f-body{flex:1;display:flex;flex-direction:column;gap:4.4cqw;padding:5cqw 6cqw;overflow:hidden}
@@ -614,8 +609,6 @@ main>.t-panel:last-child{margin-bottom:var(--inset)}
 .f-h{font-family:var(--s-head);font-size:7.8cqw;line-height:1.06;font-weight:500;letter-spacing:-.02em}
 .f-sans .f-h{font-weight:700;letter-spacing:-.03em}
 .f-line{font-size:3.8cqw;color:var(--s-muted)}
-.f-pill{display:inline-flex;align-self:flex-start;align-items:center;gap:2cqw;padding:1.6cqw 3.4cqw;border-radius:99px;background:var(--s-soft);font-size:3.7cqw;font-weight:600}
-.f-pill i{width:2cqw;height:2cqw;border-radius:50%;background:#2f9e5b}
 .f-label{margin-bottom:1.8cqw!important;font-size:3.4cqw;font-weight:600;color:var(--s-muted)}
 .f-chips{display:flex;flex-wrap:wrap;gap:2cqw}
 .f-chips span{padding:1.8cqw 3.6cqw;border-radius:99px;box-shadow:inset 0 0 0 1px var(--s-line);font-size:3.8cqw;font-weight:550}
@@ -641,13 +634,6 @@ main>.t-panel:last-child{margin-bottom:var(--inset)}
 @media(prefers-reduced-motion:no-preference){.f-screen.is-on :is(.f-btn.f-tap,.f-grid .f-tap .f-tile)::after{animation:f-tap 2.8s 1.1s cubic-bezier(.3,.7,.3,1) infinite}}
 @keyframes f-tap{0%{opacity:0;transform:scale(.5)}14%{opacity:1;transform:scale(1)}26%{transform:scale(.82)}54%{opacity:0;transform:scale(1.5)}100%{opacity:0;transform:scale(1.5)}}
 /* the owner's side: a lock screen with the request on it */
-.f-screen.is-owner{background:linear-gradient(165deg,#3b5671,#14202e 70%);color:#fff}
-.f-lock{text-align:center;padding:20cqw 0 10cqw}
-.f-lock-time{font-size:18cqw;font-weight:500;letter-spacing:-.04em;line-height:1}
-.f-lock-date{margin-top:2cqw!important;font-size:4cqw;opacity:.8}
-.f-notice{display:grid;gap:1cqw;padding:3.6cqw 4.4cqw;border-radius:5cqw;background:rgba(255,255,255,.9);color:var(--ink);font-size:3.7cqw;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.f-notice-top{display:flex;justify-content:space-between;font-size:3.2cqw;font-weight:600;color:var(--muted)}
-.f-notice-title{font-weight:700;font-size:4cqw}
 @media(max-width:900px){.h-how-art.f-art>.f-phone{width:min(280px,66vw)}}
 
 /* real work, or a photo, beside a few words */
@@ -1018,12 +1004,8 @@ main.payments-page,main.legal-main{padding-top:clamp(48px,7vw,88px)}
   /* (the repeated class outweighs any selector in the lists above) */
   html.motion body.t .is-in.is-in.is-in{opacity:1;transform:none;clip-path:inset(0 0 0 0 round var(--wr,var(--r-media)))}
   html.motion body.t .is-in.is-in.is-in.is-done{clip-path:none}
-  /* words: a heading's words rise from under the line, one after another */
-  html.motion body.t :is(.t-display, .t-h1, .t-h2, .h-about-copy blockquote, .a-quote):not(.is-split){opacity:0}
-  html.motion-on .m-words .w{display:inline-block;vertical-align:top;overflow:hidden;padding:0 .05em .16em;margin:0 -.05em -.16em}
-  html.motion-on .m-words .w>span{display:inline-block;transform:translateY(135%);transition:transform 1.1s cubic-bezier(.16,1,.3,1) calc(var(--d,0ms) + var(--wi,0) * 38ms)}
-  html.motion-on .is-in .m-words .w>span{transform:none}
-  html.motion-on .is-done .m-words .w{overflow:visible}
+  /* headings ease in whole, like the text under them (never a word at a time: docs/WRITING.md in Client-Portal) */
+  html.motion body.t :is(.t-display, .t-h1, .t-h2, .h-about-copy blockquote, .a-quote){opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.16,1,.3,1) var(--d,0ms),transform 1s cubic-bezier(.16,1,.3,1) var(--d,0ms)}
 
   /* the photo at the top: the card eases back and the photo drifts slower than the page; the words lift away */
   html.motion-on .h-hero-card{transform-origin:50% 0;scale:calc(1 - var(--out,0) * .07)}
@@ -1044,12 +1026,7 @@ main.payments-page,main.legal-main{padding-top:clamp(48px,7vw,88px)}
   html.motion-on .b-owner-shot{transform-origin:50% 100%;transform:perspective(1600px) rotateX(calc((1 - var(--enter,1)) * 22deg)) scale(calc(.9 + var(--enter,1) * .1))}
 
   /* the word that turns over, and the width easing to fit each one */
-  html.motion-on .h-rotor.is-live{transition:width .8s cubic-bezier(.65,0,.35,1)}
-  html.motion-on .h-rotor.is-live>span{transform:translateY(140%)}
-  html.motion-on .h-rotor.is-live>:is(.is-on,.is-off){transition:transform .8s cubic-bezier(.65,0,.35,1)}
-  html.motion-on .h-rotor.is-live>.is-on{transform:none}
-  html.motion-on .h-rotor.is-live>.is-off{transform:translateY(-140%)}
-
+  html.motion-on   html.motion-on   html.motion-on   html.motion-on   html.motion-on 
   /* how it works: a line fills under the open step while they play by themselves; the picture eases in */
   html.motion-on .h-how-steps details{position:relative}
   html.motion-on .h-how-bar{position:absolute;left:0;right:0;bottom:-1px;height:2px;overflow:hidden;pointer-events:none}

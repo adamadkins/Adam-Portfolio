@@ -8,7 +8,7 @@ import { INDUSTRY_PAGES } from "./industries.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const check = process.argv.includes("--check");
-export const VERSION = "20261212a"; // the ?v= on site.css, site.js, and motion.js, the same on every page
+export const VERSION = "20261212b"; // the ?v= on site.css, site.js, and motion.js, the same on every page
 
 const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const tap = (on) => (on ? " f-tap" : "");
@@ -18,24 +18,20 @@ const block = (b) => {
   if (b.photo !== undefined) return `<div class="f-photo${b.short ? " is-short" : ""}"><img src="${b.photo}" alt="" loading="lazy" style="object-position:${b.pos || "50% 50%"}">${b.title ? `<b>${esc(b.title)}</b>` : ""}</div>`;
   if (b.h) return `<p class="f-h">${esc(b.h)}</p>`;
   if (b.line) return `<p class="f-line">${esc(b.line)}</p>`;
-  if (b.pill) return `<p class="f-pill"><i></i>${esc(b.pill)}</p>`;
   if (b.chips) return `<div class="f-group">${b.label ? `<p class="f-label">${esc(b.label)}</p>` : ""}<p class="f-chips">${b.chips.map((c, i) => `<span${i === b.pick ? ' class="is-picked"' : ""}>${esc(c)}</span>`).join("")}</p></div>`;
   if (b.rows) return `<ul class="f-rows">${b.rows.map(([a, c], i) => `<li${i === b.pick ? ' class="is-picked"' : ""}><span>${esc(a)}</span><b>${esc(c)}</b></li>`).join("")}</ul>`;
   if (b.grid) return `<ul class="f-grid">${b.grid.map((g, i) => `<li${i === b.tap ? ' class="f-tap"' : ""}><span class="f-tile" style="${g.tone ? `background:${g.tone}` : ""}">${g.img ? `<img src="${g.img}" alt="" loading="lazy" style="object-position:${g.pos || "50% 50%"}">` : ""}</span>${g.name ? `<span class="f-tile-name">${esc(g.name)}</span><b>${esc(g.price)}</b>` : ""}</li>`).join("")}</ul>`;
   if (b.field) return `<div class="f-field"><p class="f-label">${esc(b.field)}</p><p class="f-input">${esc(b.value)}</p></div>`;
   if (b.btns) return `<p class="f-btns">${b.btns.map((x) => `<span class="f-btn${x.alt ? " is-alt" : ""}${tap(x.tap)}">${esc(x.btn)}</span>`).join("")}</p>`;
   if (b.btn) return `<p class="f-btns"><span class="f-btn${b.alt ? " is-alt" : ""}${tap(b.tap)}">${esc(b.btn)}</span></p>`;
-  if (b.notice) return `<div class="f-notice"><p class="f-notice-top"><span>${esc(b.notice.app)}</span><span>${esc(b.notice.time)}</span></p><p class="f-notice-title">${esc(b.notice.title)}</p><p>${esc(b.notice.body)}</p></div>`;
   throw new Error("Unknown block: " + JSON.stringify(b));
 };
 
-const status = `<div class="f-status"><span>9:41</span><i></i></div>`;
 const screen = (flow, step, i) => {
   if (step.img) return `<div class="f-screen is-shot${i === 0 ? " is-on" : ""}"><img src="${step.img}" srcset="${step.img} 390w, ${step.img.replace("-390.webp", ".webp")} 780w" sizes="260px" width="390" height="844" alt="" loading="lazy"></div>`;
-  if (step.owner) return `<div class="f-screen is-owner${i === 0 ? " is-on" : ""}"><div class="f-lock"><p class="f-lock-time">10:42</p><p class="f-lock-date">Tuesday, June 9</p></div><div class="f-body">${step.screen.map(block).join("")}</div></div>`;
   const foot = step.screen.filter((b) => b.foot);
   const body = step.screen.filter((b) => !b.foot);
-  return `<div class="f-screen${i === 0 ? " is-on" : ""}">${status}<div class="f-bar"><b>${esc(flow.brand)}</b><i></i></div><div class="f-body">${body.map(block).join("")}</div>${foot.length ? `<div class="f-foot">${foot.map(block).join("")}</div>` : ""}</div>`;
+  return `<div class="f-screen${i === 0 ? " is-on" : ""}"><div class="f-bar"><b>${esc(step.bar || flow.brand)}</b>${step.bar ? "" : "<i></i>"}</div><div class="f-body">${body.map(block).join("")}</div>${foot.length ? `<div class="f-foot">${foot.map(block).join("")}</div>` : ""}</div>`;
 };
 const phone = (flow) => {
   const steps = flow.shots || flow.steps;
@@ -81,7 +77,7 @@ const proof = (p, page) => {
     <section class="t-panel t-dark h-booking i-booking" aria-labelledby="proof-title">
       <div class="t-wrap h-booking-grid">
         <div class="h-booking-copy">
-          <h2 class="t-h2" id="proof-title">Run the day from your phone.</h2>
+          <h2 class="t-h2" id="proof-title">Your bookings page</h2>
           <p class="t-lead">Every booking lands in your client portal, next to your website: today’s dogs, requests to confirm, and each customer’s pets and notes.</p>
           <p class="t-big-price"><strong>$15</strong><span>a month, texts included</span></p>
           <div class="t-actions">
@@ -178,7 +174,7 @@ ${proof(p.proof, p)}
 
     <section class="t-section i-faq" aria-labelledby="faq-title">
       <div class="t-wrap i-faq-grid">
-        <h2 class="t-h2" id="faq-title">Questions owners ask.</h2>
+        <h2 class="t-h2" id="faq-title">Questions</h2>
         <div class="i-faq-list">
           ${p.faq.map((f) => `<details class="pr-fine"><summary>${f.q}</summary><div class="pr-fine-body"><p>${f.a}</p></div></details>`).join("\n          ")}
         </div>
@@ -187,7 +183,7 @@ ${proof(p.proof, p)}
 
     <section class="t-panel t-mist i-others" aria-labelledby="others-title">
       <div class="t-wrap i-others-grid">
-        <h2 class="t-h3" id="others-title">Not quite your kind of business?</h2>
+        <h2 class="t-h3" id="others-title">Other kinds of business</h2>
         <ul role="list">
           ${others.map((o) => `<li><a href="/for/${o.slug}">${o.name}</a></li>`).join("\n          ")}
           <li><a href="/websites">Something else</a></li>

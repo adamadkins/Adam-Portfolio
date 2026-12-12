@@ -208,7 +208,7 @@ export async function onRequestPost({request, env}) {
       if (site) details.push("Current website: " + site);
       if (lists.changes.length) details.push("Wants to change: " + lists.changes.join(", "));
       if (lists.tools.length) details.push("Currently uses: " + lists.tools.join(", "));
-      if (lists.vibe.length) details.push("Vibe: " + lists.vibe.join(", "));
+      if (lists.vibe.length) details.push("Style: " + lists.vibe.join(", "));
       if (colors) details.push("Colors: " + colors);
     }
     if (!fields.name || fields.name.length>120 || /[\r\n\x00-\x1f]/.test(fields.name)

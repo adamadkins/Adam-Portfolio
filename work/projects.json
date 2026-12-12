@@ -14,14 +14,14 @@
       "panel": "#b7bd9a",
       "featured": true,
       "url": "https://chasing606.adkins-adam04.workers.dev/",
-      "summary": "An outdoor-inspired brand and its storefront, built so exploring the catalog feels as considered as the brand itself.",
-      "lead": "An outdoor-inspired brand from eastern Kentucky, and a storefront built so that exploring the catalog feels as considered as the brand itself.",
+      "summary": "An outdoor-inspired brand and its storefront, with a shop that looks like the brand and is easy to browse.",
+      "lead": "An outdoor-inspired brand from eastern Kentucky, and a shop that looks like the brand and is easy to browse.",
       "facts": [["What", "Brand site and online store"], ["Role", "Design and development"], ["Built for", "Mobile first, then desktop"]],
       "tags": ["Web design", "Front-end development", "E-commerce", "Responsive UI"],
       "notes": [
-        ["Story before store", "The first thing you see is the brand: a full-bleed photograph and one line, “From the heart of 606.” The shop comes second, once you know who you are buying from."],
+        ["The brand comes first", "The first thing you see is the brand: a full-bleed photograph and one line, “From the heart of 606.” The shop comes second, once you know who you are buying from."],
         ["A shop in the brand’s own look", "Product galleries, filtering and a cart sit inside the same design, so buying a shirt does not feel like leaving the site."],
-        ["Their latest hunt, front and center", "A film section puts the newest upload on the page, so the site feels alive and gives people a reason to come back."]
+        ["Their newest film on the page", "A film section puts the newest upload on the page, so the site feels alive and gives people a reason to come back."]
       ],
       "alt": "The Chasing606 website scrolling from the hero, to the latest hunt video, to the footer",
       "phones": [
@@ -83,7 +83,7 @@
       "meta": "Local business, design and development",
       "panel": "#d3c7ac",
       "url": "https://wonderfully-made.adkins-adam04.workers.dev/",
-      "summary": "A faith-centered hair salon in Worthington, Kentucky, with a site that feels as warm as the chair: easy to book, and her real work front and center.",
+      "summary": "A faith-centered hair salon in Worthington, Kentucky, where clients can book online and see photos of her own work.",
       "lead": "A faith-centered, vintage boho hair salon in Worthington, Kentucky, and a website that feels as warm as the chair: her own logo drawing itself on arrival, her real Facebook work on display, and booking as simple as a text.",
       "facts": [["What", "Brand site and booking"], ["Role", "Design and development"], ["Built for", "Phones first, older browsers too"]],
       "tags": ["Web design", "Front-end development", "Local business", "Booking flow"],

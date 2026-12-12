@@ -49,7 +49,7 @@ const page = ({ title, description, path, body, ogTitle }) => `<!doctype html>
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4" />
   <link rel="stylesheet" href="/styles.css" />
   <link rel="stylesheet" href="/work.css" />
-  <link rel="stylesheet" href="/site.css?v=20261212a" />
+  <link rel="stylesheet" href="/site.css?v=20261212b" />
   <script src="/script.js" defer></script>
   <script src="/work.js" defer></script>
 </head>
@@ -60,7 +60,7 @@ ${body}
 
 ${foot}
 
-<script src="/site.js?v=20261212a" defer></script>
+<script src="/site.js?v=20261212b" defer></script>
 <script src="/season.js" defer></script>
 </body>
 </html>
@@ -106,7 +106,7 @@ const filters = cats.length > 1 ? `
 const sorted = [...projects].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
 const word = projects.length === 1 ? "project" : "projects";
 const indexBody = `    <section class="wk-hero container" aria-labelledby="wk-title">
-      <h1 id="wk-title">Real sites,<br /><span class="text-secondary">for real businesses.</span></h1>
+      <h1 id="wk-title">Our work</h1>
       <p class="wk-intro">Everything here is live and in use. Open any project to scroll through the site, see it on a phone, and read how I approached it.</p>${filters}
     </section>
     <section class="wk-showcase container" aria-label="Projects">
@@ -114,7 +114,7 @@ const indexBody = `    <section class="wk-hero container" aria-labelledby="wk-ti
       </div>
     </section>
     <section class="wk-end container reveal" aria-labelledby="wk-end-title">
-      <h2 id="wk-end-title">Want one of these<br /><span class="text-secondary">for your business?</span></h2>
+      <h2 id="wk-end-title">Start a project</h2>
       <p>Tell me a little about what you do and I will tell you what I would build.</p>
       <a class="wk-visit" href="/contact">Tell me about it</a>
     </section>`;
@@ -130,7 +130,7 @@ const detail = (p, i) => {
     <nav class="wk-more container" aria-label="More work">
       <a class="wk-more-link wk-more-prev" href="/work/${prev.slug}"><span>← Previous</span><b>${prev.name}</b></a>
       <a class="wk-more-all" href="/work">Full showcase</a>
-      <a class="wk-more-link wk-more-next" href="/work/${next.slug}"><span>Next →</span><b>${next.name}</b></a>
+      <a class="wk-more-link wk-more-next" href="/work/${next.slug}"><span>Next</span><b>${next.name}</b></a>
     </nav>` : "";
   return page({
     title: `${p.name} | Showcase | The Little Things Studios`,

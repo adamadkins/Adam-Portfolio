@@ -43,7 +43,7 @@ export const STEPS = [
     questions: [
       { id: "need", label: "What can I make for you?", type: "cards", required: true, options: [
         { value: "business", label: "A website for my business", line: "What you do, your hours, and how to reach you, made to work on every phone." },
-        { value: "portfolio", label: "A portfolio", line: "A polished home for your work and your story." },
+        { value: "portfolio", label: "A portfolio", line: "A website that shows your work." },
         { value: "event", label: "A website for an event", line: "A wedding, a reunion, or a fundraiser: the date, the schedule, and the RSVPs." },
       ] },
     ],
