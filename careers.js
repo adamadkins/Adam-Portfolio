@@ -2,7 +2,7 @@
 // right (on a phone it takes the screen, with All jobs to go back), and Apply opens the application, one step at a
 // time, built from the job's questions in jobs.js. Answers are kept on this device until sent (a closed tab or a
 // dropped connection doesn't lose them), then sent to /api/apply with the resume, if there is one.
-import { JOBS, jobById } from "/jobs.js?v=20261212c";
+import { JOBS, jobById } from "/jobs.js?v=20261212d";
 
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];

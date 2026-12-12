@@ -84,7 +84,7 @@
   measure();
 
   // How your website comes together: the steps play through by themselves while they're in view, a line filling
-  // under the open one, twice round at most. Touching or tabbing into them stops it for good.
+  // under the open one, twice round at most. Tapping a step or tabbing into them stops it for good.
   all(".h-how-grid").forEach((grid) => {
     const steps = all(".h-how-steps details", grid);
     const box = grid.querySelector(".h-how-steps");
@@ -107,7 +107,11 @@
       if (next === 0 && ++rounds >= 2) stop();
       steps[next].open = true;
     });
-    ["pointerdown", "keydown", "focusin"].forEach((type) => box.addEventListener(type, stop));
+    // A tap or the keyboard stops it. A finger that only scrolls the page past the steps doesn't: on a phone that
+    // fires pointerdown too, and the line used to vanish the moment someone started scrolling.
+    box.addEventListener("click", stop);
+    box.addEventListener("keydown", stop);
+    box.addEventListener("focusin", (e) => { if (e.target.matches(":focus-visible")) stop(); });
     new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }, { threshold: 0.4 }).observe(grid);
     document.addEventListener("visibilitychange", sync);
   });
