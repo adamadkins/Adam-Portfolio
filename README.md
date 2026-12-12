@@ -59,8 +59,8 @@ solid; it's inspiration only, nothing of Square's is copied). The layout and fee
   client sites slide in from the right; panels grow from slightly smaller to full size as they come up the screen; the
   top photo card eases back and its photo drifts slower than the page; the collage photos each drift at their own pace;
   the booking page's schedule tips up from lying back. Hovering a collage photo lights it. How it works plays its four steps by
-  itself while it's on screen (a line fills under the open step, twice round), and stops for good once someone taps a step (scrolling past it with a finger doesn't stop it)
-  it. The work row drags with a mouse. On every page, going from page to page cross-fades while the header stays put
+  itself while it's on screen (a line fills under the open step, twice round), and stops for good once someone taps a step (scrolling past it with a finger doesn't stop it).
+  The work row drags with a mouse. On every page, going from page to page cross-fades while the header stays put
   (browsers that support it), the Services menu and phone menu slide in, and buttons give a little when pressed.
   - **How it stays safe:** an inline script in each of those pages' heads adds `html.motion` before anything shows,
     so what's about to arrive starts hidden (styles at the end of `site.css`), and removes it after 3 seconds if
