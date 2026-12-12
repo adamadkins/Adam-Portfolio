@@ -112,7 +112,13 @@
     box.addEventListener("click", stop);
     box.addEventListener("keydown", stop);
     box.addEventListener("focusin", (e) => { if (e.target.matches(":focus-visible")) stop(); });
-    new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }, { threshold: 0.4 }).observe(grid);
+    // Plays once half the steps are on screen and pauses only once they've left it, so scrolling around them doesn't
+    // flick it between paused and playing (the section is taller than a phone's screen).
+    new IntersectionObserver(([e]) => {
+      if (e.intersectionRatio >= 0.5) inView = true;
+      else if (!e.isIntersecting) inView = false;
+      sync();
+    }, { threshold: [0, 0.5] }).observe(box);
     document.addEventListener("visibilitychange", sync);
   });
 

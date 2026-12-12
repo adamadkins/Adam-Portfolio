@@ -2,7 +2,7 @@
 // person's details, then their estimate. Answers are kept on this device until sent (a closed tab or a dropped
 // connection doesn't lose them), checked with the same rules the server uses, and sent to /api/quote, which works the
 // price out again and sends it back to show here.
-import { stepsFor, questionsOf, optionsFor, hintOf, tagOf, checkAnswers, money, monthlyLine, FINE_PRINT } from "/estimate.js?v=20261212d";
+import { stepsFor, questionsOf, optionsFor, hintOf, tagOf, checkAnswers, money, monthlyLine, FINE_PRINT } from "/estimate.js?v=20261212e";
 
 const $ = (sel, el = document) => el.querySelector(sel);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

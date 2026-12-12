@@ -1027,8 +1027,9 @@ main.payments-page,main.legal-main{padding-top:clamp(48px,7vw,88px)}
 
   /* how it works: a line fills under the open step while they play by themselves; the picture eases in */
   html.motion-on .h-how-steps details{position:relative}
-  html.motion-on .h-how-bar{position:absolute;left:0;right:0;bottom:-1px;height:2px;overflow:hidden;pointer-events:none}
-  html.motion-on .h-how-bar i{position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:0 50%}
+  /* painted, not its own layer: a moving layer here flashed on iPhones as the page scrolled */
+  html.motion-on .h-how-bar{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none}
+  html.motion-on .h-how-bar i{position:absolute;inset:0;background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 0/0% 100%}
   html.motion-on .h-how-grid.is-auto details[open] .h-how-bar i{animation:how-fill 5.5s linear forwards}
   html.motion-on .h-how-grid.is-auto.is-paused details[open] .h-how-bar i{animation-play-state:paused}
   html.motion-on .h-how-art>*{transform:scale(1.07);transition:opacity .7s ease,transform 1.4s cubic-bezier(.16,1,.3,1)}
@@ -1054,7 +1055,7 @@ main.payments-page,main.legal-main{padding-top:clamp(48px,7vw,88px)}
   html.motion-on .h-work-row.is-dragging{scroll-snap-type:none;cursor:grabbing;user-select:none}
   html.motion-on .h-work-row img{-webkit-user-drag:none}
 }
-@keyframes how-fill{to{transform:scaleX(1)}}
+@keyframes how-fill{to{background-size:100% 100%}}
 @media(max-width:900px){html.motion-on .h-who-tiles li{--drift-scale:.5}}
 
 /* The grand opening offer (site.js): sale prices on the plan cards, and a small pill near the bottom of the window. */
