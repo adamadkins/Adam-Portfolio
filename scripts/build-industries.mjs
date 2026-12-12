@@ -8,7 +8,7 @@ import { INDUSTRY_PAGES } from "./industries.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const check = process.argv.includes("--check");
-export const VERSION = "20261212b"; // the ?v= on site.css, site.js, and motion.js, the same on every page
+export const VERSION = "20261212c"; // the ?v= on site.css, site.js, and motion.js, the same on every page
 
 const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const tap = (on) => (on ? " f-tap" : "");

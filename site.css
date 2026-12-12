@@ -1025,8 +1025,6 @@ main.payments-page,main.legal-main{padding-top:clamp(48px,7vw,88px)}
   /* the booking page's schedule tips up from lying back */
   html.motion-on .b-owner-shot{transform-origin:50% 100%;transform:perspective(1600px) rotateX(calc((1 - var(--enter,1)) * 22deg)) scale(calc(.9 + var(--enter,1) * .1))}
 
-  /* the word that turns over, and the width easing to fit each one */
-  html.motion-on   html.motion-on   html.motion-on   html.motion-on   html.motion-on 
   /* how it works: a line fills under the open step while they play by themselves; the picture eases in */
   html.motion-on .h-how-steps details{position:relative}
   html.motion-on .h-how-bar{position:absolute;left:0;right:0;bottom:-1px;height:2px;overflow:hidden;pointer-events:none}

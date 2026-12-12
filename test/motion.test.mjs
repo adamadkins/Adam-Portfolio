@@ -35,3 +35,12 @@ test("each kind of business has its photo, and the heading stays still", () => {
     assert.match(html, new RegExp(`<li data-word="${word}">`), `no photo for ${word}`);
   }
 });
+
+// A selector left behind with no rule (once, after the turning word was removed) swallows the next rule's selector,
+// and the step line under "How a quote request works" drew under the caption instead of the open step.
+test("site.css has no stray selectors swallowing the next rule", () => {
+  const css = read("site.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  const stray = css.split("\n").map((l) => l.trim()).filter((l) => l && !/[{};]/.test(l) && !l.endsWith(","));
+  assert.deepEqual(stray, []);
+  assert.match(css, /html\.motion-on \.h-how-steps details\{position:relative\}/);
+});

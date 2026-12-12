@@ -49,7 +49,7 @@ const page = ({ title, description, path, body, ogTitle }) => `<!doctype html>
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4" />
   <link rel="stylesheet" href="/styles.css" />
   <link rel="stylesheet" href="/work.css" />
-  <link rel="stylesheet" href="/site.css?v=20261212b" />
+  <link rel="stylesheet" href="/site.css?v=20261212c" />
   <script src="/script.js" defer></script>
   <script src="/work.js" defer></script>
 </head>
@@ -60,7 +60,7 @@ ${body}
 
 ${foot}
 
-<script src="/site.js?v=20261212b" defer></script>
+<script src="/site.js?v=20261212c" defer></script>
 <script src="/season.js" defer></script>
 </body>
 </html>
