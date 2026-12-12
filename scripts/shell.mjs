@@ -31,6 +31,8 @@ const LINKS = [
 const here = (page, key) => (key && key === page ? ' aria-current="page"' : "");
 const tag = (s) => (s.isNew ? ' <b class="tlt-new">New</b>' : "");
 const chevron = '<svg class="tlt-chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const next = '<svg class="tlt-sheet-next" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const back = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const inServices = (page) => SERVICES.some((s) => s.page === page) || INDUSTRIES.some((i) => "for-" + i.slug === page);
 
 export const header = (page = "") => `<a class="skip-link tlt-skip" href="#main">Skip to content</a>
@@ -70,20 +72,30 @@ ${LINKS.map((l) => `        <a class="tlt-nav-link" href="${l.href}"${here(page,
       </div>
     </div>
     <div class="tlt-sheet" id="tlt-sheet" hidden>
-      <p class="tlt-sheet-head">What I make</p>
-      <ul class="tlt-sheet-services">
-${SERVICES.map((s) => `        <li><a href="${s.href}"${here(page, s.page)}><strong>${s.name}${tag(s)}</strong><span>${s.price}</span></a></li>`).join("\n")}
-      </ul>
-      <p class="tlt-sheet-head">Who it’s for</p>
-      <ul class="tlt-sheet-for">
-${INDUSTRIES.map((i) => `        <li><a href="/for/${i.slug}"${here(page, "for-" + i.slug)}>${i.name}</a></li>`).join("\n")}
-      </ul>
-      <ul class="tlt-sheet-links">
-${LINKS.map((l) => `        <li><a href="${l.href}"${here(page, l.page)}>${l.name}</a></li>`).join("\n")}
-      </ul>
-      <div class="tlt-sheet-actions">
-        <a class="tlt-btn tlt-btn-primary" href="/contact">Start a project</a>
-        <a class="tlt-btn tlt-btn-secondary" href="https://portal.tlt-studios.com/">Client login</a>
+      <div class="tlt-sheet-panel" data-panel="main">
+        <ul class="tlt-sheet-links">
+          <li><button type="button" data-open="tlt-sheet-services" aria-expanded="false" aria-controls="tlt-sheet-services"${inServices(page) && !page.startsWith("for-") ? ' data-current="true"' : ""}>Services ${next}</button></li>
+          <li><button type="button" data-open="tlt-sheet-for" aria-expanded="false" aria-controls="tlt-sheet-for"${page.startsWith("for-") ? ' data-current="true"' : ""}>Who it’s for ${next}</button></li>
+${LINKS.map((l) => `          <li><a href="${l.href}"${here(page, l.page)}>${l.name}</a></li>`).join("\n")}
+        </ul>
+        <div class="tlt-sheet-actions">
+          <a class="tlt-btn tlt-btn-primary" href="/contact">Start a project</a>
+          <a class="tlt-btn tlt-btn-secondary" href="https://portal.tlt-studios.com/">Client login</a>
+        </div>
+      </div>
+      <div class="tlt-sheet-panel" id="tlt-sheet-services" data-panel="sub" hidden>
+        <button class="tlt-sheet-back" type="button" data-back>${back}Back</button>
+        <p class="tlt-sheet-head" id="tlt-sheet-services-head">Services</p>
+        <ul class="tlt-sheet-links" aria-labelledby="tlt-sheet-services-head">
+${SERVICES.map((s) => `          <li><a href="${s.href}"${here(page, s.page)}>${s.name}${tag(s)}</a></li>`).join("\n")}
+        </ul>
+      </div>
+      <div class="tlt-sheet-panel" id="tlt-sheet-for" data-panel="sub" hidden>
+        <button class="tlt-sheet-back" type="button" data-back>${back}Back</button>
+        <p class="tlt-sheet-head" id="tlt-sheet-for-head">Who it’s for</p>
+        <ul class="tlt-sheet-links" aria-labelledby="tlt-sheet-for-head">
+${INDUSTRIES.map((i) => `          <li><a href="/for/${i.slug}"${here(page, "for-" + i.slug)}>${i.name}</a></li>`).join("\n")}
+        </ul>
       </div>
     </div>
   </header>`;

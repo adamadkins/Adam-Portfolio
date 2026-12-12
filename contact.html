@@ -25,7 +25,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4" />
 <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site.css?v=20261211j" />
+  <link rel="stylesheet" href="/site.css?v=20261212a" />
 <title>Start a Project | The Little Things Studios</title>
 </head>
 <body class="t">
@@ -78,31 +78,41 @@
       </div>
     </div>
     <div class="tlt-sheet" id="tlt-sheet" hidden>
-      <p class="tlt-sheet-head">What I make</p>
-      <ul class="tlt-sheet-services">
-        <li><a href="/websites"><strong>Websites</strong><span>From $500</span></a></li>
-        <li><a href="/booking"><strong>Online booking <b class="tlt-new">New</b></strong><span>$15 a month</span></a></li>
-        <li><a href="/rewards"><strong>Rewards <b class="tlt-new">New</b></strong><span>$15 a month</span></a></li>
-        <li><a href="/pricing#events"><strong>Event websites</strong><span>$150, then $15 a month</span></a></li>
-        <li><a href="/pricing#care"><strong>Website care</strong><span>Changes from $50</span></a></li>
-      </ul>
-      <p class="tlt-sheet-head">Who it’s for</p>
-      <ul class="tlt-sheet-for">
-        <li><a href="/for/cafes">Cafés and restaurants</a></li>
-        <li><a href="/for/salons">Salons and barbers</a></li>
-        <li><a href="/for/pet-care">Groomers and pet care</a></li>
-        <li><a href="/for/shops">Shops and makers</a></li>
-        <li><a href="/for/trades">Trades and home services</a></li>
-      </ul>
-      <ul class="tlt-sheet-links">
-        <li><a href="/work">Our work</a></li>
-        <li><a href="/process">How it works</a></li>
-        <li><a href="/pricing">Pricing</a></li>
-        <li><a href="/about">About</a></li>
-      </ul>
-      <div class="tlt-sheet-actions">
-        <a class="tlt-btn tlt-btn-primary" href="/contact">Start a project</a>
-        <a class="tlt-btn tlt-btn-secondary" href="https://portal.tlt-studios.com/">Client login</a>
+      <div class="tlt-sheet-panel" data-panel="main">
+        <ul class="tlt-sheet-links">
+          <li><button type="button" data-open="tlt-sheet-services" aria-expanded="false" aria-controls="tlt-sheet-services">Services <svg class="tlt-sheet-next" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
+          <li><button type="button" data-open="tlt-sheet-for" aria-expanded="false" aria-controls="tlt-sheet-for">Who it’s for <svg class="tlt-sheet-next" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
+          <li><a href="/work">Our work</a></li>
+          <li><a href="/process">How it works</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/about">About</a></li>
+        </ul>
+        <div class="tlt-sheet-actions">
+          <a class="tlt-btn tlt-btn-primary" href="/contact">Start a project</a>
+          <a class="tlt-btn tlt-btn-secondary" href="https://portal.tlt-studios.com/">Client login</a>
+        </div>
+      </div>
+      <div class="tlt-sheet-panel" id="tlt-sheet-services" data-panel="sub" hidden>
+        <button class="tlt-sheet-back" type="button" data-back><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>
+        <p class="tlt-sheet-head" id="tlt-sheet-services-head">Services</p>
+        <ul class="tlt-sheet-links" aria-labelledby="tlt-sheet-services-head">
+          <li><a href="/websites">Websites</a></li>
+          <li><a href="/booking">Online booking <b class="tlt-new">New</b></a></li>
+          <li><a href="/rewards">Rewards <b class="tlt-new">New</b></a></li>
+          <li><a href="/pricing#events">Event websites</a></li>
+          <li><a href="/pricing#care">Website care</a></li>
+        </ul>
+      </div>
+      <div class="tlt-sheet-panel" id="tlt-sheet-for" data-panel="sub" hidden>
+        <button class="tlt-sheet-back" type="button" data-back><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>
+        <p class="tlt-sheet-head" id="tlt-sheet-for-head">Who it’s for</p>
+        <ul class="tlt-sheet-links" aria-labelledby="tlt-sheet-for-head">
+          <li><a href="/for/cafes">Cafés and restaurants</a></li>
+          <li><a href="/for/salons">Salons and barbers</a></li>
+          <li><a href="/for/pet-care">Groomers and pet care</a></li>
+          <li><a href="/for/shops">Shops and makers</a></li>
+          <li><a href="/for/trades">Trades and home services</a></li>
+        </ul>
       </div>
     </div>
   </header>
@@ -239,7 +249,7 @@
   <!-- /shell:footer -->
   <script src="/inquiry.js?v=20261211a" defer></script>
   <script src="/contact-flow.js?v=20261211a" defer></script>
-  <script src="/site.js?v=20261211j" defer></script>
+  <script src="/site.js?v=20261212a" defer></script>
   <script src="/season.js" defer></script>
 </body>
 </html>

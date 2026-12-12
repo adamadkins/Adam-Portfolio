@@ -28,21 +28,40 @@
   // Phones: the menu button opens a sheet under the bar.
   const menu = header.querySelector(".tlt-menu-button");
   const sheet = document.getElementById("tlt-sheet");
+  const panels = sheet ? [...sheet.querySelectorAll(".tlt-sheet-panel")] : [];
+  // Show one of the menu's pages: the short main list, or Services or Who it's for (with Back).
+  const show = (target, how) => {
+    panels.forEach((p) => { p.hidden = p !== target; p.classList.remove("is-in", "is-back"); });
+    if (how) { target.classList.add(how); target.addEventListener("animationend", () => target.classList.remove(how), { once: true }); }
+    sheet.querySelectorAll("[data-open]").forEach((b) => b.setAttribute("aria-expanded", String(b.dataset.open === target.id)));
+    sheet.scrollTop = 0;
+  };
   const setSheet = (open) => {
     if (!menu || !sheet) return;
+    if (panels[0]) show(panels[0]);
     menu.setAttribute("aria-expanded", String(open));
     menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     sheet.hidden = !open;
     document.body.classList.toggle("tlt-menu-open", open);
   };
   menu?.addEventListener("click", () => setSheet(sheet.hidden));
-  sheet?.addEventListener("click", (e) => { if (e.target.closest("a")) setSheet(false); });
+  sheet?.addEventListener("click", (e) => {
+    if (e.target.closest("a")) return setSheet(false);
+    const opener = e.target.closest("[data-open]");
+    if (opener) { const sub = document.getElementById(opener.dataset.open); show(sub, "is-in"); sub.querySelector("[data-back]").focus(); return; }
+    const from = e.target.closest("[data-back]") && e.target.closest(".tlt-sheet-panel");
+    if (from) { show(panels[0], "is-back"); sheet.querySelector(`[data-open="${from.id}"]`)?.focus(); }
+  });
   addEventListener("resize", () => { if (sheet && !sheet.hidden && matchMedia("(min-width: 1081px)").matches) setSheet(false); });
 
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     if (panel && !panel.hidden) { setServices(false); button.focus(); }
-    if (sheet && !sheet.hidden) { setSheet(false); menu.focus(); }
+    if (sheet && !sheet.hidden) {
+      const sub = panels.find((p) => p !== panels[0] && !p.hidden);
+      if (sub) { show(panels[0], "is-back"); sheet.querySelector(`[data-open="${sub.id}"]`)?.focus(); }
+      else { setSheet(false); menu.focus(); }
+    }
   });
   document.addEventListener("pointerdown", (e) => {
     if (panel && !panel.hidden && !wrap.contains(e.target)) setServices(false);

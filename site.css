@@ -95,17 +95,17 @@ html{scroll-padding-top:calc(var(--head) + 16px)}
 .tlt-sheet{position:fixed;left:0;right:0;top:var(--head);bottom:0;overflow-y:auto;overscroll-behavior:contain;background:#fff;padding:8px var(--gutter) 32px;border-top:1px solid var(--line)}
 .tlt-sheet[hidden]{display:none}
 .tlt-sheet ul{list-style:none;margin:0;padding:0}
-.tlt-sheet-head{margin:16px 0 4px;font-size:14px;font-weight:600;color:var(--muted)}
-.tlt-sheet-services a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
-.tlt-sheet-services strong{font-size:18px;font-weight:600}
-.tlt-sheet-services span{font-size:14px;color:var(--muted);text-align:right}
-.tlt-sheet-head+.tlt-sheet-services{margin-bottom:12px!important}
-.tlt-sheet-for a{display:block;padding:11px 0;font-size:17px;font-weight:550;border-bottom:1px solid var(--line)}
-.tlt-sheet-for a[aria-current="page"],.tlt-sheet-services a[aria-current="page"] strong{color:var(--slate-deep)}
-.tlt-sheet-links{margin-top:20px!important}
-.tlt-sheet-links a{display:block;padding:12px 0;font-family:var(--serif);font-size:26px;font-weight:420;letter-spacing:-.015em;border-bottom:1px solid var(--line)}
-.tlt-sheet-links a[aria-current="page"]{color:var(--slate-deep)}
-.tlt-sheet-actions{display:grid;gap:10px;margin-top:28px}
+/* Short on purpose: Services and Who it's for each open their own page in the menu, with Back. */
+.tlt-sheet-panel{padding-bottom:8px}
+.tlt-sheet-panel[hidden]{display:none}
+.tlt-sheet-links{margin-top:8px!important}
+.tlt-sheet-links a,.tlt-sheet-links button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;cursor:pointer;font-family:var(--serif);font-size:28px;font-weight:420;letter-spacing:-.015em;line-height:1.15}
+.tlt-sheet-links .tlt-new{font-family:var(--font);letter-spacing:0;margin:0 auto 0 -2px;vertical-align:0}
+.tlt-sheet-next{flex:none;color:var(--muted)}
+.tlt-sheet-links [aria-current="page"],.tlt-sheet-links [data-current]{color:var(--slate-deep)}
+.tlt-sheet-back{display:inline-flex;align-items:center;gap:6px;margin:6px 0 0 -8px;padding:10px 8px;border:0;background:none;color:var(--ink);font:600 16px/1 var(--font);cursor:pointer}
+.tlt-sheet-head{margin:14px 0 0;font-size:14px;font-weight:600;color:var(--muted)}
+.tlt-sheet-actions{display:grid;gap:10px;margin-top:32px}
 body.tlt-menu-open{overflow:hidden}
 
 @media(max-width:1080px){
@@ -980,18 +980,22 @@ main.payments-page,main.legal-main{padding-top:clamp(48px,7vw,88px)}
   .tlt-services:not([hidden]) .tlt-services-for li:nth-child(4){--i:3}
   .tlt-services:not([hidden]) .tlt-services-for li:nth-child(5){--i:4}
   .tlt-sheet:not([hidden]){animation:tlt-fade .25s ease-out}
-  .tlt-sheet:not([hidden]) li,.tlt-sheet:not([hidden]) .tlt-sheet-actions{animation:tlt-rise .55s cubic-bezier(.16,1,.3,1) both}
+  .tlt-sheet:not([hidden]) li,.tlt-sheet:not([hidden]) .tlt-sheet-actions{animation:tlt-rise .5s cubic-bezier(.16,1,.3,1) both}
   .tlt-sheet:not([hidden]) li:nth-child(2){animation-delay:.03s}
   .tlt-sheet:not([hidden]) li:nth-child(3){animation-delay:.06s}
   .tlt-sheet:not([hidden]) li:nth-child(4){animation-delay:.09s}
-  .tlt-sheet:not([hidden]) .tlt-sheet-links li{animation-delay:.1s}
-  .tlt-sheet:not([hidden]) .tlt-sheet-actions{animation-delay:.14s}
+  .tlt-sheet:not([hidden]) li:nth-child(n+5),.tlt-sheet:not([hidden]) .tlt-sheet-actions{animation-delay:.12s}
+  .tlt-sheet-panel.is-in{animation:tlt-slide-in .32s cubic-bezier(.16,1,.3,1)}
+  .tlt-sheet-panel.is-back{animation:tlt-slide-back .32s cubic-bezier(.16,1,.3,1)}
+  .tlt-sheet-panel:is(.is-in,.is-back) li{animation:none}
   .tlt-btn,.tlt-cta,.t-arrow{transition:background-color .15s,border-color .15s,transform .25s cubic-bezier(.2,.8,.2,1)}
   :is(.tlt-btn,.tlt-cta,.t-arrow:not(:disabled)):active{transform:scale(.96)}
   .tlt-service,.tlt-nav-link,.tlt-login{transition:background-color .2s}
 }
 @keyframes tlt-page-out{to{opacity:0}}
 @keyframes tlt-page-in{from{opacity:0;transform:translateY(16px)}}
+@keyframes tlt-slide-in{from{opacity:0;transform:translateX(40px)}}
+@keyframes tlt-slide-back{from{opacity:0;transform:translateX(-40px)}}
 @keyframes tlt-drop{from{opacity:0;transform:translateY(-10px)}}
 @keyframes tlt-rise{from{opacity:0;transform:translateY(14px)}}
 @keyframes tlt-fade{from{opacity:0}}

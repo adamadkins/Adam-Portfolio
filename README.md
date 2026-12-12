@@ -13,6 +13,12 @@ solid; it's inspiration only, nothing of Square's is copied). The layout and fee
   (`for/*.html`). The rest (Payments, Careers, Client portal, Privacy, Terms, Hello, and the work pages) still load
   `styles.css` for their own parts, with `site.css` after it for the shared header, footer, and a small "older pages"
   block at its end.
+- **The phone menu is short on purpose** (Adam, 2026-12-12: the full list of services, prices, and businesses was "SO
+  overwhelming"): Services, Who it's for, Our work, How it works, Pricing, and About, then Start a project and Client
+  login. Services and Who it's for each open their own page inside the menu with a Back button (Escape goes back too),
+  names only, no prices or lines; the menu always opens on the short list. Written in `scripts/shell.mjs`, run by
+  `site.js`. Decided for Adam (confirm): no prices in the phone menu (they're on Pricing and each page), and the computer's
+  Services panel stays as it is.
 - **Clean addresses:** links use `/websites`, `/process`, `/for/cafes`, and so on. The Worker serves `x.html` at `/x`
   and sends `.html` addresses to the clean one (keeping `?package=` and the like), so old links keep working.
 - **Shared header and footer:** written once in `scripts/shell.mjs` (`SERVICES` is the Services menu: name, line, price, link)
