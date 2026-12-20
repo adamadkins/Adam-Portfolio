@@ -3,6 +3,16 @@
   "use strict";
   const header = document.getElementById("tlt-header");
   document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
+  // Someone who came from Little Things Games (its links end in ?from=games): remembered on this device for 30 days, so an
+  // inquiry they send says so (inquiry.js), then taken out of the address so a link they pass on doesn't carry it.
+  try {
+    const url = new URL(location.href);
+    if (url.searchParams.get("from") === "games") {
+      localStorage.setItem("tlt:from", JSON.stringify({ from: "games", at: Date.now() }));
+      url.searchParams.delete("from");
+      history.replaceState(history.state, "", url.pathname + url.search + url.hash);
+    }
+  } catch {}
   if (!header) return;
 
   // Services: opens on click (and on hover with a mouse), closes on Escape, a click elsewhere, or moving away.

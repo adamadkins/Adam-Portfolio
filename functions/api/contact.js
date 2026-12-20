@@ -221,6 +221,8 @@ export async function onRequestPost({request, env}) {
       if (fields.project_type === "Website Essentials ($750)") details.push("Grand opening offer: 20% off, $600");
       if (fields.project_type === "Website + Lifetime Support ($1500)") details.push("Grand opening offer: 30% off, $1,050");
     }
+    // They found the studio through Little Things Games (games.tlt-studios.com links with ?from=games; site.js remembers it).
+    if (data.get("from") === "games" && fields.project_type !== "Demo website" && !joining) details.push("Found the studio through Little Things Games");
     if (details.length) fields.message = details.join("\n") + (userMessage ? "\n\nIn their words:\n" + userMessage : "");
     const result = await env.CONTACT_EMAIL.send(inquiryMessage(fields));
     if (!result?.messageId) throw Object.assign(new Error("Missing acceptance"),{code:"NO_MESSAGE_ID"});

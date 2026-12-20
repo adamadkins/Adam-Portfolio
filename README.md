@@ -195,6 +195,12 @@ there in three places: **Games** in the header on every page (straight to games.
 footer's Studio column (both from `scripts/shell.mjs`). When a game is added, add its card to the section and its icon to `images/games/` (a new file name, since images
 are cached for a week).
 
+The games point back here too (2026-12-20, Adam: "I want to advertise TLT studios on games somehow. You decide."): a card on
+their home page, a row on each finished screen, and a line in their emails, all linking to `/?from=games`. `site.js` keeps
+that on the device for 30 days (`tlt:from` in localStorage) and takes it out of the address; `inquiry.js` then sends
+`from=games` with the contact form, and `functions/api/contact.js` adds "Found the studio through Little Things Games" to
+the inquiry email's details (project inquiries only, not demo replies or Join the team).
+
 ## Prices for booking and rewards (2026-12-11)
 
 Adam: booking $15 a month, rewards $15 a month, or both for $25, with texts to customers included in all three. The

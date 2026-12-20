@@ -28,6 +28,12 @@
   const opened = Date.now();
   const elapsed = Object.assign(document.createElement("input"), { type: "hidden", name: "_e", value: "0" });
   form.append(elapsed);
+  // They came from Little Things Games in the last 30 days (site.js): the inquiry says so.
+  try {
+    const seen = JSON.parse(localStorage.getItem("tlt:from") || "null");
+    if (seen?.from === "games" && Date.now() - seen.at < 30 * 864e5)
+      form.append(Object.assign(document.createElement("input"), { type: "hidden", name: "from", value: "games" }));
+  } catch {}
   form.addEventListener("submit",async event => {
     elapsed.value = String(Date.now() - opened);
     event.preventDefault();

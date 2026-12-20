@@ -168,6 +168,16 @@ test("the kind of business and its name lead the details",async()=>{
  await onRequestPost({request:request({...fields,kind:"Something else"}),env:other.env});
  assert.match(other.sent[0].text,/^Kind of business: Something else$/m);assert.match(other.sent[0].text,/In their words:\nHello, I would like/);
 });
+test("an inquiry from someone who came from the games says so",async()=>{
+ const {env,sent}=setup();
+ assert.equal((await onRequestPost({request:request({...fields,from:"games"}),env})).status,200);
+ assert.match(sent[0].text,/^Found the studio through Little Things Games$/m);assert.match(sent[0].text,/In their words:\nHello, I would like/);
+ const other=setup();
+ await onRequestPost({request:request({...fields,from:"somewhere"}),env:other.env});
+ assert.doesNotMatch(other.sent[0].text,/Little Things Games/);
+ const short=setup();
+ assert.equal((await onRequestPost({request:request({...fields,message:"hi",from:"games"}),env:short.env})).status,400);
+});
 test("project details are validated",async()=>{
  for(const update of [{site:"not a url"},{site:"x<y"},{colors:"a\r\nb"},{colors:"x".repeat(151)},{vibe:"<script>"},{kind:"Bank"},{business:"<b>Shop</b>"},{business:"A\nB"},{business:"x".repeat(121)}]){
   const {env,sent}=setup();
