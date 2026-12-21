@@ -37,6 +37,7 @@ SCRIPT = {
 }
 ORDER = ['hi', 'build', 'price', 'care', 'time', 'start']
 PRE, POST, MAX_GAP, MIN_GAP = .12, .22, .8, .36
+LEAD = 1.05  # silence before the first line, so the music has a beat before "Hi" (about 1.2 s in)
 
 
 def norm(text):
@@ -169,7 +170,7 @@ def assemble(audio, words, spans, keys, out_wav, source=None):
         s = onset(heard, words[a]['start'], peak, words[a - 1]['end'] if a else 0.)
         e = offset(heard, min(words[b]['end'], words[b]['start'] + .9))
         edges[key] = s, e, breath(heard, max(s, words[b]['end'] - .1), e + POST, peak)
-    pieces, timings, at = [], {}, .5
+    pieces, timings, at = [], {}, LEAD
     pieces.append(np.zeros(int(at * RATE), dtype=np.float32))
     fade = int(.03 * RATE)
     for n, key in enumerate(keys):
