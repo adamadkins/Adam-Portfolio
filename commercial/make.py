@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Builds the studio's commercial, wide (1920 by 1080) and tall (1080 by 1920). See README.md.
 
-    python3 make.py <work folder> [--voice voice/take.wav --timings voice/timings.json] [--sale] [--shape wide|tall]
+    python3 make.py <work folder> [--voice voice/voice.wav --timings voice/timings.json] [--sale] [--shape wide|tall]
 
-Without a voice it uses guessed timings and music alone, as a preview. The work folder holds the downloaded clips,
+Without a voice it uses guessed timings, as a preview. The work folder holds the downloaded clips,
 the frames, and the finished files; nothing in it needs keeping.
 """
 import argparse
@@ -20,49 +20,46 @@ import music  # noqa: E402
 FPS = 30
 SHAPES = {'wide': (1920, 1080), 'tall': (1080, 1920)}
 
-# What Adam says, line by line, with the captions each line is shown as. A "|" is where the tall version splits a
-# caption into two (the wide one shows it whole). The spoken word counts guess the timing when there's no recording.
+# What Adam says, line by line, with how each shows in the caption file. A "|" is where a long caption splits in
+# two. The spoken word counts guess the timing when there's no recording.
 LINES = [
-    ('hi', 4, ["Hi, I'm Adam Adkins."]),
-    ('build', 9, ["I build websites|for local businesses", "around Ashland, Kentucky."]),
-    ('price', 13, ["A website starts at $500,|paid once,", "with no monthly subscription."]),
-    ('extras', 15, ["If you want online booking|or a rewards card,", "those are $15 a month."]),
-    ('time', 19, ["Your website is ready|in one to two weeks,", "and you get|the price in writing", "before you pay anything."]),
-    ('sale', 14, ["Through January 30,|Essentials and Lifetime", "websites are|up to 30% off."]),
-    ('start', 9, ["To get started,|go to tlt-studios.com."]),
+    ('calls', 11, ["A lot of those calls are someone|asking if you're open."]),
+    ('website', 12, ["A website can tell them,|and let them book a time too."]),
+    ('me', 11, ["I'm Adam Adkins.", "I build websites for local|businesses around Ashland."]),
+    ('price', 8, ["They start at $500,|paid once."]),
+    ('url', 7, ["Find me at tlt-studios.com."]),
 ]
 
 # Pexels clips: id, the file to download, where to start in it, where to center a tall crop (0 left, 1 right), and
 # how it plays. Credits are in README.md.
 SHOTS = {
-    'latte': ('7487668', 'hd_1920_1080_24fps', 12.6, .50, {}),
     'barber': ('9738001', 'uhd_3840_2160_24fps', 3.0, .50, {}),
-    'florist': ('3805783', 'hd_1920_1080_25fps', 2.0, .62, {}),
     'groomer': ('6816879', 'uhd_3840_2160_30fps', 3.0, .40, {}),
     'mechanic': ('8469674', 'uhd_3840_2160_25fps', 3.0, .55, {}),
+    'wrap': ('6764449', 'hd_1280_720_30fps', 2.8, .42, {}),
+    'latte': ('7487668', 'hd_1920_1080_24fps', 12.6, .50, {}),
     'open': ('5404704', 'uhd_3840_2160_25fps', 0.0, .65, {'reverse': 3.0}),
     'smile': ('5405543', 'uhd_3840_2160_25fps', 4.0, .45, {}),
-    'dog': ('19154584', 'hd_1920_1080_60fps', 0.5, .50, {'slow': 2}),
-}
-HOLD = 2.6  # the end card stays up this long after the last word
-
-# The words on screen: a big line and a small one, at the moments that matter. Adam's full words go in the .srt.
-TITLES = {
-    'hi': ('Adam Adkins', 'The Little Things Studios'),
-    'build': ('Websites for local businesses', 'Ashland, Kentucky'),
-    'price': ('From $500', 'Paid once, with no monthly subscription'),
-    'extras': ('$15 a month', 'For online booking or a rewards card'),
-    'time': ('Ready in one to two weeks', 'With the price in writing before you pay'),
-    'sale': ('Up to 30% off', 'Essentials and Lifetime websites, through January 30'),
 }
 
+# The opening: busy hands in one shop after another while the phone rings, a little quicker each time, and nobody
+# can get to it. On the last one the caller gives up partway through a ring.
+COLD = [('barber', 1.35), ('groomer', 1.2), ('mechanic', 1.1), ('wrap', 1.05), ('latte', 1.75)]
+RING, LAST_RING = .9, .5
+MUSIC_AT = sum(d for _, d in COLD)  # the music starts on the cut to the Open sign
+LEAD = .4  # Adam's first word comes this long after that cut
+HOLD = 2.2  # the end card stays up this long after the last word
 
-def guide(sale):
+# The words on screen, Apple style: few, big, and only where they add something he isn't saying.
+WORK = ('Websites for local businesses', 'Ashland, Kentucky')
+PRICE = ('From $500', 'Paid once')
+SALE = 'Up to 30% off Essentials and Lifetime websites through January 30'
+
+
+def guide():
     """Timings for a steady read, about two and a half words a second."""
-    t, out = .5, {}
+    t, out = MUSIC_AT + LEAD, {}
     for key, words, _ in LINES:
-        if key == 'sale' and not sale:
-            continue
         length = words / 2.55
         out[key] = [round(t, 2), round(t + length, 2)]
         t += length + .45
@@ -70,65 +67,63 @@ def guide(sale):
 
 
 def plan_for(times, sale, shape='wide'):
-    keys = [k for k, _, _ in LINES if k in times and (sale or k != 'sale')]
-    cut = {}
-    for a, b in zip(keys, keys[1:]):
-        cut[(a, b)] = (times[a][1] + times[b][0]) / 2
-    total = times['start'][1] + HOLD
-    after_time = 'sale' if sale else 'start'
-    scenes = []
+    keys = [k for k, _, _ in LINES]
+    mid = {(a, b): (times[a][1] + times[b][0]) / 2 for a, b in zip(keys, keys[1:])}
+    end_at = round(mid[('price', 'url')], 3)
+    total = times['url'][1] + HOLD
+    _, beat = music.grid(MUSIC_AT, end_at)
 
-    def foot(name, start, end):
-        scenes.append({'kind': 'footage', 'shot': name, 'start': start, 'end': end})
+    def on_beat(a, b):
+        """The cut between two lines, moved onto the music's half beat nearest the middle of the pause, if one is
+        in it."""
+        lo, hi, want = times[a][1] + .03, times[b][0] - .03, mid[(a, b)]
+        half = beat / 2
+        k = round((want - MUSIC_AT) / half)
+        for t in sorted((MUSIC_AT + (k + d) * half for d in (-1, 0, 1)), key=lambda x: abs(x - want)):
+            if lo <= t <= hi:
+                return round(t, 3)
+        return round(want, 3)
 
-    foot('latte', 0, cut[('hi', 'build')])
-    a, b = cut[('hi', 'build')], cut[('build', 'price')]
-    for i, name in enumerate(['barber', 'florist', 'groomer', 'mechanic']):
-        foot(name, a + (b - a) * i / 4, a + (b - a) * (i + 1) / 4)
-    scenes.append({'kind': 'sites', 'start': b, 'end': cut[('price', 'extras')]})
-    scenes.append({'kind': 'extras', 'start': cut[('price', 'extras')], 'end': cut[('extras', 'time')]})
-    a, b = cut[('extras', 'time')], cut[('time', after_time)]
-    mid = a + min(3.0, (b - a) * .48)
-    foot('open', a, mid)
-    foot('smile', mid, b)
-    if sale:
-        foot('dog', b, cut[('sale', 'start')])
-        b = cut[('sale', 'start')]
-    scenes.append({'kind': 'end', 'start': b, 'end': total})
+    cut = {pair: on_beat(*pair) for pair in mid}
+    cut[('price', 'url')] = round(end_at, 3)
 
-    def scene(kind):
-        return next(s for s in scenes if s['kind'] == kind)
-
-    spans = {
-        'hi': (max(0, times['hi'][0] - .1), cut[('hi', 'build')]),
-        'build': (cut[('hi', 'build')] + .1, cut[('build', 'price')]),
-        'price': (scene('sites')['start'] + .3, scene('sites')['end']),
-        'extras': (scene('extras')['start'] + .3, scene('extras')['end']),
-        'time': (cut[('extras', 'time')] + .3, cut[('time', after_time)]),
-    }
-    if sale:
-        spans['sale'] = (cut[('time', 'sale')] + .2, cut[('sale', 'start')])
-    supers = [{'big': TITLES[k][0], 'small': TITLES[k][1], 'start': round(a, 3), 'end': round(b, 3)}
-              for k, (a, b) in spans.items()]
+    scenes, at, rings = [], 0.0, []
+    for i, (name, length) in enumerate(COLD):
+        scenes.append({'kind': 'footage', 'shot': name, 'start': round(at, 3), 'end': round(at + length, 3)})
+        last = i == len(COLD) - 1
+        rings.append((round(at, 3), LAST_RING if last else RING, last))
+        at += length
+    # The Open sign turns, then the florist smiles, cut on a beat once the sign has turned.
+    b = cut[('calls', 'website')]
+    turn = MUSIC_AT + max(1, int(3.0 / beat)) * beat
+    if b - turn > .8:
+        scenes.append({'kind': 'footage', 'shot': 'open', 'start': MUSIC_AT, 'end': round(turn, 3)})
+        scenes.append({'kind': 'footage', 'shot': 'smile', 'start': round(turn, 3), 'end': b})
+    else:
+        scenes.append({'kind': 'footage', 'shot': 'open', 'start': MUSIC_AT, 'end': b})
+    scenes.append({'kind': 'booking', 'start': b, 'end': cut[('website', 'me')]})
+    scenes.append({'kind': 'work', 'start': cut[('website', 'me')], 'end': cut[('me', 'price')],
+                   'big': WORK[0], 'small': WORK[1]})
+    scenes.append({'kind': 'card', 'start': cut[('me', 'price')], 'end': end_at, 'big': PRICE[0], 'small': PRICE[1]})
+    scenes.append({'kind': 'end', 'start': end_at, 'end': total})
 
     captions = []
     for key, _, chunks in LINES:
-        if key not in keys:
-            continue
         s, e = times[key]
         if shape == 'wide':
             chunks = [c.replace('|', ' ') for c in chunks]
         else:
             chunks = [p for c in chunks for p in c.split('|')]
         weights = [len(c) for c in chunks]
-        at = s
+        t = s
         nxt = next((times[k][0] for k in keys[keys.index(key) + 1:]), total)
         for i, c in enumerate(chunks):
             span = (e - s) * weights[i] / sum(weights)
-            end = at + span if i < len(chunks) - 1 else min(nxt, e + .4)
-            captions.append({'text': c, 'start': round(at, 3), 'end': round(end, 3)})
-            at += span
-    return {'scenes': scenes, 'captions': captions, 'supers': supers, 'total': total, 'sale': sale}
+            end = t + span if i < len(chunks) - 1 else min(nxt, e + .4)
+            captions.append({'text': c, 'start': round(t, 3), 'end': round(end, 3)})
+            t += span
+    return {'scenes': scenes, 'captions': captions, 'rings': rings, 'music_at': MUSIC_AT, 'end_at': end_at,
+            'total': round(total, 3), 'sale': SALE if sale else ''}
 
 
 def srt(plan, path):
@@ -187,22 +182,27 @@ def render(work, plan, shape, out):
     run('node', os.path.join(HERE, 'render.cjs'), path, shape, work, out)
 
 
-def mix(work, plan, voice, video, out):
+def mix(work, plan, voice, video, out, voice_at=0.0):
     total = plan['total']
-    end_at = next(s['start'] for s in plan['scenes'] if s['kind'] == 'end')
-    song = os.path.join(work, 'music.wav')
-    music.make(end_at, total, song)
+    song, ring = os.path.join(work, 'music.wav'), os.path.join(work, 'rings.wav')
+    music.make(plan['music_at'], plan['end_at'], total, song)
+    music.make_rings(plan['rings'], plan['music_at'], total, ring)
+    fmt = 'aformat=sample_rates=48000:channel_layouts=stereo'
     if voice:
-        # His voice: low rumble off, a light clean-up, evened out, and the music ducks under it.
+        # His voice: low rumble off, a light clean-up, evened out, moved to its place after the opening, and the music
+        # ducks under it.
+        delay = int(round(voice_at * 1000))
         graph = ('[1:a]highpass=f=80,afftdn=nf=-30,acompressor=threshold=-20dB:ratio=3:attack=5:release=120:makeup=2,'
-                 f'loudnorm=I=-16:TP=-1.5:LRA=7,aformat=sample_rates=48000:channel_layouts=stereo,apad=whole_dur={total:.3f},asplit[v][key];'
-                 '[2:a]volume=-8dB,aformat=sample_rates=48000:channel_layouts=stereo[m];'
+                 f'loudnorm=I=-16:TP=-1.5:LRA=7,{fmt},adelay={delay}:all=1,apad=whole_dur={total:.3f},asplit[v][key];'
+                 f'[2:a]volume=-8dB,{fmt}[m];'
                  '[m][key]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[duck];'
-                 '[v][duck]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.89[a]')
-        inputs = ['-i', video, '-i', voice, '-i', song]
+                 f'[3:a]volume=-7dB,{fmt}[r];'
+                 '[v][duck][r]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.89[a]')
+        inputs = ['-i', video, '-i', voice, '-i', song, '-i', ring]
     else:
-        graph = '[1:a]loudnorm=I=-18:TP=-1.5,aformat=sample_rates=48000:channel_layouts=stereo[a]'
-        inputs = ['-i', video, '-i', song]
+        graph = (f'[1:a]volume=-8dB,{fmt}[m];[2:a]volume=-7dB,{fmt}[r];'
+                 '[m][r]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.89[a]')
+        inputs = ['-i', video, '-i', song, '-i', ring]
     run('ffmpeg', '-nostdin', '-v', 'error', '-y', *inputs, '-filter_complex', graph, '-map', '0:v', '-map', '[a]',
         '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', f'{total:.3f}', '-movflags', '+faststart', out)
 
@@ -218,17 +218,21 @@ def main():
     args = ap.parse_args()
     work = os.path.abspath(args.work)
     os.makedirs(work, exist_ok=True)
+    voice_at = 0.0
     if args.timings:
         with open(args.timings) as f:
-            times = json.load(f)
+            heard = json.load(f)
+        # His recording's times count from the start of voice.wav; the voice goes in after the opening.
+        voice_at = MUSIC_AT + LEAD - heard[LINES[0][0]][0]
+        times = {k: [v[0] + voice_at, v[1] + voice_at] for k, v in heard.items()}
     else:
-        times = guide(args.sale)
+        times = guide()
     for shape in args.shape or list(SHAPES):
         plan = plan_for(times, args.sale, shape)
         silent = os.path.join(work, f'{args.name}-{shape}-picture.mp4')
         render(work, plan, shape, silent)
         out = os.path.join(work, f'{args.name}-{shape}.mp4')
-        mix(work, plan, args.voice, silent, out)
+        mix(work, plan, args.voice, silent, out, voice_at)
         if shape == 'wide':
             srt(plan, os.path.join(work, f'{args.name}.srt'))
         print(out, round(plan['total'], 2), 's')

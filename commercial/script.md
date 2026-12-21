@@ -1,33 +1,28 @@
 # Commercial script
 
-About 30 seconds. Read it like you're telling a shop owner at the counter. Don't rush, and leave a short breath
-between sentences (that's where the picture changes).
+The commercial opens on a phone ringing in one busy shop after another, with nobody free to answer it. Your voice
+comes in once the ringing stops. About 30 seconds in all, and you talk for about 18 of them.
 
-> Hi, I'm Adam Adkins. I build websites for local businesses around Ashland, Kentucky.
+Read it like you're telling a shop owner at the counter: calm, a little dry, in no hurry. Leave a short breath between
+sentences (that's where the picture changes).
+
+> A lot of those calls are someone asking if you're open.
 >
-> A website starts at five hundred dollars, paid once, with no monthly subscription.
+> A website can tell them, and let them book a time too.
 >
-> If you want online booking or a rewards card, those are fifteen dollars a month.
+> I'm Adam Adkins. I build websites for local businesses around Ashland.
 >
-> Your website is ready in one to two weeks, and you get the price in writing before you pay anything.
+> They start at five hundred dollars, paid once.
 >
-> To get started, go to tlt-studios.com.
+> Find me at tlt-studios.com.
 
 Say the address as "T L T studios dot com".
-
-## The sale line (optional)
-
-Read this one on its own, a couple of times. It goes in before the last line in a version that runs until the sale
-ends, and the regular version leaves it out.
-
-> Through January thirtieth, Essentials and Lifetime websites are up to thirty percent off.
 
 ## Recording it on your phone
 
 1. Find a quiet room with soft things in it. A closet full of clothes is perfect; a kitchen or bathroom echoes.
 2. Open Voice Memos. Hold the phone about a hand's width from your mouth, a little off to the side.
-3. Read the whole script three times in one recording, with a few seconds of quiet between takes. Then read the sale
-   line twice.
+3. Read the whole script three times in one recording, with a few seconds of quiet between takes.
 4. Send the recording here, the same way you sent the screen recording. If the app won't take the audio file, a screen
    recording or a video with the camera covered works too. Only the sound is used.
 

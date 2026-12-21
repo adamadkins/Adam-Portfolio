@@ -4,106 +4,102 @@
 <meta charset="utf-8">
 <title>Commercial stage</title>
 <!-- One frame of the commercial at a time: render.cjs calls renderAt(t) and takes a picture. Nothing here plays by
-     itself; every position comes from t, so the same frame always looks the same. -->
+     itself; every position comes from t, so the same frame always looks the same.
+
+     Apple style (Adam, 2026-12-21): hard cuts, devices alone on a plain color, few words set big and bold, and the
+     words on screen only where they add something he isn't saying. -->
 <style>
 @font-face { font-family: "Schibsted Grotesk"; src: url("/repo/fonts/schibsted-grotesk.woff2") format("woff2"); font-weight: 400 900; }
-@font-face { font-family: "Newsreader"; src: url("/repo/fonts/newsreader.woff2") format("woff2"); font-weight: 200 800; }
-:root { --ink: #14202e; --mist: #eef2f5; --muted: #56626c; --slate: #8a9faf; --dark-text: #b9c6d0; }
+:root { --ink: #14202e; --mist: #eef2f5; --muted: #5d6a74; --dark-text: #aab8c3; }
 * { box-sizing: border-box; margin: 0; }
 html, body { width: var(--w); height: var(--h); overflow: hidden; background: var(--ink); }
 body { font-family: "Schibsted Grotesk", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
 .scene { position: absolute; inset: 0; display: none; overflow: hidden; }
 .scene.on { display: block; }
 .full { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-
-/* The screens: a soft gray room with a window and phones in it. */
 .room { background: var(--mist); }
-.panel { position: absolute; overflow: hidden; background: #fff; border-radius: 22px; box-shadow: 0 0 0 1px #dbe2e7, 0 24px 60px rgba(20, 32, 46, .14); }
+.dark { background: var(--ink); color: #fff; }
+
+.big { font-weight: 700; letter-spacing: -.035em; line-height: 1; text-wrap: balance; }
+.small { font-weight: 500; letter-spacing: -.012em; line-height: 1.25; text-wrap: balance; }
+.room .small { color: var(--muted); }
+.dark .small { color: var(--dark-text); }
+
+/* Devices: a plain dark phone and a plain browser panel, no fake status bars. */
+.stage { position: absolute; inset: 0; transform-origin: 50% 55%; }
+.panel { position: absolute; overflow: hidden; background: #fff; border-radius: 18px; box-shadow: 0 0 0 1px #d8e0e6, 0 30px 70px rgba(20, 32, 46, .16); }
 .panel img, .screen img { position: absolute; left: 0; top: 0; width: 100%; display: block; }
 .phone { position: absolute; background: var(--ink); border-radius: calc(var(--pw) * .15); padding: calc(var(--pw) * .035);
-  box-shadow: 0 24px 60px rgba(20, 32, 46, .22); width: var(--pw); height: calc(var(--pw) * 2.0825); }
+  box-shadow: 0 30px 70px rgba(20, 32, 46, .22); width: var(--pw); height: calc(var(--pw) * 2.0825); }
 .screen { position: relative; width: 100%; height: 100%; overflow: hidden; background: #fff; border-radius: calc(var(--pw) * .115); }
-.note { position: absolute; color: var(--muted); font-weight: 500; white-space: nowrap; }
+.note { position: absolute; left: 0; right: 0; text-align: center; color: var(--muted); font-weight: 500; }
+.head { position: absolute; left: 0; right: 0; text-align: center; }
 
-/* Titles: a few words at the moments that matter, in the site's serif. Adam's full words go in the .srt file. */
-.super { position: absolute; display: none; }
-.super.on { display: block; }
-.super .big { font-family: "Newsreader", serif; font-weight: 500; letter-spacing: -.025em; line-height: 1.02; text-wrap: balance; }
-.super .small { font-weight: 500; letter-spacing: -.01em; line-height: 1.3; margin-top: .55em; text-wrap: balance; }
-.super.over { color: #fff; }
-.super.over .small { color: rgba(255, 255, 255, .88); }
-.super.room .small { color: var(--muted); }
-/* Darkens the bottom of the footage under a title so white words read on a light shot. */
-.shade { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
-
-/* The end card. */
-.end { background: var(--ink); color: #fff; place-content: center; text-align: center; }
-.end.on { display: grid; }
+/* The price card and the end card: words alone on the studio's dark blue. */
+.words { position: absolute; left: 0; right: 0; top: 50%; text-align: center; transform: translateY(-50%); }
 .end .mark { display: block; margin: 0 auto; }
-.end .name { font-family: "Newsreader", serif; font-weight: 500; letter-spacing: -.01em; }
-.end .url { font-weight: 500; letter-spacing: -.01em; line-height: 1; }
-.end .facts { color: var(--dark-text); font-weight: 500; line-height: 1.35; }
 .end .sale { color: #fff; }
 
-/* Wide, 1920 by 1080. On the screens the words sit on the left and the devices on the right. */
-.wide .super.over { left: 120px; bottom: 112px; width: 1200px; }
-.wide .super.room { left: 120px; top: 50%; width: 640px; transform: translateY(-50%); }
-.wide .super .big { font-size: 96px; }
-.wide .super .small { font-size: 36px; }
-.wide .shade { background: linear-gradient(to top, rgba(8, 13, 20, .62), rgba(8, 13, 20, 0) 55%); }
-.wide #sites .panel { left: 820px; top: 170px; width: 870px; height: 580px; }
-.wide #sites .phone { --pw: 270px; left: 1600px; top: 380px; }
-.wide #extras .phone.a { --pw: 370px; left: 880px; top: 92px; }
-.wide #extras .phone.b { --pw: 370px; left: 1340px; top: 92px; }
-.wide #extras .note { left: 880px; width: 830px; text-align: center; top: 890px; font-size: 26px; }
-.wide .end .mark { width: 130px; margin-bottom: 40px; }
-.wide .end .name { font-size: 92px; margin-bottom: 22px; }
-.wide .end .url { font-size: 52px; margin-bottom: 34px; }
-.wide .end .facts { font-size: 34px; }
+/* Wide, 1920 by 1080. */
+.wide #booking .phone { --pw: 384px; left: 768px; top: 96px; }
+.wide #booking .note { top: 948px; font-size: 26px; }
+.wide #work .head { top: 92px; }
+.wide #work .big { font-size: 84px; }
+.wide #work .small { font-size: 34px; margin-top: 18px; }
+.wide #work .panel { left: 380px; top: 318px; width: 1000px; height: 640px; }
+.wide #work .phone { --pw: 252px; left: 1300px; top: 450px; }
+.wide #card .big { font-size: 230px; }
+.wide #card .small { font-size: 64px; margin-top: 36px; }
+.wide .end .mark { width: 128px; margin-bottom: 52px; }
+.wide .end .big { font-size: 112px; }
+.wide .end .small { font-size: 38px; margin-top: 26px; }
+.wide .end .sale { margin-top: 18px; }
 
 /* Tall, 1080 by 1920. Words stay out of the bottom quarter, where the apps put their own buttons and text. */
-.tall .super.over { left: 84px; right: 84px; bottom: 520px; }
-.tall .super.room { left: 84px; right: 84px; top: 190px; }
-.tall .super .big { font-size: 104px; }
-.tall .super .small { font-size: 40px; }
-.tall .shade { background: linear-gradient(to top, rgba(8, 13, 20, 0) 12%, rgba(8, 13, 20, .6) 30%, rgba(8, 13, 20, 0) 58%); }
-.tall #sites .phone { --pw: 520px; left: 280px; top: 540px; }
-.tall #extras .phone { --pw: 520px; left: 280px; top: 540px; }
-.tall #extras .note { left: 0; right: 0; text-align: center; top: 1645px; font-size: 28px; }
-.tall .end .mark { width: 150px; margin-bottom: 48px; }
-.tall .end .name { font-size: 96px; line-height: 1.05; margin-bottom: 28px; padding: 0 60px; text-wrap: balance; }
-.tall .end .url { font-size: 56px; margin-bottom: 40px; }
-.tall .end .facts { font-size: 40px; }
+.tall #booking .phone { --pw: 572px; left: 254px; top: 250px; }
+.tall #booking .note { top: 1488px; font-size: 30px; }
+.tall #work .head { top: 190px; padding: 0 70px; }
+.tall #work .big { font-size: 100px; }
+.tall #work .small { font-size: 40px; margin-top: 24px; }
+.tall #work .phone { --pw: 520px; left: 280px; top: 560px; }
+.tall #card .words { top: 44%; }
+.tall #card .big { font-size: 196px; }
+.tall #card .small { font-size: 64px; margin-top: 36px; }
+.tall .end .words { top: 44%; padding: 0 70px; }
+.tall .end .mark { width: 150px; margin-bottom: 60px; }
+.tall .end .big { font-size: 104px; }
+.tall .end .small { font-size: 42px; margin-top: 30px; }
 </style>
 </head>
 <body>
 <div class="scene" id="footage"><img class="full" alt=""></div>
 
-<div class="scene room" id="sites">
-  <div class="panel"><img alt=""></div>
-  <div class="phone"><div class="screen"><img alt=""></div></div>
+<div class="scene room" id="booking">
+  <div class="stage"><div class="phone"><div class="screen"><img alt=""><img alt=""></div></div></div>
+  <p class="note">Example shop</p>
 </div>
 
-<div class="scene room" id="extras">
-  <div class="phone a"><div class="screen"><img alt=""><img alt=""></div></div>
-  <div class="phone b"><div class="screen"><img alt=""><img alt=""></div></div>
-  <p class="note">Example shops</p>
+<div class="scene room" id="work">
+  <div class="head"><p class="big"></p><p class="small"></p></div>
+  <div class="stage">
+    <div class="panel"><img alt=""></div>
+    <div class="phone"><div class="screen"><img alt=""></div></div>
+  </div>
 </div>
 
-<div class="scene end" id="end">
-  <div class="card">
+<div class="scene dark" id="card"><div class="words"><p class="big"></p><p class="small"></p></div></div>
+
+<div class="scene dark end" id="end">
+  <div class="words">
     <svg class="mark" viewBox="430 102 760 760" aria-hidden="true">
       <path d="M563 126H724V236H824V367H724V601C724 653 748 682 800 682H858V840H752C630 840 563 753 563 606V367H458V236H563Z" fill="#fff"/>
       <circle cx="976" cy="780" r="73" fill="#8a9faf"/>
     </svg>
-    <p class="name">The Little Things Studios</p>
-    <p class="url">tlt-studios.com</p>
-    <p class="facts"></p>
+    <p class="big">tlt-studios.com</p>
+    <p class="small">The Little Things Studios</p>
+    <p class="small sale"></p>
   </div>
 </div>
-
-<div class="shade"></div>
-<div class="super"><p class="big"></p><p class="small"></p></div>
 
 <script>
 const params = new URLSearchParams(location.search);
@@ -127,18 +123,24 @@ function show(img, src) {
   loads.push(img.decode().catch(() => {}));
 }
 
+function text(el, s) { if (el.textContent !== s) el.textContent = s; }
+
 window.setPlan = p => {
   plan = p;
-  const facts = $('#end .facts');
-  facts.innerHTML = 'Websites from $500<br>Ashland, Kentucky' + (p.sale ? '<br><span class="sale">Up to 30% off through January 30</span>' : '');
+  text($('#end .sale'), p.sale || '');
   return document.fonts.ready.then(() => true);
 };
 
-// A phone or panel rises into place over its first half second.
-function rise(el, local, dist) {
-  const k = out(local / .55);
+// Something arriving: it rises a little and fades up over half a second.
+function arrive(el, local, dist) {
+  const k = out(local / .6);
   el.style.transform = `translateY(${(1 - k) * dist}px)`;
-  el.style.opacity = String(clamp(local / .25, 0, 1));
+  el.style.opacity = String(clamp(local / .3, 0, 1));
+}
+
+// The slow push in on a device, like a camera easing toward it for the whole shot.
+function push(el, local, dur, by) {
+  el.style.transform = `scale(${1 + by * clamp(local / dur, 0, 1)})`;
 }
 
 // Scrolls a picture inside its frame: waits a moment, then eases down by `by` of the frame's height.
@@ -177,13 +179,27 @@ window.renderAt = t => {
     show($('#footage img'), `${sc.dir}/${String(i + 1).padStart(4, '0')}.jpg`);
   }
 
-  if (sc.kind === 'sites') {
-    const room = $('#sites');
-    const panel = $('.panel', room), phone = $('.phone', room);
+  if (sc.kind === 'booking') {
+    const room = $('#booking');
+    const phone = $('.phone', room);
+    push($('.stage', room), local, dur, .04);
+    arrive(phone, local, 70);
+    const booking = ['customer-service-v2', 'customer-day-v2', 'customer-time-v2'].map(n => `/repo/images/booking/${n}.webp`);
+    steps($('.screen', phone), booking, local, dur);
+    $('.note', room).style.opacity = String(clamp((local - .4) / .3, 0, 1));
+  }
+
+  if (sc.kind === 'work') {
+    const room = $('#work');
+    const head = $('.head', room), panel = $('.panel', room), phone = $('.phone', room);
+    text($('.big', head), sc.big); text($('.small', head), sc.small);
+    arrive(head, local, 30);
+    push($('.stage', room), local, dur, .035);
     if (shape === 'wide') {
+      panel.style.display = '';
       show($('img', panel), '/repo/commercial/screens/wonderfully-desktop.jpg');
       show($('img', phone), '/repo/commercial/screens/porter-phone.jpg');
-      rise(panel, local, 80); rise(phone, local - .12, 120);
+      arrive(panel, local - .1, 90); arrive(phone, local - .22, 120);
       scroll($('img', panel), panel, local, dur, 1.1);
       scroll($('img', phone), $('.screen', phone), local, dur, 1.2);
     } else {
@@ -191,55 +207,22 @@ window.renderAt = t => {
       const half = dur / 2, second = local >= half;
       const img = $('img', phone);
       show(img, second ? '/repo/commercial/screens/porter-phone.jpg' : '/repo/commercial/screens/wonderfully-phone.jpg');
-      rise(phone, second ? local - half + .55 : local, 140);
+      arrive(phone, second ? 1 : local - .1, 120);
       scroll(img, $('.screen', phone), second ? local - half : local, half, .9);
     }
   }
 
-  if (sc.kind === 'extras') {
-    const room = $('#extras');
-    const a = $('.phone.a', room), b = $('.phone.b', room);
-    const booking = ['customer-service-v2', 'customer-day-v2', 'customer-time-v2'].map(n => `/repo/images/booking/${n}.webp`);
-    const rewards = ['card', 'stamp-card'].map(n => `/repo/images/rewards/${n}.webp`);
-    if (shape === 'wide') {
-      b.style.display = '';
-      rise(a, local, 120); rise(b, local - .12, 120);
-      steps($('.screen', a), booking, local, dur);
-      steps($('.screen', b), rewards, local, dur);
-    } else {
-      b.style.display = 'none';
-      rise(a, local, 140);
-      steps($('.screen', a), [...booking, ...rewards], local, dur);
-    }
-    $('.note', room).style.opacity = String(clamp((local - .3) / .3, 0, 1));
+  if (sc.kind === 'card') {
+    const words = $('#card .words');
+    const big = $('.big', words), small = $('.small', words);
+    text(big, sc.big); text(small, sc.small);
+    arrive(big, local, 40);
+    arrive(small, local - .15, 40);
   }
 
   if (sc.kind === 'end') {
-    const card = $('#end .card');
-    const k = out(local / .7);
-    card.style.opacity = String(clamp(local / .45, 0, 1));
-    card.style.transform = `translateY(${(1 - k) * 28}px)`;
-  }
-
-  const sup = $('.super'), shade = $('.shade');
-  const title = (plan.supers || []).find(c => t >= c.start && t < c.end);
-  if (title && sc.kind !== 'end') {
-    const room = sc.kind === 'sites' || sc.kind === 'extras';
-    sup.className = 'super on ' + (room ? 'room' : 'over');
-    const big = $('.big', sup), small = $('.small', sup);
-    if (big.textContent !== title.big) big.textContent = title.big;
-    if (small.textContent !== title.small) small.textContent = title.small;
-    const at = t - title.start, left = title.end - t;
-    const fade = clamp(left / .3, 0, 1);
-    const k1 = out(at / .55), k2 = out((at - .12) / .55);
-    big.style.opacity = String(clamp(at / .35, 0, 1) * fade);
-    big.style.transform = `translateY(${(1 - k1) * 26}px)`;
-    small.style.opacity = String(clamp((at - .12) / .35, 0, 1) * fade);
-    small.style.transform = `translateY(${(1 - k2) * 26}px)`;
-    shade.style.opacity = room ? '0' : String(clamp(at / .35, 0, 1) * fade);
-  } else {
-    sup.className = 'super';
-    shade.style.opacity = '0';
+    const words = $('#end .words');
+    [...words.children].forEach((el, i) => arrive(el, local - i * .1, 36));
   }
 
   return Promise.all(loads).then(() => true);

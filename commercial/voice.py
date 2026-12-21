@@ -3,14 +3,12 @@
 
     python3 voice.py <recording> <out folder>
 
-The recording holds the script read a few times, then the sale line on its own (script.md). This listens to it
-(faster-whisper, on this machine), finds each full take, scores how closely each matches the script, and keeps the
-closest (the later one when two are about as close). Pauses between lines are evened out (kept natural, never over
-half a second), and it writes:
+The recording holds the script read a few times (script.md). This listens to it (faster-whisper, on this machine),
+finds each full take, scores how closely each matches the script, and keeps the closest (the later one when two are
+about as close). Pauses between lines are evened out (kept natural, never over half a second), and it writes:
 
-    voice.wav, timings.json            the regular version
-    voice-sale.wav, timings-sale.json  with the sale line before the last line (when the sale line was read)
-    report.txt                         what it heard in each take and which one it used
+    voice.wav, timings.json   his lines, one after another
+    report.txt                what it heard in each take and which one it used
 
 The timings say when each line starts and ends, for make.py's cuts and captions.
 """
@@ -25,15 +23,13 @@ import numpy as np
 
 RATE = 48000
 SCRIPT = {
-    'hi': "hi i'm adam adkins",
-    'build': 'i build websites for local businesses around ashland kentucky',
-    'price': 'a website starts at five hundred dollars paid once with no monthly subscription',
-    'extras': 'if you want online booking or a rewards card those are fifteen dollars a month',
-    'time': 'your website is ready in one to two weeks and you get the price in writing before you pay anything',
-    'sale': 'through january thirtieth essentials and lifetime websites are up to thirty percent off',
-    'start': 'to get started go to tlt studios dot com',
+    'calls': "a lot of those calls are someone asking if you're open",
+    'website': 'a website can tell them and let them book a time too',
+    'me': "i'm adam adkins i build websites for local businesses around ashland",
+    'price': 'they start at five hundred dollars paid once',
+    'url': 'find me at tlt studios dot com',
 }
-ORDER = ['hi', 'build', 'price', 'extras', 'time', 'start']
+ORDER = ['calls', 'website', 'me', 'price', 'url']
 PRE, POST, MAX_GAP, MIN_GAP = .12, .22, .5, .36
 
 
@@ -59,7 +55,7 @@ def hear(audio):
     model = WhisperModel('small.en', device='cpu', compute_type='int8')
     mono16 = audio[::3]  # 48 kHz to 16 kHz
     segments, _ = model.transcribe(mono16, word_timestamps=True, vad_filter=False, beam_size=5,
-                                   initial_prompt="Hi, I'm Adam Adkins. tlt-studios.com")
+                                   initial_prompt="A lot of those calls. I'm Adam Adkins. tlt-studios.com")
     words = []
     for seg in segments:
         for w in seg.words:
@@ -152,18 +148,23 @@ def main():
     audio = load(src)
     words = hear(audio)
     report = ['Heard: ' + ' '.join(w['w'] for w in words), '']
-    starts = [i for i, w in enumerate(words) if w['w'] in ('hi', 'hey') and any(x['w'] == 'adam' for x in words[i + 1:i + 4])]
-    sale_at = [i for i, w in enumerate(words) if w['w'] in ('through', 'thru') and any(x['w'] == 'january' for x in words[i + 1:i + 3])]
+    # Each take starts at "a lot of those calls"; "those calls" is the part Whisper hears most surely.
+    starts = []
+    for i, w in enumerate(words):
+        if w['w'] == 'those' and any(x['w'] in ('calls', 'call') for x in words[i + 1:i + 3]):
+            i = max(0, i - 3)
+            if not starts or i - starts[-1] > 6:
+                starts.append(i)
     takes = []
     for n, i in enumerate(starts):
-        stop = min([j for j in starts[n + 1:] + sale_at if j > i] + [len(words)])
+        stop = min([j for j in starts[n + 1:] if j > i] + [len(words)])
         found = align(words, ORDER, i, stop)
         if found:
             takes.append((found[1], i, found[0]))
     if not takes:
         sys.exit('No full take found. ' + report[0])
     for n, (sc, i, spans) in enumerate(takes):
-        a, b = spans['hi'][0], spans['start'][1]
+        a, b = spans[ORDER[0]][0], spans[ORDER[-1]][1]
         report.append(f"Take {n + 1} at {words[a]['start']:.1f}s, {words[b]['end'] - words[a]['start']:.1f}s long, "
                       f"{sc:.0%} like the script: " + ' '.join(w['w'] for w in words[a:b + 1]))
     best = max(takes, key=lambda t: (round(t[0], 2), t[1]))
@@ -171,24 +172,7 @@ def main():
     _, _, spans = best
     timings = assemble(audio, words, spans, ORDER, os.path.join(out, 'voice.wav'))
     json.dump(timings, open(os.path.join(out, 'timings.json'), 'w'), indent=1)
-    report.append(f"Regular version: {timings['start'][1]:.1f}s of talking.")
-
-    sales = []
-    for n, i in enumerate(sale_at):
-        stop = min([j for j in sale_at[n + 1:] + starts if j > i] + [len(words)])
-        found = align(words, ['sale'], i, stop)
-        if found:
-            sales.append((found[1], i, found[0]['sale']))
-    if sales:
-        sc, i, span = max(sales, key=lambda t: (round(t[0], 2), t[1]))
-        report.append(f"Sale line: {len(sales)} found, using the one at {words[span[0]]['start']:.1f}s ({sc:.0%}).")
-        both = dict(spans, sale=span)
-        keys = ['hi', 'build', 'price', 'extras', 'time', 'sale', 'start']
-        timings = assemble(audio, words, both, keys, os.path.join(out, 'voice-sale.wav'))
-        json.dump(timings, open(os.path.join(out, 'timings-sale.json'), 'w'), indent=1)
-        report.append(f"Sale version: {timings['start'][1]:.1f}s of talking.")
-    else:
-        report.append('No sale line found.')
+    report.append(f"{timings[ORDER[-1]][1]:.1f}s of talking.")
     open(os.path.join(out, 'report.txt'), 'w').write('\n'.join(report) + '\n')
     print('\n'.join(report[2:]))
 

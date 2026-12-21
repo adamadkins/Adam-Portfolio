@@ -8,14 +8,17 @@ choppy". So this one builds its own sounds and keeps everything flowing:
 - a warm pad that swells into each chord and lets go slowly, so chords melt into each other,
 - a soft electric piano (two-operator FM, like a Rhodes) whose notes ring until well after the next chord starts,
 - a round bass that holds its notes,
-- and a quiet, unhurried beat (a soft kick, a brushy snare, a swung hi-hat) that comes in on the third bar.
+- and a quiet, unhurried beat (a soft kick, a brushy snare, a swung hi-hat) that comes in a bar or two later.
+
+The commercial opens on a phone ringing in one shop after another (Adam, 2026-12-21: "Make it Apple style"), so this
+also makes that ring, and the music only starts once the ringing stops, on the cut to the Open sign.
 
 The chords are sevenths and ninths in D (Dmaj9, Bm9, Gmaj9, A13sus), mellow rather than sunny, and the last one
 before the end card resolves to Dmaj9 as the end card comes up, then rings out. It moves at about 90 beats a
 minute (Adam found 74 "a little slow"); the read's length nudges that a few beats either way so the landing falls on a
 bar line, and the chords are counted back from the landing, so the bar before it is always A13sus.
 
-    python3 music.py <end card starts, seconds> <total seconds> <out.wav>
+    python3 music.py <music starts> <end card starts> <total seconds> <out.wav>
 """
 import subprocess
 import sys
@@ -135,40 +138,47 @@ def reverb(seconds=2.4):
     return ir / np.sqrt((ir ** 2).sum(axis=0))
 
 
-def make_song(end_at, total):
-    bars = max(4, round(end_at * TEMPO / 240))
-    bar = end_at / bars
-    beat = bar / 4
+def grid(start, end_at):
+    """How long a beat is, so the music lands on the end card on a bar line."""
+    bars = max(3, round((end_at - start) * TEMPO / 240))
+    return bars, (end_at - start) / bars / 4
+
+
+def make_song(start, end_at, total):
+    bars, beat = grid(start, end_at)
+    bar = beat * 4
+    # A short song brings the bass and the beat in sooner.
+    bass_from, kick_from = (1, 2) if bars < 8 else (2, 4)
     song = Track(total + 4)
     chords = [LOOP[(i - bars) % 4] for i in range(bars)]
     for i, name in enumerate(chords):
-        at = i * bar
+        at = start + i * bar
         bass, keys, pad = CHORDS[name]
         # Pad: each chord swells in a little before the bar and overlaps the next one.
         for k, n in enumerate(pad):
-            song.add('pad', max(0, at - .25), pad_note(hz(n), bar + 1.8) * .11, pan=(-.5, 0, .5)[k % 3])
+            song.add('pad', max(start, at - .25), pad_note(hz(n), bar + 1.8) * .11, pan=(-.5, 0, .5)[k % 3])
         # Keys: the chord rolled gently on the one, and the top three again, softer, on the "and" of three.
         for k, n in enumerate(keys):
-            vel = .62 + rng.uniform(-.06, .06) - (.18 if i < 2 else 0)
+            vel = .62 + rng.uniform(-.06, .06) - (.12 if 0 < i < bass_from + 1 else 0)
             song.add('keys', at + .014 * k + rng.uniform(0, .008), keys_note(hz(n), bar + 1.4, vel) * .16,
                      pan=-.25 + .17 * k)
         for k, n in enumerate(keys[1:]):
-            vel = .38 + rng.uniform(-.05, .05) - (.12 if i < 2 else 0)
+            vel = .38 + rng.uniform(-.05, .05)
             song.add('keys', at + 2.5 * beat + .012 * k + rng.uniform(0, .01), keys_note(hz(n), bar * .5 + 1.2, vel) * .16,
                      pan=-.1 + .15 * k)
-        # Bass from the third bar: the root, held, then a step toward the next chord on four.
-        if i >= 2:
+        # Bass: the root, held, then a step toward the next chord on four.
+        if i >= bass_from:
             nxt = CHORDS[chords[i + 1]][0] if i + 1 < len(chords) else LAND[0]
             song.add('bass', at, bass_note(hz(bass), 3.5 * beat + .3) * .24)
             step = bass + (2 if nxt > bass else -2) if abs(nxt - bass) > 2 else bass
             song.add('bass', at + 3.5 * beat, bass_note(hz(step), .5 * beat + .35) * .17)
-        # Beat: hats from the third bar, kick and snare from the fifth, all soft, the off-beats a touch late.
-        if i >= 2:
+        # Beat: hats with the bass, then kick and snare, all soft, the off-beats a touch late.
+        if i >= bass_from:
             for e in range(8):
                 swing = .16 * beat if e % 2 else 0
                 vel = (.5 if e % 2 == 0 else .32) * (1 + rng.uniform(-.15, .15))
                 song.add('drums', at + e * beat / 2 + swing + rng.uniform(-.004, .004), hat(vel) * .05, pan=.3)
-        if i >= 4:
+        if i >= kick_from:
             for b, v in ((0, 1.0), (2.5, .7)):
                 song.add('drums', at + b * beat + rng.uniform(0, .006), kick(v) * .42)
             for b in (1, 3):
@@ -206,13 +216,58 @@ def make_song(end_at, total):
     return mix / (np.abs(mix).max() + 1e-9) * .7, 60 / beat
 
 
-def make(end_at, total, out_wav):
-    mix, bpm = make_song(end_at, total)
-    pcm = (mix * 32767).astype('<i2').tobytes()
+def ring_note(length, abrupt=False):
+    """An office phone's ringer: two tones traded sixteen times a second, through a small speaker."""
+    n = int(length * RATE)
+    t = np.arange(n) / RATE
+    f = np.where(np.floor(t * 16) % 2, 1250.0, 1000.0)
+    phase = 2 * np.pi * np.cumsum(f) / RATE
+    tone = .7 * np.sin(phase) + .3 * np.sign(np.sin(phase))
+    tone = filt(tone, 'bandpass', [650, 4500])
+    tone = np.tanh(tone * 2.5)
+    return tone * env(n, .008, .006 if abrupt else .04)
+
+
+def rings(times, quiet_until, total):
+    """The rings at `times` ((start, length, cut off?)), in a small room, over a faint hum of the shop that fades as
+    the music comes in at `quiet_until`."""
+    n = int(total * RATE)
+    dry = np.zeros((n, 2))
+    for at, length, abrupt in times:
+        sig = ring_note(length, abrupt)
+        i = int(at * RATE)
+        sig = sig[:n - i]
+        dry[i:i + len(sig), 0] += sig * .62
+        dry[i:i + len(sig), 1] += sig * .5
+    wet = np.zeros_like(dry)
+    room = reverb(.9)
+    for c in (0, 1):
+        wet[:, c] = fftconvolve(dry[:, c], room[:, c])[:n]
+    out = dry + wet * .35
+    out = out / (np.abs(out).max() + 1e-9) * .5
+    # The shop's hum: brown noise, low and soft, so the gaps between rings aren't dead air.
+    hum = np.cumsum(rng.standard_normal((n, 2)), axis=0)
+    hum = filt(filt(hum, 'highpass', 40), 'lowpass', 500)
+    hum = hum / (np.sqrt((hum ** 2).mean()) + 1e-9) * .004
+    k = np.clip((quiet_until + .6 - np.arange(n) / RATE) / 1.2, 0, 1)[:, None]
+    return out + hum * k
+
+
+def write(mix, out_wav):
+    pcm = (np.clip(mix, -1, 1) * 32767).astype('<i2').tobytes()
     subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 's16le', '-ar', str(RATE), '-ac', '2', '-i', '-',
                     out_wav], input=pcm, check=True)
+
+
+def make(start, end_at, total, out_wav):
+    mix, bpm = make_song(start, end_at, total)
+    write(mix, out_wav)
     return bpm
 
 
+def make_rings(times, quiet_until, total, out_wav):
+    write(rings(times, quiet_until, total), out_wav)
+
+
 if __name__ == '__main__':
-    print(round(make(float(sys.argv[1]), float(sys.argv[2]), sys.argv[3]), 1), 'bpm')
+    print(round(make(float(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3]), sys.argv[4]), 1), 'bpm')
