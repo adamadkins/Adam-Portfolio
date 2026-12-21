@@ -5,6 +5,11 @@ ad/commercial? I would like to voice over it too myself."). It comes in two shap
 and the website) and tall (1080 by 1920, for Reels, Stories, and TikTok). This folder isn't part of the website
 (`.assetsignore` leaves it out).
 
+The wide one also plays before the games, as the third of the studio ads that take turns there (Adam, 2026-12-21:
+"push to the ad rotation"): the sale version until January 30, 2027, then the regular one. After making it again, cut
+it for there with the Client-Portal repository's `games/tools/ad-commercial/make_web.sh` (its README says how it
+plays).
+
 An Apple-style version (a phone ringing in busy shops, few words, hard cuts) was tried the same day. Adam went back to
 this one: "Let's honestly go back to the first song and ad ... just clean up the song to not make it sound so choppy.
 Replace the $15/month thing with something about made for businesses who care ... And the end should end with the
@@ -23,10 +28,11 @@ out the tag line at the end"). The Apple version is in the history (commit 47984
    model, on this machine), finds each full take, keeps the one closest to the script (the later one when two are about
    as close), and writes `voice.wav` and `timings.json`, plus `voice-sale.wav` and `timings-sale.json` when the sale
    line was read. Whisper hears the words in the original; the lines are found, timed, and cut in the cleaned copy,
-   since the room's hiss in the original threw off where they start and stop. Each line ends where a breath starts
-   after its last word (Adam heard a "weird double breath" before "I make them for", 2026-12-21: a breath out after
-   "subscription", then the start of the breath in, played twice by two cuts that overlapped), cuts
-   never overlap, and the pauses between lines stay as he read them, from 0.36 to 0.8 seconds. `report.txt` says what
+   since the room's hiss in the original threw off where they start and stop. Cuts never overlap (Adam heard a "weird
+   double breath" before "I make them for", 2026-12-21: the start of the breath in, played twice by two cuts that ran
+   into each other), a line ends where a breath in starts once it has gone quiet, and the air right on the end of a
+   word stays with it (taking that off cut "subscription" short, Adam, the same day). The pauses between lines stay as
+   he read them, from 0.36 to 0.8 seconds. `report.txt` says what
    it heard in each take.
 4. `make.py <work folder> --voice <folder>/voice.wav --timings <folder>/timings.json` builds both shapes. Add
    `--sale` with the sale files for the version that runs until January 30, 2027. Without a voice it uses guessed

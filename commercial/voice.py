@@ -5,8 +5,8 @@
 
 The recording holds the script read a few times, then the sale line on its own (script.md). This listens to it
 (faster-whisper, on this machine), finds each full take, scores how closely each matches the script, and keeps the
-closest (the later one when two are about as close). Each line ends where a breath starts after its last word, and
-pauses between lines are kept as he read them (never under 0.36 or over 0.8 seconds). It writes:
+closest (the later one when two are about as close). A breath in after a line is left out, and pauses between lines
+are kept as he read them (never under 0.36 or over 0.8 seconds). It writes:
 
     voice.wav, timings.json            the regular version
     voice-sale.wav, timings-sale.json  with the sale line before the last line (when the sale line was read)
@@ -145,14 +145,18 @@ def offset(audio, t, ahead=.3, back=.8):
 
 
 def breath(audio, t0, t1, peak):
-    """Where a breath starts between t0 and t1, or None: 30 ms or more of air with no voice in it, loud enough to hear
-    (within 40 dB of the line's loudest moment)."""
-    run = 0
+    """Where a breath in starts between t0 and t1, or None: 30 ms or more of air with no voice in it, within 50 dB of
+    the line's loudest moment, once the line has gone quiet for 50 ms. A rush of air right on the end of a word is how
+    he let the word go and stays: taking it off cut "subscription" short (Adam, 2026-12-21)."""
+    run = still = 0
     for i in range(int(t0 * RATE), int(t1 * RATE) - 480, 480):
         level, voiced, lean = sound(audio[i:i + 480])
-        run = run + 1 if level > peak - 40 and airy(voiced, lean) else 0
-        if run == 3:
-            return (i - 960) / RATE
+        if level > peak - 50 and airy(voiced, lean) and (run or still >= 5):
+            run += 1
+            if run == 3:
+                return (i - 960) / RATE
+        else:
+            run, still = 0, (still + 1 if level < peak - 50 else 0)
     return None
 
 
@@ -160,8 +164,8 @@ def assemble(audio, words, spans, keys, out_wav, source=None):
     """Cuts each line out and puts them in a row. The lines are found where they're heard: in the clean copy when there
     is one, since the room's hiss in a phone recording made the cuts start and stop in the wrong places (Adam's first
     read: a breath before "I make them for" played twice, from two cuts that overlapped). A line's sound stops where a
-    breath starts after its last word, and a cut never runs into the next one; the time it would have filled stays,
-    as silence, so the pacing is the same."""
+    breath in starts after it, and a cut never runs into the next one; the time it would have filled stays, as
+    silence, so the pacing is the same."""
     heard = audio if source is None else source
     edges = {}
     for key in keys:
@@ -177,9 +181,7 @@ def assemble(audio, words, spans, keys, out_wav, source=None):
         a, b = spans[key]
         s, e, out = edges[key]
         e = min(e, out) if out else e
-        stop = e + POST
-        if out:
-            stop = min(stop, out)
+        stop = min(e + POST, out) if out else e + POST
         later = keys[n + 1] if n + 1 < len(keys) else None
         if later and edges[later][0] > s:
             stop = min(stop, edges[later][0] - PRE)
