@@ -21,9 +21,13 @@ out the tag line at the end"). The Apple version is in the history (commit 47984
    (`fal/DeepFilterNet3`, Apache 2.0; the project's own link on GitHub isn't reachable from a cloud session).
 3. `voice.py <recording> <folder> --clean <cleaned copy>` listens to the recording (faster-whisper's small English
    model, on this machine), finds each full take, keeps the one closest to the script (the later one when two are about
-   as close), evens out the pauses, and writes `voice.wav` and `timings.json`, plus `voice-sale.wav` and
-   `timings-sale.json` when the sale line was read. The lines are found and timed in the original and cut from the
-   cleaned copy. `report.txt` says what it heard in each take.
+   as close), and writes `voice.wav` and `timings.json`, plus `voice-sale.wav` and `timings-sale.json` when the sale
+   line was read. Whisper hears the words in the original; the lines are found, timed, and cut in the cleaned copy,
+   since the room's hiss in the original threw off where they start and stop. Each line ends where a breath starts
+   after its last word (Adam heard a "weird double breath" before "I make them for", 2026-12-21: a breath out after
+   "subscription", then the start of the breath in, played twice by two cuts that overlapped), cuts
+   never overlap, and the pauses between lines stay as he read them, from 0.36 to 0.8 seconds. `report.txt` says what
+   it heard in each take.
 4. `make.py <work folder> --voice <folder>/voice.wav --timings <folder>/timings.json` builds both shapes. Add
    `--sale` with the sale files for the version that runs until January 30, 2027. Without a voice it uses guessed
    timings and music alone, as a preview.

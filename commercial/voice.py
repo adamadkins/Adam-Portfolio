@@ -5,16 +5,16 @@
 
 The recording holds the script read a few times, then the sale line on its own (script.md). This listens to it
 (faster-whisper, on this machine), finds each full take, scores how closely each matches the script, and keeps the
-closest (the later one when two are about as close). Pauses between lines are evened out (kept natural, never over
-half a second), and it writes:
+closest (the later one when two are about as close). Each line ends where a breath starts after its last word, and
+pauses between lines are kept as he read them (never under 0.36 or over 0.8 seconds). It writes:
 
     voice.wav, timings.json            the regular version
     voice-sale.wav, timings-sale.json  with the sale line before the last line (when the sale line was read)
     report.txt                         what it heard in each take and which one it used
 
 The timings say when each line starts and ends, for make.py's cuts and captions. With --clean (clean.py's copy of the
-same recording, sample for sample), the lines are found and timed in the original and cut from the clean copy, so a
-cleaned voice keeps the cuts and timings the raw one had.
+same recording, sample for sample), the words are heard in the original and the lines are found, timed, and cut in the
+clean copy, where the room's hiss can't hide where a line starts and stops.
 """
 import difflib
 import json
@@ -36,7 +36,7 @@ SCRIPT = {
     'start': 'to get started go to tlt studios dot com',
 }
 ORDER = ['hi', 'build', 'price', 'care', 'time', 'start']
-PRE, POST, MAX_GAP, MIN_GAP = .12, .22, .5, .36
+PRE, POST, MAX_GAP, MIN_GAP = .12, .22, .8, .36
 
 
 def norm(text):
@@ -93,18 +93,40 @@ def align(words, keys, begin, stop):
     return spans, difflib.SequenceMatcher(None, took, [w for _, w in script], autojunk=False).ratio()
 
 
-def onset(audio, t, back=.25):
-    """Moves a start time back to where the sound really begins (Whisper's word times run a little late)."""
-    a = max(0, int((t - back) * RATE))
-    b = int((t + .05) * RATE)
-    seg = audio[a:b]
-    if len(seg) < 480:
-        return t
-    win = 480
-    rms = np.sqrt(np.convolve(seg ** 2, np.ones(win) / win, mode='valid'))
-    floor = np.percentile(np.abs(audio), 20) * 3 + 1e-4
-    loud = np.nonzero(rms > max(floor, rms.max() * .12))[0]
-    return (a + loud[0]) / RATE if len(loud) else t
+FREQS = np.fft.rfftfreq(2048, 1 / RATE)
+LOW, MID, HIGH, ALL = ((FREQS > 80) & (FREQS < 1000), (FREQS >= 1500) & (FREQS < 3500), (FREQS >= 3500) & (FREQS < 10000),
+                       FREQS > 80)
+
+
+def sound(x):
+    """A 10 ms frame's level in dB, how much of it is voice (under 1 kHz), and which way its hiss leans, in dB: above
+    3.5 kHz against 1.5 to 3.5 kHz. An S or an F leans high; a breath is about even."""
+    spec = np.abs(np.fft.rfft(x * np.hanning(len(x)), 2048)) ** 2
+    level = 10 * np.log10(np.mean(x ** 2) + 1e-12)
+    voiced = spec[LOW].sum() / (spec[ALL].sum() + 1e-15)
+    lean = 10 * np.log10((spec[HIGH].sum() + 1e-15) / (spec[MID].sum() + 1e-15))
+    return level, voiced, lean
+
+
+def airy(voiced, lean):
+    """A rush of air with no voice in it: a breath (or the H of "hi", which the lead-in before a line keeps)."""
+    return voiced < .25 and lean < 8
+
+
+def loudest(audio, t0, t1):
+    return max(sound(audio[i:i + 480])[0] for i in range(int(t0 * RATE), max(int(t1 * RATE) - 480, int(t0 * RATE) + 1), 480))
+
+
+def onset(audio, t, peak, earliest=0.):
+    """Where a line really begins: the first moment within 30 dB of the line's loudest that isn't a breath, looking from
+    a little before Whisper's start (its word times can run early or late) but not back into the word before."""
+    i = int(max(earliest, t - .4) * RATE)
+    while i < int((t + 1) * RATE):
+        level, voiced, lean = sound(audio[i:i + 480])
+        if level > peak - 30 and not airy(voiced, lean):
+            return i / RATE
+        i += 480
+    return t
 
 
 def offset(audio, t, ahead=.3, back=.8):
@@ -121,24 +143,57 @@ def offset(audio, t, ahead=.3, back=.8):
     return (a + loud[-1] + win) / RATE if len(loud) else t
 
 
+def breath(audio, t0, t1, peak):
+    """Where a breath starts between t0 and t1, or None: 30 ms or more of air with no voice in it, loud enough to hear
+    (within 40 dB of the line's loudest moment)."""
+    run = 0
+    for i in range(int(t0 * RATE), int(t1 * RATE) - 480, 480):
+        level, voiced, lean = sound(audio[i:i + 480])
+        run = run + 1 if level > peak - 40 and airy(voiced, lean) else 0
+        if run == 3:
+            return (i - 960) / RATE
+    return None
+
+
 def assemble(audio, words, spans, keys, out_wav, source=None):
+    """Cuts each line out and puts them in a row. The lines are found where they're heard: in the clean copy when there
+    is one, since the room's hiss in a phone recording made the cuts start and stop in the wrong places (Adam's first
+    read: a breath before "I make them for" played twice, from two cuts that overlapped). A line's sound stops where a
+    breath starts after its last word, and a cut never runs into the next one; the time it would have filled stays,
+    as silence, so the pacing is the same."""
+    heard = audio if source is None else source
+    edges = {}
+    for key in keys:
+        a, b = spans[key]
+        peak = loudest(heard, words[a]['start'], words[b]['end'])
+        s = onset(heard, words[a]['start'], peak, words[a - 1]['end'] if a else 0.)
+        e = offset(heard, min(words[b]['end'], words[b]['start'] + .9))
+        edges[key] = s, e, breath(heard, max(s, words[b]['end'] - .1), e + POST, peak)
     pieces, timings, at = [], {}, .5
     pieces.append(np.zeros(int(at * RATE), dtype=np.float32))
+    fade = int(.03 * RATE)
     for n, key in enumerate(keys):
         a, b = spans[key]
-        s = onset(audio, words[a]['start'])
-        e = offset(audio, min(words[b]['end'], words[b]['start'] + .9))
-        cut = (audio if source is None else source)[int(max(0, s - PRE) * RATE):int((e + POST) * RATE)].copy()
-        fade = int(.03 * RATE)
-        cut[:fade] *= np.linspace(0, 1, fade)
-        cut[-fade:] *= np.linspace(1, 0, fade)
+        s, e, out = edges[key]
+        e = min(e, out) if out else e
+        stop = e + POST
+        if out:
+            stop = min(stop, out)
+        later = keys[n + 1] if n + 1 < len(keys) else None
+        if later and edges[later][0] > s:
+            stop = min(stop, edges[later][0] - PRE)
+        cut = heard[int(max(0, s - PRE) * RATE):int(stop * RATE)].copy()
+        if len(cut) > 2 * fade:
+            cut[:fade] *= np.linspace(0, 1, fade)
+            cut[-fade:] *= np.linspace(1, 0, fade)
+        cut = np.concatenate([cut, np.zeros(max(0, int((e + POST - max(0, s - PRE)) * RATE) - len(cut)), dtype=np.float32)])
         start = at + PRE
         timings[key] = [round(start, 3), round(start + (e - s), 3)]
         pieces.append(cut)
         at += len(cut) / RATE
-        if n + 1 < len(keys) and keys[n + 1] in spans:
-            nxt = spans[keys[n + 1]][0]
-            natural = words[nxt]['start'] - e if nxt > b else MAX_GAP
+        if later in spans:
+            nxt = spans[later][0]
+            natural = edges[later][0] - e if nxt > b else MAX_GAP
             gap = min(MAX_GAP, max(MIN_GAP, natural)) - PRE - POST
             pieces.append(np.zeros(int(gap * RATE), dtype=np.float32))
             at += gap
