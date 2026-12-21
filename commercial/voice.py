@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turns Adam's recording into the commercial's voice track.
 
-    python3 voice.py <recording> <out folder>
+    python3 voice.py <recording> <out folder> [--clean <cleaned copy>]
 
 The recording holds the script read a few times, then the sale line on its own (script.md). This listens to it
 (faster-whisper, on this machine), finds each full take, scores how closely each matches the script, and keeps the
@@ -12,7 +12,9 @@ half a second), and it writes:
     voice-sale.wav, timings-sale.json  with the sale line before the last line (when the sale line was read)
     report.txt                         what it heard in each take and which one it used
 
-The timings say when each line starts and ends, for make.py's cuts and captions.
+The timings say when each line starts and ends, for make.py's cuts and captions. With --clean (clean.py's copy of the
+same recording, sample for sample), the lines are found and timed in the original and cut from the clean copy, so a
+cleaned voice keeps the cuts and timings the raw one had.
 """
 import difflib
 import json
@@ -119,14 +121,14 @@ def offset(audio, t, ahead=.3, back=.8):
     return (a + loud[-1] + win) / RATE if len(loud) else t
 
 
-def assemble(audio, words, spans, keys, out_wav):
+def assemble(audio, words, spans, keys, out_wav, source=None):
     pieces, timings, at = [], {}, .5
     pieces.append(np.zeros(int(at * RATE), dtype=np.float32))
     for n, key in enumerate(keys):
         a, b = spans[key]
         s = onset(audio, words[a]['start'])
         e = offset(audio, min(words[b]['end'], words[b]['start'] + .9))
-        cut = audio[int(max(0, s - PRE) * RATE):int((e + POST) * RATE)].copy()
+        cut = (audio if source is None else source)[int(max(0, s - PRE) * RATE):int((e + POST) * RATE)].copy()
         fade = int(.03 * RATE)
         cut[:fade] *= np.linspace(0, 1, fade)
         cut[-fade:] *= np.linspace(1, 0, fade)
@@ -150,6 +152,11 @@ def main():
     src, out = sys.argv[1], sys.argv[2]
     os.makedirs(out, exist_ok=True)
     audio = load(src)
+    source = None
+    if '--clean' in sys.argv:
+        source = load(sys.argv[sys.argv.index('--clean') + 1])
+        if len(source) != len(audio):
+            sys.exit('The cleaned copy is a different length from the recording; make it with clean.py from the same file.')
     words = hear(audio)
     report = ['Heard: ' + ' '.join(w['w'] for w in words), '']
     starts = [i for i, w in enumerate(words) if w['w'] in ('hi', 'hey') and any(x['w'] == 'adam' for x in words[i + 1:i + 4])]
@@ -169,7 +176,7 @@ def main():
     best = max(takes, key=lambda t: (round(t[0], 2), t[1]))
     report.append(f"Using take {takes.index(best) + 1}.")
     _, _, spans = best
-    timings = assemble(audio, words, spans, ORDER, os.path.join(out, 'voice.wav'))
+    timings = assemble(audio, words, spans, ORDER, os.path.join(out, 'voice.wav'), source)
     json.dump(timings, open(os.path.join(out, 'timings.json'), 'w'), indent=1)
     report.append(f"Regular version: {timings['start'][1]:.1f}s of talking.")
 
@@ -184,7 +191,7 @@ def main():
         report.append(f"Sale line: {len(sales)} found, using the one at {words[span[0]]['start']:.1f}s ({sc:.0%}).")
         both = dict(spans, sale=span)
         keys = ['hi', 'build', 'price', 'care', 'time', 'sale', 'start']
-        timings = assemble(audio, words, both, keys, os.path.join(out, 'voice-sale.wav'))
+        timings = assemble(audio, words, both, keys, os.path.join(out, 'voice-sale.wav'), source)
         json.dump(timings, open(os.path.join(out, 'timings-sale.json'), 'w'), indent=1)
         report.append(f"Sale version: {timings['start'][1]:.1f}s of talking.")
     else:

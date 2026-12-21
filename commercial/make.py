@@ -218,15 +218,19 @@ def loudness(path, chain=None):
 
 
 def voice_chain(voice):
-    """His read, cleaned up and set to VOICE. A phone records it quiet (his came in at -44 LUFS), so one steady gain
-    brings it up first; then the low rumble is cut, the room's hiss turned down, a gentle gate lowers the room between
-    sentences (by 10 dB at most, so nothing sounds cut off), a compressor evens out the words, and one more steady gain
-    sets the level. Steady gains, not loudnorm's automatic leveling: that pulled the room up between his sentences and
-    let some words sink under the music (Adam's first read, 2026-12-21)."""
+    """His read, set to VOICE. It comes in already cleaned by clean.py (a speech model takes out the room's hiss and
+    hum; ffmpeg's own noise filter and a gate did that at first, and left his voice sounding thin and watery, Adam
+    2026-12-21: "my voice sounds a little poor quality"). A phone records quiet (his came in at -44 LUFS), so one steady
+    gain brings it up first. Then the tone is evened out: a phone voice has a boxy bump from about 500 Hz to 1 kHz (his
+    was 5 dB over a usual voice) and extra edge from 4 to 8 kHz, so those come down a little, a little warmth goes back
+    in around 150 Hz, the S sounds are softened, and a compressor evens out the words. One more steady gain sets the
+    level. Steady gains, not loudnorm's automatic leveling: that pulled the room up between his sentences and let some
+    words sink under the music (his first read)."""
     pre = -24 - loudness(voice)
-    clean = (f'volume={pre:.2f}dB,highpass=f=80,afftdn=nf=-45:nr=18,'
-             'agate=threshold=0.0126:ratio=2:range=0.3:attack=10:release=250,'
-             'acompressor=threshold=-30dB:ratio=3:attack=5:release=150:makeup=1')
+    clean = (f'volume={pre:.2f}dB,highpass=f=80,'
+             'equalizer=f=150:t=o:w=1:g=2,equalizer=f=550:t=q:w=1:g=-5,equalizer=f=1100:t=q:w=1.4:g=-2.5,'
+             'equalizer=f=4500:t=o:w=1.5:g=-2,deesser=i=0.5,highshelf=f=9000:g=-2,'
+             'acompressor=threshold=-28dB:ratio=3:attack=8:release=150:makeup=1')
     return f'{clean},volume={VOICE - loudness(voice, clean):.2f}dB,alimiter=limit=0.84:level=false'
 
 

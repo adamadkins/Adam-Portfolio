@@ -14,11 +14,17 @@ out the tag line at the end"). The Apple version is in the history (commit 47984
 ## How it's made
 
 1. Adam records his read on the recorder page (below), or reads `script.md` into his phone and sends the recording.
-2. `voice.py <recording> <folder>` listens to it (faster-whisper's small English model, on this machine), finds each
-   full take, keeps the one closest to the script (the later one when two are about as close), evens out the pauses,
-   and writes `voice.wav` and `timings.json`, plus `voice-sale.wav` and `timings-sale.json` when the sale line was
-   read. `report.txt` says what it heard in each take.
-3. `make.py <work folder> --voice <folder>/voice.wav --timings <folder>/timings.json` builds both shapes. Add
+2. `clean.py <recording> <cleaned copy>` takes the room's hiss and hum (and some of its echo) out of the recording
+   with a speech model, DeepFilterNet 3, keeping it the same length sample for sample. It needs its own Python: make a
+   virtual environment, then `pip install --index-url https://download.pytorch.org/whl/cpu torch torchaudio` and
+   `pip install deepfilternet safetensors`. The first run fetches the model's weights from Hugging Face
+   (`fal/DeepFilterNet3`, Apache 2.0; the project's own link on GitHub isn't reachable from a cloud session).
+3. `voice.py <recording> <folder> --clean <cleaned copy>` listens to the recording (faster-whisper's small English
+   model, on this machine), finds each full take, keeps the one closest to the script (the later one when two are about
+   as close), evens out the pauses, and writes `voice.wav` and `timings.json`, plus `voice-sale.wav` and
+   `timings-sale.json` when the sale line was read. The lines are found and timed in the original and cut from the
+   cleaned copy. `report.txt` says what it heard in each take.
+4. `make.py <work folder> --voice <folder>/voice.wav --timings <folder>/timings.json` builds both shapes. Add
    `--sale` with the sale files for the version that runs until January 30, 2027. Without a voice it uses guessed
    timings and music alone, as a preview.
 
@@ -47,7 +53,8 @@ key means a new hash there). To fetch the takes:
     curl -H "x-record-key: $KEY" -o main.m4a https://games.tlt-studios.com/api/record/takes/<name>
 
 Then put the read and the sale line into one file (`ffmpeg -i main.m4a -i sale.m4a -filter_complex
-"[0:a][1:a]concat=n=2:v=0:a=1" both.wav`) and give it to `voice.py` as usual. The guide video is `make.py`'s wide
+"[0:a][1:a]concat=n=2:v=0:a=1" both.wav`), clean it (`clean.py both.wav both-clean.wav`), and give both to `voice.py`
+as usual. The guide video is `make.py`'s wide
 picture without sound, at 640 by 360 (`ffmpeg -i <name>-wide-picture.mp4 -an -vf scale=640:360 -crf 30`); remake it
 and the line times in the page's `CUES` if the cut changes a lot.
 
@@ -113,10 +120,16 @@ and its level swings about a quarter less from moment to moment than the first v
 Under his voice the music sits at one steady level about 9 LU below him, a little louder before he starts and after
 he's done. It doesn't duck and swell between sentences.
 
-His voice is cleaned up with steady gains (`voice_chain()` in `make.py`): his phone recorded it quiet (about -44 LUFS),
-so it's brought up first, then the rumble is cut, the hiss turned down, a gentle gate lowers the room between sentences
-by up to 10 dB, a compressor evens out the words, and one more gain sets it to -16 LUFS. ffmpeg's automatic leveling
-was tried first on his read, and it pulled the room up between sentences and let some words sink under the music.
+His voice (Adam, 2026-12-21: "my voice sounds a little poor quality"): his iPhone recorded only into its left side,
+quiet (about -44 LUFS), with the room only about 24 dB under his words. The first cut cleaned it with ffmpeg's noise
+filter and a gate, which leave a thin, watery edge on a recording like that. Now `clean.py` runs the speech model first
+(the room went from 24 dB under his words to more than 50), and `voice_chain()` in `make.py` only shapes it: one steady
+gain brings it up, the rumble is cut, the phone's boxy bump from about 500 Hz to 1 kHz (5 dB over a usual voice) and some
+of the edge from 4 to 8 kHz come down, a little warmth goes back in around 150 Hz, the S sounds are softened, a
+compressor evens out the words, and one more gain sets it to -16 LUFS. Between sentences the room is now about -61 dB
+(it was -44). ffmpeg's automatic leveling was tried on his first read too, and it pulled the room up between sentences
+and let some words sink under the music. For the next read: hold the phone about a hand's width from your mouth, a
+little to the side, in a room with soft things in it (a closet of clothes is ideal).
 
 Free music libraries were looked at and passed over: Pixabay's terms say a commercial use "likely" needs more
 permission and they don't guarantee it, which is a risk in a paid ad.
