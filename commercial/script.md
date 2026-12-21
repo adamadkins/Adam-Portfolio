@@ -12,8 +12,6 @@ between sentences (that's where the picture changes).
 > Your website is ready in one to two weeks, and you get the price in writing before you pay anything.
 >
 > To get started, go to tlt-studios.com.
->
-> The difference between good and great is the little things.
 
 Say the address as "T L T studios dot com".
 

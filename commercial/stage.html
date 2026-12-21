@@ -44,13 +44,6 @@ body { font-family: "Schibsted Grotesk", sans-serif; color: var(--ink); -webkit-
 .end .url { font-weight: 500; letter-spacing: -.01em; line-height: 1; }
 .end .facts { color: var(--dark-text); font-weight: 500; line-height: 1.35; }
 .end .sale { color: #fff; }
-/* The last card: Adam's last line, with the address under it. */
-.close { background: var(--ink); color: #fff; place-content: center; text-align: center; }
-.close.on { display: grid; }
-.close .line { font-family: "Newsreader", serif; font-weight: 500; letter-spacing: -.02em; line-height: 1.1; }
-/* It breaks between phrases: after "good and great" when wide, after each phrase when tall. */
-.close .line span { white-space: nowrap; }
-.close .url { color: var(--dark-text); font-weight: 500; letter-spacing: -.01em; }
 
 /* Wide, 1920 by 1080. On the screens the words sit on the left and the devices on the right. */
 .wide .super.over { left: 120px; bottom: 112px; width: 1200px; }
@@ -64,9 +57,6 @@ body { font-family: "Schibsted Grotesk", sans-serif; color: var(--ink); -webkit-
 .wide .end .name { font-size: 92px; margin-bottom: 22px; }
 .wide .end .url { font-size: 52px; margin-bottom: 34px; }
 .wide .end .facts { font-size: 34px; }
-.wide .close .line { font-size: 84px; }
-.wide .close .line span:last-child { display: block; }
-.wide .close .url { font-size: 40px; margin-top: 56px; }
 
 /* Tall, 1080 by 1920. Words stay out of the bottom quarter, where the apps put their own buttons and text. */
 .tall .super.over { left: 84px; right: 84px; bottom: 520px; }
@@ -79,9 +69,6 @@ body { font-family: "Schibsted Grotesk", sans-serif; color: var(--ink); -webkit-
 .tall .end .name { font-size: 96px; line-height: 1.05; margin-bottom: 28px; padding: 0 60px; text-wrap: balance; }
 .tall .end .url { font-size: 56px; margin-bottom: 40px; }
 .tall .end .facts { font-size: 40px; }
-.tall .close .line { font-size: 88px; }
-.tall .close .line span { display: block; }
-.tall .close .url { font-size: 48px; margin-top: 64px; }
 </style>
 </head>
 <body>
@@ -101,13 +88,6 @@ body { font-family: "Schibsted Grotesk", sans-serif; color: var(--ink); -webkit-
     <p class="name">The Little Things Studios</p>
     <p class="url">tlt-studios.com</p>
     <p class="facts"></p>
-  </div>
-</div>
-
-<div class="scene close" id="close">
-  <div class="card">
-    <p class="line"><span>The difference between</span> <span>good and great</span> <span>is the little things.</span></p>
-    <p class="url">tlt-studios.com</p>
   </div>
 </div>
 
@@ -195,18 +175,9 @@ window.renderAt = t => {
     card.style.transform = `translateY(${(1 - k) * 28}px)`;
   }
 
-  if (sc.kind === 'close') {
-    const line = $('#close .line'), url = $('#close .url');
-    const k1 = out(local / .8), k2 = out((local - .35) / .8);
-    line.style.opacity = String(clamp(local / .5, 0, 1));
-    line.style.transform = `translateY(${(1 - k1) * 28}px)`;
-    url.style.opacity = String(clamp((local - .35) / .5, 0, 1));
-    url.style.transform = `translateY(${(1 - k2) * 20}px)`;
-  }
-
   const sup = $('.super'), shade = $('.shade');
   const title = (plan.supers || []).find(c => t >= c.start && t < c.end);
-  if (title && sc.kind !== 'end' && sc.kind !== 'close') {
+  if (title && sc.kind !== 'end') {
     const room = sc.kind === 'sites';
     sup.className = 'super on ' + (room ? 'room' : 'over');
     const big = $('.big', sup), small = $('.small', sup);

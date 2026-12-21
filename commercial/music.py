@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """The commercial's music: a quiet piano, strings, and bass piece written here, so there's nothing to license.
 
-It's in D major, rolls through D, A/C#, B minor, and G, turns on E minor and A, and lands on D just as the last line
-starts, then rings out. The tempo is set so that landing happens on time for however long the read runs.
+It's in D major, rolls through D, A/C#, B minor, and G, turns on E minor and A, and lands on D just as the end card
+comes up, then rings out. The tempo is set so that landing happens on time for however long the read runs.
 
 It's played smoothly (Adam, 2026-12-21: "clean up the song to not make it sound so choppy"). The piano's sustain pedal
 is held through each chord and changed with it, so the rolling notes ring together instead of stopping one by one. A

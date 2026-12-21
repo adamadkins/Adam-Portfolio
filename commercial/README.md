@@ -8,7 +8,8 @@ and the website) and tall (1080 by 1920, for Reels, Stories, and TikTok). This f
 An Apple-style version (a phone ringing in busy shops, few words, hard cuts) was tried the same day. Adam went back to
 this one: "Let's honestly go back to the first song and ad ... just clean up the song to not make it sound so choppy.
 Replace the $15/month thing with something about made for businesses who care ... And the end should end with the
-difference between good and great is the little things". The Apple version is in the history (commit 4798418).
+difference between good and great is the little things". After hearing that, he took the last line back out ("Take
+out the tag line at the end"). The Apple version is in the history (commit 4798418).
 
 ## How it's made
 
@@ -22,8 +23,8 @@ difference between good and great is the little things". The Apple version is in
    timings and music alone, as a preview.
 
 `make.py` cuts the picture to the read: each line starts a new part, so the cuts land between sentences. `stage.html`
-draws every frame (the footage, the screens, the words, and the last two cards) from the time alone, and `render.cjs`
-takes a picture of each one in a browser and hands them to ffmpeg. `music.py` writes the music. Each build also writes
+draws every frame (the footage, the screens, the words, and the end card) from the time alone, and `render.cjs` takes
+a picture of each one in a browser and hands them to ffmpeg. `music.py` writes the music. Each build also writes
 a `.srt` caption file with Adam's words, for Facebook, Instagram, and YouTube to show when someone has captions on.
 
 Needs ffmpeg, fluidsynth with the FluidR3 sound font, Node with Playwright, and Python with mido, numpy, and
@@ -40,10 +41,9 @@ faster-whisper.
 | 5 | Your website is ready in one to two weeks, and you get the price in writing before you pay anything. | A sign turning to "Come in! We're open", then a florist | Ready in one to two weeks / With the price in writing before you pay |
 | Sale | Through January thirtieth, Essentials and Lifetime websites are up to thirty percent off. | A groomer brushing a dog, slowed down | Up to 30% off / Essentials and Lifetime websites, through January 30 |
 | 6 | To get started, go to tlt-studios.com. | The studio's mark, name, and address | Websites from $500 / Ashland, Kentucky (and the sale, in the sale version) |
-| 7 | The difference between good and great is the little things. | His line, big, with tlt-studios.com under it | The same |
 
 Part 4 was "If you want online booking or a rewards card, those are fifteen dollars a month" until Adam asked for a
-line about businesses that care. The music lands on its last chord as part 7 starts.
+line about businesses that care. The music lands on its last chord as the end card comes up.
 
 The words on screen are short titles in Newsreader (the site's serif) with a smaller line in Schibsted Grotesk, not a
 running transcript (Adam, 2026-12-21: "I do not like the caption style text or font. That's not how a real ad looks").
@@ -90,7 +90,6 @@ permission and they don't guarantee it, which is a risk in a paid ad.
 - 30 seconds or a little over, in both shapes, with titles on screen and his full words in a caption file.
 - The script's wording, and saying "I" since it's his voice. "I make them for businesses that care about the details
   as much as I do" for part 4, and "Made for businesses that care" on screen.
-- His last line on its own card after the address card, with the address under it, and the music landing there.
 - The footage and which client sites are shown (Wonderfully Made and Porter, not Chasing 606, whose hero shows a deer
   he took), and two florists wrapping a bouquet for part 4.
 - The music at one steady level under his voice.

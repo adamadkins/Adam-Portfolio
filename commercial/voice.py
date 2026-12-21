@@ -32,9 +32,8 @@ SCRIPT = {
     'time': 'your website is ready in one to two weeks and you get the price in writing before you pay anything',
     'sale': 'through january thirtieth essentials and lifetime websites are up to thirty percent off',
     'start': 'to get started go to tlt studios dot com',
-    'close': 'the difference between good and great is the little things',
 }
-ORDER = ['hi', 'build', 'price', 'care', 'time', 'start', 'close']
+ORDER = ['hi', 'build', 'price', 'care', 'time', 'start']
 PRE, POST, MAX_GAP, MIN_GAP = .12, .22, .5, .36
 
 
@@ -164,7 +163,7 @@ def main():
     if not takes:
         sys.exit('No full take found. ' + report[0])
     for n, (sc, i, spans) in enumerate(takes):
-        a, b = spans['hi'][0], spans['close'][1]
+        a, b = spans['hi'][0], spans['start'][1]
         report.append(f"Take {n + 1} at {words[a]['start']:.1f}s, {words[b]['end'] - words[a]['start']:.1f}s long, "
                       f"{sc:.0%} like the script: " + ' '.join(w['w'] for w in words[a:b + 1]))
     best = max(takes, key=lambda t: (round(t[0], 2), t[1]))
@@ -172,7 +171,7 @@ def main():
     _, _, spans = best
     timings = assemble(audio, words, spans, ORDER, os.path.join(out, 'voice.wav'))
     json.dump(timings, open(os.path.join(out, 'timings.json'), 'w'), indent=1)
-    report.append(f"Regular version: {timings['close'][1]:.1f}s of talking.")
+    report.append(f"Regular version: {timings['start'][1]:.1f}s of talking.")
 
     sales = []
     for n, i in enumerate(sale_at):
@@ -184,10 +183,10 @@ def main():
         sc, i, span = max(sales, key=lambda t: (round(t[0], 2), t[1]))
         report.append(f"Sale line: {len(sales)} found, using the one at {words[span[0]]['start']:.1f}s ({sc:.0%}).")
         both = dict(spans, sale=span)
-        keys = ['hi', 'build', 'price', 'care', 'time', 'sale', 'start', 'close']
+        keys = ['hi', 'build', 'price', 'care', 'time', 'sale', 'start']
         timings = assemble(audio, words, both, keys, os.path.join(out, 'voice-sale.wav'))
         json.dump(timings, open(os.path.join(out, 'timings-sale.json'), 'w'), indent=1)
-        report.append(f"Sale version: {timings['close'][1]:.1f}s of talking.")
+        report.append(f"Sale version: {timings['start'][1]:.1f}s of talking.")
     else:
         report.append('No sale line found.')
     open(os.path.join(out, 'report.txt'), 'w').write('\n'.join(report) + '\n')

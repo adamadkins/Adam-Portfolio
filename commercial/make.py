@@ -30,7 +30,6 @@ LINES = [
     ('time', 19, ["Your website is ready|in one to two weeks,", "and you get|the price in writing", "before you pay anything."]),
     ('sale', 14, ["Through January 30,|Essentials and Lifetime", "websites are|up to 30% off."]),
     ('start', 9, ["To get started,|go to tlt-studios.com."]),
-    ('close', 10, ["The difference between|good and great", "is the little things."]),
 ]
 
 # Pexels clips: id, the file to download, where to start in it, where to center a tall crop (0 left, 1 right), and
@@ -46,7 +45,7 @@ SHOTS = {
     'smile': ('5405543', 'uhd_3840_2160_25fps', 4.0, .45, {}),
     'dog': ('19154584', 'hd_1920_1080_60fps', 0.5, .50, {'slow': 2}),
 }
-HOLD = 2.4  # the last card stays up this long after the last word
+HOLD = 2.6  # the end card stays up this long after the last word
 
 # The words on screen: a big line and a small one, at the moments that matter. Adam's full words go in the .srt.
 TITLES = {
@@ -80,7 +79,7 @@ def plan_for(times, sale, shape='wide'):
     cut = {}
     for a, b in zip(keys, keys[1:]):
         cut[(a, b)] = (times[a][1] + times[b][0]) / 2
-    total = times['close'][1] + HOLD
+    total = times['start'][1] + HOLD
     after_time = 'sale' if sale else 'start'
     scenes = []
 
@@ -100,8 +99,7 @@ def plan_for(times, sale, shape='wide'):
     if sale:
         foot('dog', b, cut[('sale', 'start')])
         b = cut[('sale', 'start')]
-    scenes.append({'kind': 'end', 'start': b, 'end': cut[('start', 'close')]})
-    scenes.append({'kind': 'close', 'start': cut[('start', 'close')], 'end': total})
+    scenes.append({'kind': 'end', 'start': b, 'end': total})
 
     def scene(kind):
         return next(s for s in scenes if s['kind'] == kind)
@@ -136,7 +134,7 @@ def plan_for(times, sale, shape='wide'):
             captions.append({'text': c, 'start': round(at, 3), 'end': round(end, 3)})
             at += span
     return {'scenes': scenes, 'captions': captions, 'supers': supers, 'total': total, 'sale': sale,
-            'talk': [times['hi'][0], times['close'][1]]}
+            'talk': [times['hi'][0], times['start'][1]]}
 
 
 def srt(plan, path):
@@ -204,7 +202,7 @@ def loudness(path):
 
 def mix(work, plan, voice, video, out):
     total = plan['total']
-    land = next(s['start'] for s in plan['scenes'] if s['kind'] == 'close')
+    land = next(s['start'] for s in plan['scenes'] if s['kind'] == 'end')
     song = os.path.join(work, 'music.wav')
     music.make(land, total, song)
     level = loudness(song)
