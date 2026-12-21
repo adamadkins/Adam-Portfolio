@@ -13,7 +13,7 @@ out the tag line at the end"). The Apple version is in the history (commit 47984
 
 ## How it's made
 
-1. Adam reads `script.md` into his phone and sends the recording.
+1. Adam records his read on the recorder page (below), or reads `script.md` into his phone and sends the recording.
 2. `voice.py <recording> <folder>` listens to it (faster-whisper's small English model, on this machine), finds each
    full take, keeps the one closest to the script (the later one when two are about as close), evens out the pauses,
    and writes `voice.wav` and `timings.json`, plus `voice-sale.wav` and `timings-sale.json` when the sale line was
@@ -29,6 +29,27 @@ a `.srt` caption file with Adam's words, for Facebook, Instagram, and YouTube to
 
 Needs ffmpeg, fluidsynth with the FluidR3 sound font, Node with Playwright, and Python with mido, numpy, and
 faster-whisper.
+
+### Recording the voice
+
+Adam: "There has to be a better way" (than Voice Memos and sending a file), then "And I could read it while the video
+plays?". So there's a recorder page at games.tlt-studios.com/record/ (in the Client-Portal repository:
+`games/public/record/` and `games/src/record.js`). It plays the commercial without sound, shows each line big under it
+as its part comes on (cued from a stand-in read, a little early), and records his whole read on the phone. He listens
+back, records again if he wants, then reads the sale line on its own and taps Send. Each take goes to the studio's R2
+bucket under `commercial/voice/` (`main-…`, `sale-…`, or `file-…` for a recording he already had). It also takes a
+Voice Memo or video file instead.
+
+Only the private link opens it: the link's key comes after the `#`, and only the key's sha-256 is in `record.js` (a new
+key means a new hash there). To fetch the takes:
+
+    curl -H "x-record-key: $KEY" https://games.tlt-studios.com/api/record/takes
+    curl -H "x-record-key: $KEY" -o main.m4a https://games.tlt-studios.com/api/record/takes/<name>
+
+Then put the read and the sale line into one file (`ffmpeg -i main.m4a -i sale.m4a -filter_complex
+"[0:a][1:a]concat=n=2:v=0:a=1" both.wav`) and give it to `voice.py` as usual. The guide video is `make.py`'s wide
+picture without sound, at 640 by 360 (`ffmpeg -i <name>-wide-picture.mp4 -an -vf scale=640:360 -crf 30`); remake it
+and the line times in the page's `CUES` if the cut changes a lot.
 
 ## What's in it
 
@@ -105,3 +126,5 @@ permission and they don't guarantee it, which is a risk in a paid ad.
 - The bakery shown without a label, as in the games ad.
 - The music at one steady level under his voice.
 - A version with the grand opening sale line, to use until January 30, 2027.
+- The recorder page: on the games site, linked from nowhere, opened with a private link; the sale line recorded
+  separately with a Skip; and the takes kept in R2 rather than emailed.

@@ -22,13 +22,18 @@ ends, and the regular version leaves it out.
 
 > Through January thirtieth, Essentials and Lifetime websites are up to thirty percent off.
 
-## Recording it on your phone
+## Recording it
+
+Open the recorder link from the chat on your phone. It plays the commercial without sound and shows each line as its
+part comes on. Tap Start recording, read along, then tap Stop. Listen back, record it again if you want, then do the
+sale line and tap Send. It comes straight to me.
+
+Tips for a clean recording:
 
 1. Find a quiet room with soft things in it. A closet full of clothes is perfect; a kitchen or bathroom echoes.
-2. Open Voice Memos. Hold the phone about a hand's width from your mouth, a little off to the side.
-3. Read the whole script three times in one recording, with a few seconds of quiet between takes. Then read the sale
-   line twice.
-4. Send the recording here, the same way you sent the screen recording. If the app won't take the audio file, a screen
-   recording or a video with the camera covered works too. Only the sound is used.
+2. Hold the phone about a hand's width from your mouth, a little off to the side.
+
+If the page won't record, use Voice Memos instead: read the whole script a couple of times in one recording, then the
+sale line twice, and send the file from the page's "Already recorded it?" link.
 
 I'll pick the best take, clean up the sound, and fit the picture to how you read it.
