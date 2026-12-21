@@ -21,8 +21,7 @@ draws every frame (the footage, the screens, the words, and the end card) from t
 a picture of each one in a browser and hands them to ffmpeg. `music.py` writes the music. Each build also writes a
 `.srt` caption file with Adam's words, for Facebook, Instagram, and YouTube to show when someone has captions on.
 
-Needs ffmpeg, Node with Playwright, Python with numpy, mido, and faster-whisper, and fluidsynth with the FluidR3 sound
-font (`apt-get install fluidsynth fluid-soundfont-gm`).
+Needs ffmpeg, Node with Playwright, and Python with numpy, scipy, and faster-whisper.
 
 ## What's in it
 
@@ -61,9 +60,14 @@ as clients, and nothing shows a shop's name, a logo, or a child.
 
 ## Music
 
-Written for this in `music.py` (piano, strings, and bass, in D major, landing on the end card), so there's no license to
-check and nothing for YouTube or Facebook to flag. Free music libraries were looked at and passed over: Pixabay's terms
-say a commercial use "likely" needs more permission and they don't guarantee it, which is a risk in a paid ad.
+Made from scratch in `music.py`, so there's no license to check and nothing for YouTube or Facebook to flag. The first
+version played notes through General MIDI's built-in piano and strings, and Adam: "very uhhh robotic and happy like
+it's made for a slideshow of pictures of my grandma", then "Just don't make it sound so choppy". This one builds its own
+sounds (a slow-swelling pad, an FM electric piano whose notes ring into the next chord, a held bass, and a soft swung
+beat from the third bar) on mellow seventh and ninth chords in D, and lands on Dmaj9 with the end card. Every note
+overlaps the next; measured against the first version, its level dips below its usual loudness an eighth as often.
+Free music libraries were looked at and passed over: Pixabay's terms say a commercial use "likely" needs more
+permission and they don't guarantee it, which is a risk in a paid ad.
 
 ## Decided for Adam (confirm)
 
@@ -72,5 +76,5 @@ say a commercial use "likely" needs more permission and they don't guarantee it,
 - The footage and which client sites are shown (Wonderfully Made and Porter, not Chasing 606, whose hero shows a deer
   he took).
 - Showing the booking and rewards pages from the made-up shops, marked "Example shops".
-- Original music under the voice, ducking while he talks.
+- Original music under the voice, ducking while he talks: about 74 beats a minute, with a soft beat from the third bar.
 - A version with the grand opening sale line, to use until January 30, 2027.

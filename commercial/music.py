@@ -1,113 +1,214 @@
 #!/usr/bin/env python3
-"""The commercial's music: a quiet piano, strings, and bass piece written here, so there's nothing to license.
+"""The commercial's music, made here from scratch so there's nothing to license.
 
-It's in D major, rolls through D, A/C#, B minor, and G, turns on E minor and A, and lands on D just as the end card
-comes up, then rings out. The tempo is set so that landing happens on time for however long the read runs.
+The first try played notes through General MIDI's built-in piano and strings, and Adam heard it right away: "very
+uhhh robotic and happy like it's made for a slideshow of pictures of my grandma", then "Just don't make it sound so
+choppy". So this one builds its own sounds and keeps everything flowing:
+
+- a warm pad that swells into each chord and lets go slowly, so chords melt into each other,
+- a soft electric piano (two-operator FM, like a Rhodes) whose notes ring until well after the next chord starts,
+- a round bass that holds its notes,
+- and a quiet, unhurried beat (a soft kick, a brushy snare, a swung hi-hat) that comes in on the third bar.
+
+The chords are sevenths and ninths in D (Dmaj9, Bm9, Gmaj9, A13sus), mellow rather than sunny, and the last one
+before the end card resolves to Dmaj9 as the end card comes up, then rings out. The tempo is set from the read's
+length so that landing is on time (eight bars before it, so usually 70 to 95 beats a minute).
 
     python3 music.py <end card starts, seconds> <total seconds> <out.wav>
-
-Needs fluidsynth and the FluidR3 General MIDI sound font (apt: fluidsynth fluid-soundfont-gm) and mido (pip).
 """
-import random
 import subprocess
 import sys
 
-import mido
+import numpy as np
+from scipy.signal import butter, fftconvolve, sosfilt
 
-FONT = '/usr/share/sounds/sf2/FluidR3_GM.sf2'
-TICKS = 480
+RATE = 48000
+rng = np.random.default_rng(11)
 
-# Each chord: the bass note, then the piano's notes from low to high (MIDI numbers).
 CHORDS = {
-    'D': (38, [50, 57, 62, 66, 69]),
-    'A/C#': (37, [49, 57, 61, 64, 69]),
-    'Bm': (35, [47, 54, 59, 62, 66]),
-    'G': (43, [43, 50, 55, 59, 62]),
-    'Em7': (40, [52, 59, 62, 67, 71]),
-    'A': (33, [45, 57, 61, 64, 69]),
+    #          bass   electric piano          pad
+    'Dmaj9': (38, [54, 57, 61, 64], [64, 66, 69]),
+    'Bm9': (35, [57, 61, 62, 66], [61, 66, 69]),
+    'Gmaj9': (43, [54, 57, 59, 62], [62, 66, 69]),
+    'A13sus': (45, [55, 59, 62, 66], [62, 66, 71]),
 }
-PAD = {'D': [62, 66, 69], 'A/C#': [61, 64, 69], 'Bm': [59, 62, 66], 'G': [59, 62, 67], 'Em7': [59, 62, 67], 'A': [61, 64, 69]}
-# The bass's second note in each bar.
-FIFTH = {'D': 45, 'A/C#': 40, 'Bm': 42, 'G': 38, 'Em7': 47, 'A': 40}
-# Single notes on top, one every two bars, for a little tune.
-TOP = {'D': 74, 'A/C#': 73, 'Bm': 74, 'G': 71, 'Em7': 71, 'A': 76}
+LOOP = ['Dmaj9', 'Bm9', 'Gmaj9', 'A13sus']
+LAND = (38, [54, 57, 61, 64, 69], [64, 66, 69, 73])
 
 
-def progression(bars):
-    loop = ['D', 'A/C#', 'Bm', 'G']
-    body = [loop[i % 4] for i in range(bars - 2)]
-    return body + ['Em7', 'A']
+def hz(n):
+    return 440.0 * 2 ** ((n - 69) / 12)
 
 
-def write(end_at, total, path_mid):
-    bars = max(6, round(end_at / 2.45))
-    bpm = bars * 4 * 60 / end_at
-    rnd = random.Random(7)
-    mid = mido.MidiFile(ticks_per_beat=TICKS)
-    events = {ch: [] for ch in (0, 1, 2)}
+def filt(x, kind, freq, order=2):
+    sos = butter(order, freq, btype=kind, fs=RATE, output='sos')
+    return sosfilt(sos, x, axis=0)
 
-    def note(ch, n, at, length, vel):
-        jitter = rnd.randint(-8, 8) if ch == 0 else 0
-        start = max(0, int(at) + jitter)
-        events[ch].append((start, 'on', n, max(1, min(127, vel))))
-        events[ch].append((start + int(length), 'off', n, 0))
 
-    beat, bar = TICKS, TICKS * 4
-    chords = progression(bars)
+def env(n, attack, release):
+    """Rises over `attack`, holds, and falls over `release` at the end, on smooth curves."""
+    e = np.ones(n)
+    a = min(n, max(1, int(attack * RATE)))
+    r = min(n, max(1, int(release * RATE)))
+    e[:a] = np.sin(np.linspace(0, np.pi / 2, a)) ** 2
+    e[n - r:] *= np.cos(np.linspace(0, np.pi / 2, r)) ** 2
+    return e
+
+
+class Track:
+    def __init__(self, seconds):
+        self.n = int(seconds * RATE)
+        self.buses = {k: np.zeros((self.n, 2)) for k in ('pad', 'keys', 'bass', 'drums')}
+
+    def add(self, bus, at, sig, pan=0.0):
+        i = int(at * RATE)
+        if i >= self.n:
+            return
+        sig = sig[:self.n - i]
+        left, right = np.cos((pan + 1) * np.pi / 4), np.sin((pan + 1) * np.pi / 4)
+        self.buses[bus][i:i + len(sig), 0] += sig * left
+        self.buses[bus][i:i + len(sig), 1] += sig * right
+
+
+def pad_note(freq, length):
+    """Three slightly detuned soft waves, swelling in and letting go slowly."""
+    n = int(length * RATE)
+    t = np.arange(n) / RATE
+    out = np.zeros(n)
+    for cents, amp in ((-6, .5), (0, .7), (7, .5)):
+        f = freq * 2 ** (cents / 1200)
+        phase = rng.uniform(0, 2 * np.pi)
+        # A triangle-like tone: odd harmonics falling off fast, so it's warm, never buzzy.
+        for k, h in ((1, 1.0), (3, 1 / 9), (5, 1 / 25), (7, 1 / 49)):
+            out += amp * h * np.sin(2 * np.pi * f * k * t + phase * k)
+    drift = 1 + .08 * np.sin(2 * np.pi * .23 * t + rng.uniform(0, 6))
+    return out * drift * env(n, .9, 1.6)
+
+
+def keys_note(freq, length, vel):
+    """A soft electric piano: a sine bent by another sine whose pull fades, plus a faint tine at the start."""
+    n = int(length * RATE)
+    t = np.arange(n) / RATE
+    index = (1.1 * vel) * np.exp(-t * 2.2) + .15
+    body = np.sin(2 * np.pi * freq * t + index * np.sin(2 * np.pi * freq * t))
+    tine = .05 * vel * np.sin(2 * np.pi * freq * 7 * t) * np.exp(-t * 18)
+    return (body + tine) * np.exp(-t * .55) * vel * env(n, .006, .9)
+
+
+def bass_note(freq, length):
+    n = int(length * RATE)
+    t = np.arange(n) / RATE
+    tone = np.sin(2 * np.pi * freq * t) + .32 * np.sin(4 * np.pi * freq * t) + .08 * np.sin(6 * np.pi * freq * t)
+    return tone * (.75 + .25 * np.exp(-t * 3)) * env(n, .03, .45)
+
+
+def kick(vel):
+    n = int(.45 * RATE)
+    t = np.arange(n) / RATE
+    f = 46 + 64 * np.exp(-t * 28)
+    return np.sin(2 * np.pi * np.cumsum(f) / RATE) * np.exp(-t * 7.5) * vel * env(n, .002, .05)
+
+
+def snare(vel):
+    n = int(.5 * RATE)
+    t = np.arange(n) / RATE
+    noise = filt(rng.standard_normal(n), 'bandpass', [900, 5200])
+    body = np.sin(2 * np.pi * 185 * t) * np.exp(-t * 30) * .5
+    return (noise * np.exp(-t * 13) * .55 + body) * vel * env(n, .003, .1)
+
+
+def hat(vel):
+    n = int(.12 * RATE)
+    t = np.arange(n) / RATE
+    return filt(rng.standard_normal(n), 'highpass', 6500) * np.exp(-t * 45) * vel
+
+
+def reverb(seconds=2.4):
+    """A room made of decaying noise that darkens as it fades, like a plate."""
+    n = int(seconds * RATE)
+    t = np.arange(n) / RATE
+    ir = rng.standard_normal((n, 2)) * np.exp(-t * 6.9 / seconds)[:, None]
+    ir = filt(ir, 'lowpass', 5200)
+    ir[:int(.012 * RATE)] = 0  # a short gap before the room answers
+    return ir / np.sqrt((ir ** 2).sum(axis=0))
+
+
+def make_song(end_at, total):
+    bars = 4 * max(1, round(end_at / (4 * 2.8)))
+    bar = end_at / bars
+    beat = bar / 4
+    song = Track(total + 4)
+    chords = [LOOP[i % 4] for i in range(bars)]
     for i, name in enumerate(chords):
         at = i * bar
-        bass, tones = CHORDS[name]
-        # Piano: a rolling eighth-note pattern, softer at the start.
-        pattern = [0, 1, 2, 3, 4, 3, 2, 1]
-        lift = min(1, (i + 1) / 3)
-        for k, idx in enumerate(pattern):
-            vel = int((44 + (8 if k in (0, 4) else 0) + rnd.randint(-4, 4)) * (.8 + .2 * lift))
-            note(0, tones[idx], at + k * beat // 2, beat * .9, vel)
-        if i % 2 == 0 and i >= 2:
-            note(0, TOP[name], at, beat * 3.6, 50)
-        # Strings come in on the second bar, bass on the third.
-        if i >= 1:
-            for n in PAD[name]:
-                note(1, n, at, bar - 10, 34 + min(10, i * 2))
+        bass, keys, pad = CHORDS[name]
+        # Pad: each chord swells in a little before the bar and overlaps the next one.
+        for k, n in enumerate(pad):
+            song.add('pad', max(0, at - .25), pad_note(hz(n), bar + 1.8) * .11, pan=(-.5, 0, .5)[k % 3])
+        # Keys: the chord rolled gently on the one, and the top three again, softer, on the "and" of three.
+        for k, n in enumerate(keys):
+            vel = .62 + rng.uniform(-.06, .06) - (.18 if i < 2 else 0)
+            song.add('keys', at + .014 * k + rng.uniform(0, .008), keys_note(hz(n), bar + 1.4, vel) * .16,
+                     pan=-.25 + .17 * k)
+        for k, n in enumerate(keys[1:]):
+            vel = .38 + rng.uniform(-.05, .05) - (.12 if i < 2 else 0)
+            song.add('keys', at + 2.5 * beat + .012 * k + rng.uniform(0, .01), keys_note(hz(n), bar * .5 + 1.2, vel) * .16,
+                     pan=-.1 + .15 * k)
+        # Bass from the third bar: the root, held, then a step toward the next chord on four.
         if i >= 2:
-            note(2, bass, at, beat * 1.8, 74)
-            note(2, FIFTH[name], at + beat * 2, beat * 1.8, 64)
-    # The landing: D, rolled up and held to the end.
-    at = len(chords) * bar
-    hold = int((total - end_at) * bpm / 60 * TICKS) + TICKS
-    for k, n in enumerate([50, 57, 62, 66, 69, 74]):
-        note(0, n, at + k * 40, hold, 56 - k * 2)
-    for n in PAD['D']:
-        note(1, n, at, hold, 40)
-    note(2, 38, at, hold, 74)
+            nxt = CHORDS[chords[i + 1]][0] if i + 1 < len(chords) else LAND[0]
+            song.add('bass', at, bass_note(hz(bass), 3.5 * beat + .3) * .24)
+            step = bass + (2 if nxt > bass else -2) if abs(nxt - bass) > 2 else bass
+            song.add('bass', at + 3.5 * beat, bass_note(hz(step), .5 * beat + .35) * .17)
+        # Beat: hats from the third bar, kick and snare from the fifth, all soft, the off-beats a touch late.
+        if i >= 2:
+            for e in range(8):
+                swing = .16 * beat if e % 2 else 0
+                vel = (.5 if e % 2 == 0 else .32) * (1 + rng.uniform(-.15, .15))
+                song.add('drums', at + e * beat / 2 + swing + rng.uniform(-.004, .004), hat(vel) * .05, pan=.3)
+        if i >= 4:
+            for b, v in ((0, 1.0), (2.5, .7)):
+                song.add('drums', at + b * beat + rng.uniform(0, .006), kick(v) * .42)
+            for b in (1, 3):
+                song.add('drums', at + b * beat + .012 + rng.uniform(0, .01), snare(.9 + rng.uniform(-.1, .1)) * .12,
+                         pan=-.1)
+    # The landing: Dmaj9 rolled slowly, everything held to the end.
+    hold = total - end_at + 2.5
+    bass, keys, pad = LAND
+    for k, n in enumerate(pad):
+        song.add('pad', end_at - .3, pad_note(hz(n), hold) * .11, pan=(-.5, 0, .5, -.2)[k])
+    for k, n in enumerate(keys):
+        song.add('keys', end_at + .03 * k, keys_note(hz(n), hold, .6) * .17, pan=-.3 + .15 * k)
+    song.add('bass', end_at, bass_note(hz(bass), hold) * .24)
+    song.add('drums', end_at, kick(.7) * .35)
 
-    programs = {0: 0, 1: 49, 2: 32}  # piano, slow strings, acoustic bass
-    volumes = {0: 100, 1: 70, 2: 78}
-    for ch in (0, 1, 2):
-        track = mido.MidiTrack()
-        mid.tracks.append(track)
-        if ch == 0:
-            track.append(mido.MetaMessage('set_tempo', tempo=mido.bpm2tempo(bpm)))
-        track.append(mido.Message('program_change', channel=ch, program=programs[ch]))
-        track.append(mido.Message('control_change', channel=ch, control=7, value=volumes[ch]))
-        track.append(mido.Message('control_change', channel=ch, control=91, value=70))
-        now = 0
-        for t, kind, n, vel in sorted(events[ch], key=lambda e: (e[0], e[1] == 'on')):
-            msg = 'note_on' if kind == 'on' else 'note_off'
-            track.append(mido.Message(msg, channel=ch, note=n, velocity=vel, time=t - now))
-            now = t
-    mid.save(path_mid)
-    return bpm
+    room = reverb()
+    mix = np.zeros((song.n, 2))
+    sends = {'pad': (.9, .35), 'keys': (1.0, .28), 'bass': (1.0, 0), 'drums': (1.0, .12)}
+    for name, (dry, wet) in sends.items():
+        sig = song.buses[name]
+        if name == 'pad':
+            sig = filt(sig, 'lowpass', 2400)
+        if name == 'keys':
+            sig = filt(sig, 'lowpass', 6000)
+        mix += sig * dry
+        if wet:
+            for c in (0, 1):
+                mix[:, c] += fftconvolve(sig[:, c], room[:, c])[:song.n] * wet
+    mix = filt(mix, 'highpass', 32)
+    # Gentle glue: a soft curve on the loudest moments, then a level with room to spare.
+    mix = np.tanh(mix * 1.4) / 1.4
+    mix = mix[:int(total * RATE)]
+    fade = int(1.4 * RATE)
+    mix[-fade:] *= np.cos(np.linspace(0, np.pi / 2, fade))[:, None] ** 2
+    return mix / (np.abs(mix).max() + 1e-9) * .7, 60 / beat
 
 
 def make(end_at, total, out_wav):
-    path_mid = out_wav[:-4] + '.mid'
-    bpm = write(end_at, total, path_mid)
-    raw = out_wav[:-4] + '-raw.wav'
-    subprocess.run(['fluidsynth', '-ni', '-q', '-r', '48000', '-g', '0.5', '-F', raw, FONT, path_mid], check=True)
-    # Trim to the commercial's length and fade the last second.
-    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', raw, '-t', f'{total:.3f}',
-                    '-af', f'afade=t=out:st={total - 1.2:.3f}:d=1.2', out_wav], check=True)
+    mix, bpm = make_song(end_at, total)
+    pcm = (mix * 32767).astype('<i2').tobytes()
+    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 's16le', '-ar', str(RATE), '-ac', '2', '-i', '-',
+                    out_wav], input=pcm, check=True)
     return bpm
 
 
