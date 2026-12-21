@@ -113,6 +113,11 @@ and its level swings about a quarter less from moment to moment than the first v
 Under his voice the music sits at one steady level about 9 LU below him, a little louder before he starts and after
 he's done. It doesn't duck and swell between sentences.
 
+His voice is cleaned up with steady gains (`voice_chain()` in `make.py`): his phone recorded it quiet (about -44 LUFS),
+so it's brought up first, then the rumble is cut, the hiss turned down, a gentle gate lowers the room between sentences
+by up to 10 dB, a compressor evens out the words, and one more gain sets it to -16 LUFS. ffmpeg's automatic leveling
+was tried first on his read, and it pulled the room up between sentences and let some words sink under the music.
+
 Free music libraries were looked at and passed over: Pixabay's terms say a commercial use "likely" needs more
 permission and they don't guarantee it, which is a risk in a paid ad.
 

@@ -209,11 +209,25 @@ def render(work, plan, shape, out):
     run('node', os.path.join(HERE, 'render.cjs'), path, shape, work, out)
 
 
-def loudness(path):
-    """A file's overall loudness in LUFS, as ffmpeg measures it."""
-    err = subprocess.run(['ffmpeg', '-nostdin', '-hide_banner', '-i', path, '-af', 'loudnorm=print_format=json',
-                          '-f', 'null', '-'], capture_output=True, text=True, check=True).stderr
+def loudness(path, chain=None):
+    """A file's overall loudness in LUFS, as ffmpeg measures it (after the filters in `chain`, if given)."""
+    af = f'{chain},loudnorm=print_format=json' if chain else 'loudnorm=print_format=json'
+    err = subprocess.run(['ffmpeg', '-nostdin', '-hide_banner', '-i', path, '-af', af, '-f', 'null', '-'],
+                         capture_output=True, text=True, check=True).stderr
     return float(json.loads(err[err.rindex('{'):])['input_i'])
+
+
+def voice_chain(voice):
+    """His read, cleaned up and set to VOICE. A phone records it quiet (his came in at -44 LUFS), so one steady gain
+    brings it up first; then the low rumble is cut, the room's hiss turned down, a gentle gate lowers the room between
+    sentences (by 10 dB at most, so nothing sounds cut off), a compressor evens out the words, and one more steady gain
+    sets the level. Steady gains, not loudnorm's automatic leveling: that pulled the room up between his sentences and
+    let some words sink under the music (Adam's first read, 2026-12-21)."""
+    pre = -24 - loudness(voice)
+    clean = (f'volume={pre:.2f}dB,highpass=f=80,afftdn=nf=-45:nr=18,'
+             'agate=threshold=0.0126:ratio=2:range=0.3:attack=10:release=250,'
+             'acompressor=threshold=-30dB:ratio=3:attack=5:release=150:makeup=1')
+    return f'{clean},volume={VOICE - loudness(voice, clean):.2f}dB,alimiter=limit=0.84:level=false'
 
 
 def mix(work, plan, voice, video, out):
@@ -229,8 +243,7 @@ def mix(work, plan, voice, video, out):
         a, b, c, d = max(0, start - .35), start, stop + .2, stop + 1.4
         under, up = UNDER - level, ALONE - UNDER
         rise = f"if(lt(t,{a:.3f}),1,if(lt(t,{b:.3f}),({b:.3f}-t)/{b - a:.3f},if(lt(t,{c:.3f}),0,if(lt(t,{d:.3f}),(t-{c:.3f})/{d - c:.3f},1))))"
-        graph = ('[1:a]highpass=f=80,afftdn=nf=-30,acompressor=threshold=-20dB:ratio=3:attack=5:release=120:makeup=2,'
-                 f'loudnorm=I={VOICE}:TP=-1.5:LRA=7,aformat=sample_rates=48000:channel_layouts=stereo,apad=whole_dur={total:.3f}[v];'
+        graph = (f'[1:a]{voice_chain(voice)},aformat=sample_rates=48000:channel_layouts=stereo,apad=whole_dur={total:.3f}[v];'
                  f"[2:a]volume=volume='pow(10,({under:.2f}+{up:.2f}*{rise})/20)':eval=frame,"
                  'aformat=sample_rates=48000:channel_layouts=stereo[m];'
                  '[v][m]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.89[a]')
