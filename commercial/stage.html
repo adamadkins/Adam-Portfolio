@@ -152,19 +152,27 @@ window.renderAt = t => {
   if (sc.kind === 'sites') {
     const room = $('#sites');
     const panel = $('.panel', room), phone = $('.phone', room);
+    // The bakery plays from its own recorded frames (bakery.cjs), already scrolling.
+    const bakery = (img, from) => {
+      const b = sc.bakery, i = clamp(Math.floor((local - from) * 30 + 1e-6), 0, b.frames - 1);
+      show(img, `${b.dir}/${String(i + 1).padStart(4, '0')}.jpg`);
+      img.style.transform = 'none';
+    };
     if (shape === 'wide') {
       show($('img', panel), '/repo/commercial/screens/wonderfully-desktop.jpg');
-      show($('img', phone), '/repo/commercial/screens/porter-phone.jpg');
       rise(panel, local, 80); rise(phone, local - .12, 120);
       scroll($('img', panel), panel, local, dur, 1.1);
-      scroll($('img', phone), $('.screen', phone), local, dur, 1.2);
+      bakery($('img', phone), 0);
     } else {
       panel.style.display = 'none';
       const half = dur / 2, second = local >= half;
       const img = $('img', phone);
-      show(img, second ? '/repo/commercial/screens/porter-phone.jpg' : '/repo/commercial/screens/wonderfully-phone.jpg');
       rise(phone, second ? local - half + .55 : local, 140);
-      scroll(img, $('.screen', phone), second ? local - half : local, half, .9);
+      if (second) bakery(img, half);
+      else {
+        show(img, '/repo/commercial/screens/wonderfully-phone.jpg');
+        scroll(img, $('.screen', phone), local, half, .9);
+      }
     }
   }
 

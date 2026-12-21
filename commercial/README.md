@@ -36,7 +36,7 @@ faster-whisper.
 |---|---|---|---|
 | 1 | Hi, I'm Adam Adkins. | Latte art being poured | Adam Adkins / The Little Things Studios |
 | 2 | I build websites for local businesses around Ashland, Kentucky. | A barber, a florist, a groomer, a mechanic | Websites for local businesses / Ashland, Kentucky |
-| 3 | A website starts at five hundred dollars, paid once, with no monthly subscription. | Wonderfully Made and Porter Property Maintenance, live, scrolling | From $500 / Paid once, with no monthly subscription |
+| 3 | A website starts at five hundred dollars, paid once, with no monthly subscription. | Wonderfully Made, live, scrolling, and the bakery's site on a phone | From $500 / Paid once, with no monthly subscription |
 | 4 | I make them for businesses that care about the details as much as I do. | Two florists wrapping a bouquet | Made for businesses that care / About the details as much as I do |
 | 5 | Your website is ready in one to two weeks, and you get the price in writing before you pay anything. | A sign turning to "Come in! We're open", then a florist | Ready in one to two weeks / With the price in writing before you pay |
 | Sale | Through January thirtieth, Essentials and Lifetime websites are up to thirty percent off. | A groomer brushing a dog, slowed down | Up to 30% off / Essentials and Lifetime websites, through January 30 |
@@ -48,9 +48,14 @@ line about businesses that care. The music lands on its last chord as the end ca
 The words on screen are short titles in Newsreader (the site's serif) with a smaller line in Schibsted Grotesk, not a
 running transcript (Adam, 2026-12-21: "I do not like the caption style text or font. That's not how a real ad looks").
 
-The client sites are pictures of the live sites, taken with `capture` in a browser and saved in `screens/`. Retake them
-if a site changes. Wonderfully Made's page goes no further than its first two screens (a family photo with a child is
-further down).
+Wonderfully Made is a picture of the live site, taken with `capture` in a browser and saved in `screens/`. Retake it if
+the site changes. Its page goes no further than its first two screens (a family photo with a child is further down).
+
+The phone shows Hollis Bakery, the made-up bakery the studio built for its ad on Little Things Games (Client-Portal
+`games/public/ad/hollis/`), in place of Porter Property Maintenance (Adam, 2026-12-21: "can you put our bakery on there
+instead of Porter Property Maintenance"). `bakery.cjs` records it scrolling on a phone a frame at a time from
+games.tlt-studios.com/ad/hollis/: a moment on its name, then down into its sourdough steps, with its own fades and
+moving photos. Like in the games ad, nothing says it's made up.
 
 ## Footage
 
@@ -76,8 +81,13 @@ there's no license to check and nothing for YouTube or Facebook to flag. It's th
 called it "robotic and happy like it's made for a slideshow of pictures of my grandma", then came back to it after two
 other tries), cleaned up so it isn't choppy: the piano's sustain pedal changes with each chord so the rolling notes
 ring together, string notes carry over into the next chord instead of starting again, the bass notes run into each
-other, the tune on top holds each note for two bars, and the timing is even. Measured against the first version, its
-level swings about 40% less from moment to moment, and the bump at each chord change is about a third as big.
+other, the tune on top holds each note for two bars, and the timing is even.
+
+Then, "It's still a little harsh sounding": each instrument is recorded on its own and softened before they're mixed
+(`TONE` in `music.py`). The strings, which carried most of the bright, edgy sound, are rounded off; the piano's top end
+is taken down, with a little more room sound; the bass keeps only its low end and comes up a little. The part of the
+sound between 2.5 and 5 kHz is about 10 dB quieter than in that preview, a little darker than even the first version,
+and its level swings about a quarter less from moment to moment than the first version's.
 
 Under his voice the music sits at one steady level about 9 LU below him, a little louder before he starts and after
 he's done. It doesn't duck and swell between sentences.
@@ -90,7 +100,8 @@ permission and they don't guarantee it, which is a risk in a paid ad.
 - 30 seconds or a little over, in both shapes, with titles on screen and his full words in a caption file.
 - The script's wording, and saying "I" since it's his voice. "I make them for businesses that care about the details
   as much as I do" for part 4, and "Made for businesses that care" on screen.
-- The footage and which client sites are shown (Wonderfully Made and Porter, not Chasing 606, whose hero shows a deer
-  he took), and two florists wrapping a bouquet for part 4.
+- The footage and which sites are shown (Wonderfully Made, and the bakery in Porter's place; not Chasing 606, whose
+  hero shows a deer he took), and two florists wrapping a bouquet for part 4.
+- The bakery shown without a label, as in the games ad.
 - The music at one steady level under his voice.
 - A version with the grand opening sale line, to use until January 30, 2027.

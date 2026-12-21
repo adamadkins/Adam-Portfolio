@@ -183,10 +183,26 @@ def frames(work, scene, shape):
     scene['frames'] = len([f for f in os.listdir(folder) if f.endswith('.jpg')])
 
 
+def bakery(work, scene, shape):
+    """Records the bakery's site scrolling on a phone for the sites part (bakery.cjs), and points the scene at it. The
+    wide version shows it the whole part; the tall one, the second half."""
+    dur = (scene['end'] - scene['start']) / (2 if shape == 'tall' else 1)
+    depth = 3000 if dur >= 3.5 else 1750  # through its sourdough steps, or into them when there's less time
+    folder = os.path.join(work, 'frames', 'bakery', f'{dur + .2:.2f}-{depth}')
+    if not os.path.exists(os.path.join(folder, 'done')):
+        shutil.rmtree(folder, ignore_errors=True)
+        run('node', os.path.join(HERE, 'bakery.cjs'), folder, f'{dur + .2:.2f}', depth)
+        open(os.path.join(folder, 'done'), 'w').close()
+    scene['bakery'] = {'dir': '/cache/' + os.path.relpath(folder, work),
+                       'frames': len([f for f in os.listdir(folder) if f.endswith('.jpg')])}
+
+
 def render(work, plan, shape, out):
     for sc in plan['scenes']:
         if sc['kind'] == 'footage':
             frames(work, sc, shape)
+        if sc['kind'] == 'sites':
+            bakery(work, sc, shape)
     path = os.path.join(work, f'plan-{shape}.json')
     with open(path, 'w') as f:
         json.dump(plan, f)

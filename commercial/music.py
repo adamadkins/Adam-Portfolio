@@ -38,6 +38,15 @@ FIFTH = {'D': 45, 'A/C#': 40, 'Bm': 42, 'G': 38, 'Em7': 47, 'A': 40}
 # Single notes on top, one every two bars, for a little tune.
 TOP = {'D': 74, 'A/C#': 73, 'Bm': 74, 'G': 71, 'Em7': 71, 'A': 76}
 PIANO, STRINGS, BASS = 0, 1, 2
+STEMS = [(PIANO, 'piano'), (STRINGS, 'strings'), (BASS, 'bass')]
+# Each instrument's tone before they're mixed (Adam, 2026-12-21: "still a little harsh sounding"). General MIDI's strings
+# carry most of the bright, edgy part of the sound (1 to 5 kHz), so they're rounded off the most; the piano's hammer
+# brightness is taken down a little, and the bass keeps only its low end.
+TONE = {
+    'piano': 'highshelf=f=2200:g=-6,lowpass=f=7000',
+    'strings': 'lowpass=f=1900:p=2,highshelf=f=1200:g=-5,volume=-0.5dB',
+    'bass': 'lowpass=f=1200,volume=2dB',
+}
 
 
 def progression(bars):
@@ -107,15 +116,15 @@ def write(land_at, total, path_mid):
         note(STRINGS, n, start, at + hold - start, v)
     note(BASS, 38, at, hold, 62)
 
-    mid = mido.MidiFile(ticks_per_beat=TICKS)
+    # One file per instrument, so each can be softened on its own before they're mixed.
     programs = {PIANO: 0, STRINGS: 49, BASS: 32}  # piano, slow strings, acoustic bass
     volumes = {PIANO: 100, STRINGS: 88, BASS: 78}
-    reverb = {PIANO: 80, STRINGS: 85, BASS: 40}
-    for ch in (PIANO, STRINGS, BASS):
+    reverb = {PIANO: 95, STRINGS: 85, BASS: 40}
+    for ch, name in STEMS:
+        mid = mido.MidiFile(ticks_per_beat=TICKS)
+        mid.tracks.append(mido.MidiTrack([mido.MetaMessage('set_tempo', tempo=mido.bpm2tempo(bpm))]))
         track = mido.MidiTrack()
         mid.tracks.append(track)
-        if ch == PIANO:
-            track.append(mido.MetaMessage('set_tempo', tempo=mido.bpm2tempo(bpm)))
         track.append(mido.Message('program_change', channel=ch, program=programs[ch]))
         track.append(mido.Message('control_change', channel=ch, control=7, value=volumes[ch]))
         track.append(mido.Message('control_change', channel=ch, control=91, value=reverb[ch]))
@@ -123,18 +132,25 @@ def write(land_at, total, path_mid):
         for t, _, msg in sorted(events[ch], key=lambda e: (e[0], e[1])):
             track.append(msg.copy(time=t - now))
             now = t
-    mid.save(path_mid)
+        mid.save(f'{path_mid}-{name}.mid')
     return bpm
 
 
 def make(land_at, total, out_wav):
-    path_mid = out_wav[:-4] + '.mid'
-    bpm = write(land_at, total, path_mid)
-    raw = out_wav[:-4] + '-raw.wav'
-    subprocess.run(['fluidsynth', '-ni', '-q', '-r', '48000', '-g', '0.5', '-F', raw, FONT, path_mid], check=True)
-    # Trim to the commercial's length and fade the last second.
-    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', raw, '-t', f'{total:.3f}',
-                    '-af', f'afade=t=out:st={total - 1.2:.3f}:d=1.2', out_wav], check=True)
+    base = out_wav[:-4]
+    bpm = write(land_at, total, base)
+    inputs, chains = [], []
+    for i, (_, name) in enumerate(STEMS):
+        raw = f'{base}-{name}.wav'
+        subprocess.run(['fluidsynth', '-ni', '-q', '-r', '48000', '-g', '0.5', '-F', raw, FONT, f'{base}-{name}.mid'],
+                       check=True)
+        inputs += ['-i', raw]
+        chains.append(f'[{i}:a]{TONE[name]}[s{i}]')
+    # Each instrument's tone, then together, trimmed to the commercial's length with the last second faded.
+    graph = (';'.join(chains) + ';' + ''.join(f'[s{i}]' for i in range(len(STEMS))) +
+             f'amix=inputs={len(STEMS)}:normalize=0,atrim=0:{total:.3f},afade=t=out:st={total - 1.2:.3f}:d=1.2[out]')
+    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', *inputs, '-filter_complex', graph, '-map', '[out]', out_wav],
+                   check=True)
     return bpm
 
 
