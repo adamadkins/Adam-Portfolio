@@ -29,7 +29,7 @@ SCRIPT = {
     'build': 'i build websites for local businesses around ashland kentucky',
     'price': 'a website starts at five hundred dollars paid once with no monthly subscription',
     'extras': 'if you want online booking or a rewards card those are fifteen dollars a month',
-    'time': 'it usually takes one to two weeks and you get the price in writing before you pay anything',
+    'time': 'your website is ready in one to two weeks and you get the price in writing before you pay anything',
     'sale': 'through january thirtieth essentials and lifetime websites are up to thirty percent off',
     'start': 'to get started go to tlt studios dot com',
 }

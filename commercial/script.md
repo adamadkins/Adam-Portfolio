@@ -9,7 +9,7 @@ between sentences (that's where the picture changes).
 >
 > If you want online booking or a rewards card, those are fifteen dollars a month.
 >
-> It usually takes one to two weeks, and you get the price in writing before you pay anything.
+> Your website is ready in one to two weeks, and you get the price in writing before you pay anything.
 >
 > To get started, go to tlt-studios.com.
 

@@ -27,7 +27,7 @@ LINES = [
     ('build', 9, ["I build websites|for local businesses", "around Ashland, Kentucky."]),
     ('price', 13, ["A website starts at $500,|paid once,", "with no monthly subscription."]),
     ('extras', 15, ["If you want online booking|or a rewards card,", "those are $15 a month."]),
-    ('time', 19, ["It usually takes|one to two weeks,", "and you get|the price in writing", "before you pay anything."]),
+    ('time', 19, ["Your website is ready|in one to two weeks,", "and you get|the price in writing", "before you pay anything."]),
     ('sale', 14, ["Through January 30,|Essentials and Lifetime", "websites are|up to 30% off."]),
     ('start', 9, ["To get started,|go to tlt-studios.com."]),
 ]
@@ -52,7 +52,7 @@ TITLES = {
     'build': ('Websites for local businesses', 'Ashland, Kentucky'),
     'price': ('From $500', 'Paid once, with no monthly subscription'),
     'extras': ('$15 a month', 'For online booking or a rewards card'),
-    'time': ('Usually one to two weeks', 'With the price in writing before you pay'),
+    'time': ('Ready in one to two weeks', 'With the price in writing before you pay'),
     'sale': ('Up to 30% off', 'Essentials and Lifetime websites, through January 30'),
 }
 

@@ -11,8 +11,9 @@ choppy". So this one builds its own sounds and keeps everything flowing:
 - and a quiet, unhurried beat (a soft kick, a brushy snare, a swung hi-hat) that comes in on the third bar.
 
 The chords are sevenths and ninths in D (Dmaj9, Bm9, Gmaj9, A13sus), mellow rather than sunny, and the last one
-before the end card resolves to Dmaj9 as the end card comes up, then rings out. The tempo is set from the read's
-length so that landing is on time (eight bars before it, so usually 70 to 95 beats a minute).
+before the end card resolves to Dmaj9 as the end card comes up, then rings out. It moves at about 90 beats a
+minute (Adam found 74 "a little slow"); the read's length nudges that a few beats either way so the landing falls on a
+bar line, and the chords are counted back from the landing, so the bar before it is always A13sus.
 
     python3 music.py <end card starts, seconds> <total seconds> <out.wav>
 """
@@ -34,6 +35,7 @@ CHORDS = {
 }
 LOOP = ['Dmaj9', 'Bm9', 'Gmaj9', 'A13sus']
 LAND = (38, [54, 57, 61, 64, 69], [64, 66, 69, 73])
+TEMPO = 90
 
 
 def hz(n):
@@ -134,11 +136,11 @@ def reverb(seconds=2.4):
 
 
 def make_song(end_at, total):
-    bars = 4 * max(1, round(end_at / (4 * 2.8)))
+    bars = max(4, round(end_at * TEMPO / 240))
     bar = end_at / bars
     beat = bar / 4
     song = Track(total + 4)
-    chords = [LOOP[i % 4] for i in range(bars)]
+    chords = [LOOP[(i - bars) % 4] for i in range(bars)]
     for i, name in enumerate(chords):
         at = i * bar
         bass, keys, pad = CHORDS[name]

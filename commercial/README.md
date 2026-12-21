@@ -31,7 +31,7 @@ Needs ffmpeg, Node with Playwright, and Python with numpy, scipy, and faster-whi
 | 2 | I build websites for local businesses around Ashland, Kentucky. | A barber, a florist, a groomer, a mechanic | Websites for local businesses / Ashland, Kentucky |
 | 3 | A website starts at five hundred dollars, paid once, with no monthly subscription. | Wonderfully Made and Porter Property Maintenance, live, scrolling | From $500 / Paid once, with no monthly subscription |
 | 4 | If you want online booking or a rewards card, those are fifteen dollars a month. | The booking page and a rewards card (the made-up shops from tlt-studios.com/booking and /rewards, marked "Example shops") | $15 a month / For online booking or a rewards card |
-| 5 | It usually takes one to two weeks, and you get the price in writing before you pay anything. | A sign turning to "Come in! We're open", then a florist | Usually one to two weeks / With the price in writing before you pay |
+| 5 | Your website is ready in one to two weeks, and you get the price in writing before you pay anything. | A sign turning to "Come in! We're open", then a florist | Ready in one to two weeks / With the price in writing before you pay |
 | Sale | Through January thirtieth, Essentials and Lifetime websites are up to thirty percent off. | A groomer brushing a dog, slowed down | Up to 30% off / Essentials and Lifetime websites, through January 30 |
 | End | To get started, go to tlt-studios.com. | The studio's mark, name, and address | Websites from $500 / Ashland, Kentucky |
 
