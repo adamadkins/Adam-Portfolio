@@ -5,41 +5,48 @@ ad/commercial? I would like to voice over it too myself."). It comes in two shap
 and the website) and tall (1080 by 1920, for Reels, Stories, and TikTok). This folder isn't part of the website
 (`.assetsignore` leaves it out).
 
+An Apple-style version (a phone ringing in busy shops, few words, hard cuts) was tried the same day. Adam went back to
+this one: "Let's honestly go back to the first song and ad ... just clean up the song to not make it sound so choppy.
+Replace the $15/month thing with something about made for businesses who care ... And the end should end with the
+difference between good and great is the little things". The Apple version is in the history (commit 4798418).
+
 ## How it's made
 
 1. Adam reads `script.md` into his phone and sends the recording.
 2. `voice.py <recording> <folder>` listens to it (faster-whisper's small English model, on this machine), finds each
    full take, keeps the one closest to the script (the later one when two are about as close), evens out the pauses,
-   and writes `voice.wav` and `timings.json`. `report.txt` says what it heard in each take.
+   and writes `voice.wav` and `timings.json`, plus `voice-sale.wav` and `timings-sale.json` when the sale line was
+   read. `report.txt` says what it heard in each take.
 3. `make.py <work folder> --voice <folder>/voice.wav --timings <folder>/timings.json` builds both shapes. Add
-   `--sale` for the version that runs until January 30, 2027 (the same read, with the sale on the end card). Without
-   a voice it uses guessed timings, as a preview.
+   `--sale` with the sale files for the version that runs until January 30, 2027. Without a voice it uses guessed
+   timings and music alone, as a preview.
 
-`make.py` cuts the picture to the read: each line starts a new part, and the cuts between lines land on the music's
-beat where the pause allows. `stage.html` draws every frame (the footage, the screens, the words, and the end card)
-from the time alone, and `render.cjs` takes a picture of each one in a browser and hands them to ffmpeg. `music.py`
-writes the music and the ringing phone. Each build also writes a `.srt` caption file with Adam's words, for Facebook,
-Instagram, and YouTube to show when someone has captions on.
+`make.py` cuts the picture to the read: each line starts a new part, so the cuts land between sentences. `stage.html`
+draws every frame (the footage, the screens, the words, and the last two cards) from the time alone, and `render.cjs`
+takes a picture of each one in a browser and hands them to ffmpeg. `music.py` writes the music. Each build also writes
+a `.srt` caption file with Adam's words, for Facebook, Instagram, and YouTube to show when someone has captions on.
 
-Needs ffmpeg, Node with Playwright, and Python with numpy, scipy, and faster-whisper.
+Needs ffmpeg, fluidsynth with the FluidR3 sound font, Node with Playwright, and Python with mido, numpy, and
+faster-whisper.
 
 ## What's in it
 
-Apple style (Adam, 2026-12-21: "Make it Apple style", after asking how Apple does its ads): one small story instead of
-a list of facts, hard cuts, devices alone on a plain color, and few words on screen, set big and bold in Schibsted
-Grotesk. The first version was a list (price, booking and rewards, turnaround, the price in writing) with a title for
-each line.
-
 | Part | Adam says | On screen | Words on screen |
 |---|---|---|---|
-| Opening | Nothing. A phone rings, a little sooner each time, and the caller gives up on the last one. | Busy hands: a barber, a groomer, a mechanic, a florist wrapping flowers, a barista pouring | None |
-| 1 | A lot of those calls are someone asking if you're open. | A sign turning from "Sorry, we're closed" to "Come in! We're open". The music starts here. | None |
-| 2 | A website can tell them, and let them book a time too. | A phone booking a groom (the made-up shop from tlt-studios.com/booking, marked "Example shop") | Example shop |
-| 3 | I'm Adam Adkins. I build websites for local businesses around Ashland. | Wonderfully Made and Porter Property Maintenance, live, scrolling | Websites for local businesses / Ashland, Kentucky |
-| 4 | They start at five hundred dollars, paid once. | The studio's dark blue | From $500 / Paid once |
-| End | Find me at tlt-studios.com. | The studio's mark and address | tlt-studios.com / The Little Things Studios |
+| 1 | Hi, I'm Adam Adkins. | Latte art being poured | Adam Adkins / The Little Things Studios |
+| 2 | I build websites for local businesses around Ashland, Kentucky. | A barber, a florist, a groomer, a mechanic | Websites for local businesses / Ashland, Kentucky |
+| 3 | A website starts at five hundred dollars, paid once, with no monthly subscription. | Wonderfully Made and Porter Property Maintenance, live, scrolling | From $500 / Paid once, with no monthly subscription |
+| 4 | I make them for businesses that care about the details as much as I do. | Two florists wrapping a bouquet | Made for businesses that care / About the details as much as I do |
+| 5 | Your website is ready in one to two weeks, and you get the price in writing before you pay anything. | A sign turning to "Come in! We're open", then a florist | Ready in one to two weeks / With the price in writing before you pay |
+| Sale | Through January thirtieth, Essentials and Lifetime websites are up to thirty percent off. | A groomer brushing a dog, slowed down | Up to 30% off / Essentials and Lifetime websites, through January 30 |
+| 6 | To get started, go to tlt-studios.com. | The studio's mark, name, and address | Websites from $500 / Ashland, Kentucky (and the sale, in the sale version) |
+| 7 | The difference between good and great is the little things. | His line, big, with tlt-studios.com under it | The same |
 
-The sale version adds "Up to 30% off Essentials and Lifetime websites through January 30" to the end card.
+Part 4 was "If you want online booking or a rewards card, those are fifteen dollars a month" until Adam asked for a
+line about businesses that care. The music lands on its last chord as part 7 starts.
+
+The words on screen are short titles in Newsreader (the site's serif) with a smaller line in Schibsted Grotesk, not a
+running transcript (Adam, 2026-12-21: "I do not like the caption style text or font. That's not how a real ad looks").
 
 The client sites are pictures of the live sites, taken with `capture` in a browser and saved in `screens/`. Retake them
 if a site changes. Wonderfully Made's page goes no further than its first two screens (a family photo with a child is
@@ -52,39 +59,39 @@ as clients, and nothing shows a shop's name, a logo, or a child.
 
 | Part | Pexels video | Used |
 |---|---|---|
+| Latte art | [7487668](https://www.pexels.com/video/7487668/) | from 12.6s |
 | Barber | [9738001](https://www.pexels.com/video/9738001/) | from 3.0s |
+| Florist cutting stems | [3805783](https://www.pexels.com/video/3805783/) | from 2.0s |
 | Groomer trimming a terrier | [6816879](https://www.pexels.com/video/6816879/) | from 3.0s |
 | Mechanic's hands | [8469674](https://www.pexels.com/video/8469674/) | from 3.0s |
-| Florist wrapping a bouquet | [6764449](https://www.pexels.com/video/6764449/) | from 2.8s |
-| Latte art | [7487668](https://www.pexels.com/video/7487668/) | from 12.6s |
+| Florists wrapping a bouquet | [6764449](https://www.pexels.com/video/6764449/) | from 2.8s |
 | The Open sign | [5404704](https://www.pexels.com/video/5404704/) | 0s to 3s, played backwards |
-| Florist smiling | [5405543](https://www.pexels.com/video/5405543/) | from 4.0s, only when the first line runs long |
+| Florist smiling | [5405543](https://www.pexels.com/video/5405543/) | from 4.0s |
+| Groomer brushing a dog | [19154584](https://www.pexels.com/video/19154584/) | from 0.5s, half speed |
 
 ## Music
 
-Made from scratch in `music.py`, so there's no license to check and nothing for YouTube or Facebook to flag. The first
-version played notes through General MIDI's built-in piano and strings, and Adam: "very uhhh robotic and happy like
-it's made for a slideshow of pictures of my grandma", then "Just don't make it sound so choppy". This one builds its own
-sounds (a slow-swelling pad, an FM electric piano whose notes ring into the next chord, a held bass, and a soft swung
-beat a bar or two in) on mellow seventh and ninth chords in D, about 90 beats a minute (Adam found 74 "a little
-slow"), and lands on Dmaj9 with the end card. It starts on the cut to the Open sign; before that there's only the
-phone, an office ringer made the same way (two tones traded sixteen times a second, through a small speaker, in a
-small room), and the faint hum of a shop. Every note
-overlaps the next; measured against the first version, its level dips below its usual loudness an eighth as often.
+Written in `music.py` and played through General MIDI's piano, slow strings, and acoustic bass (fluidsynth), so
+there's no license to check and nothing for YouTube or Facebook to flag. It's the first song made for this (Adam had
+called it "robotic and happy like it's made for a slideshow of pictures of my grandma", then came back to it after two
+other tries), cleaned up so it isn't choppy: the piano's sustain pedal changes with each chord so the rolling notes
+ring together, string notes carry over into the next chord instead of starting again, the bass notes run into each
+other, the tune on top holds each note for two bars, and the timing is even. Measured against the first version, its
+level swings about 40% less from moment to moment, and the bump at each chord change is about a third as big.
+
+Under his voice the music sits at one steady level about 9 LU below him, a little louder before he starts and after
+he's done. It doesn't duck and swell between sentences.
+
 Free music libraries were looked at and passed over: Pixabay's terms say a commercial use "likely" needs more
 permission and they don't guarantee it, which is a risk in a paid ad.
 
 ## Decided for Adam (confirm)
 
-- About 30 seconds, in both shapes, with his full words in a caption file.
-- The story: a phone nobody can get to, then a website that answers it. The script's wording, and saying "I" since
-  it's his voice.
-- Leaving out booking's and rewards' prices, the turnaround, and "the price in writing", which the first version
-  listed. Booking shows up as something a website can do, with no price.
+- 30 seconds or a little over, in both shapes, with titles on screen and his full words in a caption file.
+- The script's wording, and saying "I" since it's his voice. "I make them for businesses that care about the details
+  as much as I do" for part 4, and "Made for businesses that care" on screen.
+- His last line on its own card after the address card, with the address under it, and the music landing there.
 - The footage and which client sites are shown (Wonderfully Made and Porter, not Chasing 606, whose hero shows a deer
-  he took).
-- Showing the booking page from the made-up shop, marked "Example shop".
-- Words on screen in bold Schibsted Grotesk (the site's own sans) instead of Newsreader.
-- The ring: an office phone, not a cell phone (a cell's ringtone would sound like a real brand's).
-- Original music, starting when the ringing stops and ducking while he talks, about 90 beats a minute.
-- The sale version: the same read, with the sale on the end card instead of a spoken sale line.
+  he took), and two florists wrapping a bouquet for part 4.
+- The music at one steady level under his voice.
+- A version with the grand opening sale line, to use until January 30, 2027.
